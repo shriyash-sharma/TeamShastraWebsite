@@ -17,6 +17,58 @@ const POLL_MS = 4000;
 const DRAG_MEDIA = "(min-width: 721px)";
 const DRAG_PAD = 8;
 
+/** Navigation Timing + referrer/UTM — History API alone cannot show external arrival. */
+function collectLandingAttribution(): {
+  path: string;
+  referrer?: string;
+  locale?: string;
+  landing_source: string;
+  nav_type?: string;
+} {
+  const path = window.location.pathname || "/";
+  const referrer = document.referrer || undefined;
+  const locale = navigator.language || undefined;
+  const params = new URLSearchParams(window.location.search);
+  const utmSource = params.get("utm_source")?.trim();
+  const utmMedium = params.get("utm_medium")?.trim();
+  const utmCampaign = params.get("utm_campaign")?.trim();
+
+  let navType: string | undefined;
+  try {
+    const entry = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (entry?.type) navType = entry.type;
+  } catch {
+    /* older browsers */
+  }
+
+  let landingSource = "Direct";
+  if (utmSource) {
+    landingSource = [utmSource, utmMedium, utmCampaign].filter(Boolean).join(" / ");
+  } else if (referrer) {
+    try {
+      const host = new URL(referrer).hostname.replace(/^www\./, "");
+      const selfHost = window.location.hostname.replace(/^www\./, "");
+      landingSource = host === selfHost ? "Internal" : host || "Referral";
+    } catch {
+      landingSource = "Referral";
+    }
+  } else if (navType === "reload") {
+    landingSource = "Reload";
+  } else if (navType === "back_forward") {
+    landingSource = "Back/forward";
+  }
+
+  return {
+    path,
+    referrer,
+    locale,
+    landing_source: landingSource.slice(0, 256),
+    nav_type: navType?.slice(0, 32)
+  };
+}
+
 /** Once per tab session after the visitor stays ~2s with the page visible. */
 function pingVisitorPresence() {
   if (typeof document !== "undefined" && document.visibilityState === "hidden") {
@@ -28,14 +80,11 @@ function pingVisitorPresence() {
   } catch {
     // Private mode / blocked storage: still try once this mount.
   }
+  const landing = collectLandingAttribution();
   void fetch(`${supportApiBase}/visitor/presence`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      path: window.location.pathname || "/",
-      referrer: document.referrer || undefined,
-      locale: navigator.language || undefined
-    }),
+    body: JSON.stringify(landing),
     keepalive: true
   }).catch(() => {
     /* ignore — presence is best-effort */
