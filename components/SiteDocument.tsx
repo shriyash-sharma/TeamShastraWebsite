@@ -28,6 +28,8 @@ export const siteMetadata: Metadata = {
 };
 
 const consentMarkerScript = `try{var c=localStorage.getItem(${JSON.stringify(cookieConsentStorageKey)});if(c)document.documentElement.setAttribute("data-ts-consent",c)}catch(e){}`;
+/** Freeze first URL before SPA hops so visitor presence records the true landing page. */
+const landingPathScript = `try{var k="ts_visitor_landing_path_v1";if(!sessionStorage.getItem(k))sessionStorage.setItem(k,location.pathname+(location.search||""))}catch(e){}`;
 
 /**
  * The <html> and <body> every page shares. Each root layout (English, Hindi) and the global 404
@@ -39,6 +41,7 @@ export function SiteDocument({ lang, children }: Readonly<{ lang: string; childr
       <head>
         {/* Runs while the page is parsed, so a stored cookie choice hides the banner before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: consentMarkerScript }} />
+        <script dangerouslySetInnerHTML={{ __html: landingPathScript }} />
       </head>
       <body>
         <Script id="ga-consent-default" strategy="beforeInteractive">

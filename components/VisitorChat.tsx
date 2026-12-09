@@ -10,12 +10,29 @@ const QUICK_FAQS = homeFaqs.slice(0, 5);
 const STORAGE_KEY = "ts_visitor_support_v1";
 const POSITION_KEY = "ts_visitor_chat_pos_v1";
 const PRESENCE_KEY = "ts_visitor_presence_sent_v1";
+const LANDING_PATH_KEY = "ts_visitor_landing_path_v1";
 /** Ignore bounce / crawler hits that leave before a real read — cuts DB noise. */
 const PRESENCE_DWELL_MS = 2000;
 const CALLBACK_WAIT_MS = 60_000;
 const POLL_MS = 4000;
 const DRAG_MEDIA = "(min-width: 721px)";
 const DRAG_PAD = 8;
+
+/** First page of this tab session (frozen so SPA hops don't rewrite landing). */
+function freezeLandingPath(): string {
+  const current = `${window.location.pathname || "/"}${window.location.search || ""}`.slice(
+    0,
+    512
+  );
+  try {
+    const existing = sessionStorage.getItem(LANDING_PATH_KEY);
+    if (existing) return existing.slice(0, 512);
+    sessionStorage.setItem(LANDING_PATH_KEY, current);
+  } catch {
+    /* private mode */
+  }
+  return current;
+}
 
 /** Navigation Timing + referrer/UTM — History API alone cannot show external arrival. */
 function collectLandingAttribution(): {
@@ -25,7 +42,7 @@ function collectLandingAttribution(): {
   landing_source: string;
   nav_type?: string;
 } {
-  const path = window.location.pathname || "/";
+  const path = freezeLandingPath();
   const referrer = document.referrer || undefined;
   const locale = navigator.language || undefined;
   const params = new URLSearchParams(window.location.search);
@@ -202,6 +219,7 @@ export function VisitorChat() {
   useEffect(() => {
     setSession(loadSession());
     if (canDragChat()) setPosition(loadPosition());
+    freezeLandingPath();
 
     // Wait so Meta/Google preview crawlers and bounce tabs never write a row.
     let cancelled = false;
