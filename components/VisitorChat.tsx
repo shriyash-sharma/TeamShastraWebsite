@@ -10,13 +10,18 @@ const QUICK_FAQS = homeFaqs.slice(0, 5);
 const STORAGE_KEY = "ts_visitor_support_v1";
 const POSITION_KEY = "ts_visitor_chat_pos_v1";
 const PRESENCE_KEY = "ts_visitor_presence_sent_v1";
+/** Ignore bounce / crawler hits that leave before a real read — cuts DB noise. */
+const PRESENCE_DWELL_MS = 2000;
 const CALLBACK_WAIT_MS = 60_000;
 const POLL_MS = 4000;
 const DRAG_MEDIA = "(min-width: 721px)";
 const DRAG_PAD = 8;
 
-/** Once per tab session when the chat launcher mounts — IP geo is resolved server-side. */
+/** Once per tab session after the visitor stays ~2s with the page visible. */
 function pingVisitorPresence() {
+  if (typeof document !== "undefined" && document.visibilityState === "hidden") {
+    return;
+  }
   try {
     if (sessionStorage.getItem(PRESENCE_KEY)) return;
     sessionStorage.setItem(PRESENCE_KEY, "1");
@@ -147,9 +152,35 @@ export function VisitorChat() {
 
   useEffect(() => {
     setSession(loadSession());
-    pingVisitorPresence();
-    if (!canDragChat()) return;
-    setPosition(loadPosition());
+    if (canDragChat()) setPosition(loadPosition());
+
+    // Wait so Meta/Google preview crawlers and bounce tabs never write a row.
+    let cancelled = false;
+    let waitingForVisible = false;
+
+    const fireIfVisible = () => {
+      if (cancelled) return;
+      if (document.visibilityState === "hidden") {
+        waitingForVisible = true;
+        return;
+      }
+      waitingForVisible = false;
+      pingVisitorPresence();
+    };
+
+    const onVisibility = () => {
+      if (waitingForVisible && document.visibilityState === "visible") {
+        fireIfVisible();
+      }
+    };
+
+    const timer = window.setTimeout(fireIfVisible, PRESENCE_DWELL_MS);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, []);
 
   useEffect(() => {
