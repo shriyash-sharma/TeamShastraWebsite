@@ -22,6 +22,10 @@ export async function mockSupport(page: Page) {
   await page.route(/\/api\/support\/visitor\//, async (route) => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
+    if (path.endsWith("/visitor/presence")) {
+      await route.fulfill({ status: 204, body: "" });
+      return;
+    }
     if (path.endsWith("/visitor/start")) {
       await route.fulfill({ json: { conversation_id: "e2e-conversation", session_token: "e2e-session" } });
       return;

@@ -9,10 +9,33 @@ const QUICK_FAQS = homeFaqs.slice(0, 5);
 
 const STORAGE_KEY = "ts_visitor_support_v1";
 const POSITION_KEY = "ts_visitor_chat_pos_v1";
+const PRESENCE_KEY = "ts_visitor_presence_sent_v1";
 const CALLBACK_WAIT_MS = 60_000;
 const POLL_MS = 4000;
 const DRAG_MEDIA = "(min-width: 721px)";
 const DRAG_PAD = 8;
+
+/** Once per tab session when the chat launcher mounts — IP geo is resolved server-side. */
+function pingVisitorPresence() {
+  try {
+    if (sessionStorage.getItem(PRESENCE_KEY)) return;
+    sessionStorage.setItem(PRESENCE_KEY, "1");
+  } catch {
+    // Private mode / blocked storage: still try once this mount.
+  }
+  void fetch(`${supportApiBase}/visitor/presence`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      path: window.location.pathname || "/",
+      referrer: document.referrer || undefined,
+      locale: navigator.language || undefined
+    }),
+    keepalive: true
+  }).catch(() => {
+    /* ignore — presence is best-effort */
+  });
+}
 
 type ChatPosition = { left: number; top: number };
 
@@ -124,6 +147,7 @@ export function VisitorChat() {
 
   useEffect(() => {
     setSession(loadSession());
+    pingVisitorPresence();
     if (!canDragChat()) return;
     setPosition(loadPosition());
   }, []);
