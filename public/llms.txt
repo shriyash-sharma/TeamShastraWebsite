@@ -74,6 +74,7 @@ Some capabilities (customer portal, bulk data export, data restore from a snapsh
 - Salary advances & payslips: https://teamshastra.com/features/salary-advance-payslip
 - GST billing & invoices: https://teamshastra.com/features/gst-billing-invoice
 - Quotations & estimates: https://teamshastra.com/features/quotation-estimate-app
+- Free quotation maker: https://teamshastra.com/free-quotation-maker
 - GST reports for your CA: https://teamshastra.com/features/gst-reports-ca-export
 - TDS & Form 26Q: https://teamshastra.com/features/tds-form-26q
 - Stock & inventory: https://teamshastra.com/features/inventory-stock-management
@@ -127,6 +128,12 @@ Some capabilities (customer portal, bulk data export, data restore from a snapsh
 - How to collect payment from customers faster after a service job: https://teamshastra.com/blog/collect-payments-faster-service-business
 - Job wise profit calculation: did that job actually make money?: https://teamshastra.com/blog/job-wise-profit-calculation
 - How to manage business expenses when your team spends money on the move: https://teamshastra.com/blog/manage-business-expenses
+- Quotation format for service jobs: what to write so the customer says yes: https://teamshastra.com/blog/quotation-format-for-service-jobs
+- GST, TDS, PF and ESI due dates: a monthly calendar for small service businesses: https://teamshastra.com/blog/compliance-calendar-small-business
+- How to price a service job so you earn something on every visit: https://teamshastra.com/blog/how-to-price-a-service-job
+- GST on unpaid invoices: why you pay tax before the customer pays you: https://teamshastra.com/blog/gst-on-unpaid-invoices
+- How to reduce missed visits and no-shows in your service business: https://teamshastra.com/blog/reduce-missed-visits-service-business
+- How to delegate work to office staff when you are the one who knows everything: https://teamshastra.com/blog/delegate-work-to-office-staff
 - PF and ESI rules for small business: when they apply and how pay changes: https://teamshastra.com/blog/pf-esi-rules-for-small-business
 - How to manage field team members you don't see all day: https://teamshastra.com/blog/manage-field-team-efficiently
 - How to hire technicians you can trust at a customer's home: https://teamshastra.com/blog/hire-technicians-india

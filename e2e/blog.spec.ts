@@ -4,7 +4,7 @@ import { guideCategories, guideDisclaimerShared, guideDisclaimerText, guidePath,
 import { officialDomains } from "../lib/blog/sources";
 import { dismissCookies, mockSupport } from "./helpers";
 
-// The guides hub at /blog and the 30 guides under /blog/<slug> (12 from Prompt 13, 18 from Prompt 17).
+// The guides hub at /blog and the 36 guides under /blog/<slug> (12 from Prompt 13, 18 from Prompt 17, 6 added on 10 Dec 2026).
 
 const origin = "https://teamshastra.com";
 
@@ -37,9 +37,9 @@ const disclaimerRequired = [
   "manage-business-expenses"
 ];
 
-test("data: 30 guides with unique slugs; tax and labour guides cite official sources and carry the disclaimer", () => {
-  expect(guides).toHaveLength(30);
-  expect(new Set(guides.map((guide) => guide.slug)).size).toBe(30);
+test("data: 36 guides with unique slugs; tax and labour guides cite official sources and carry the disclaimer", () => {
+  expect(guides).toHaveLength(36);
+  expect(new Set(guides.map((guide) => guide.slug)).size).toBe(36);
   for (const guide of guides) {
     for (const source of guide.sources) expect(isOfficial(source.url), `${guide.slug}: ${source.url}`).toBe(true);
     if (prompt13.has(guide.category)) {
@@ -59,7 +59,7 @@ test("data: 30 guides with unique slugs; tax and labour guides cite official sou
   expect(guideDisclaimerShared).toBe("This guide is general information, not tax or legal advice. Rules change, so check the official source or ask your CA or lawyer.");
 });
 
-test("/blog keeps its H1 and lists all 30 guides in nine groups", async ({ request }) => {
+test("/blog keeps its H1 and lists all 36 guides in nine groups", async ({ request }) => {
   const response = await request.get("/blog");
   expect(response.status()).toBe(200);
   const html = await response.text();

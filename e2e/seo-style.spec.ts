@@ -96,8 +96,8 @@ function openerPages(): Map<string, Set<string>> {
   return map;
 }
 
-test("covers the 42 pages from Prompt 08, 5 comparison pages from Prompt 11 and 30 guides from Prompts 13 and 17", () => {
-  expect(pages).toHaveLength(77);
+test("covers the 42 pages from Prompt 08, 5 comparison pages from Prompt 11 and 36 guides from Prompts 13 and 17 plus the 6 added on 10 Dec 2026", () => {
+  expect(pages).toHaveLength(83);
 });
 
 test("style audit report", () => {

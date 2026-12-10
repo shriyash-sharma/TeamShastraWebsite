@@ -161,7 +161,7 @@ function buildIndustrySolutionContent(solution: SolutionPage, path: string): Seo
     heroLead: solution.lead,
     breadcrumbs: [
       { label: "Home", href: "/" },
-      { label: "Industries", href: "/industries" },
+      solution.parent === "solutions" ? { label: "Solutions", href: "/solutions" } : { label: "Industries", href: "/industries" },
       { label: solution.eyebrow }
     ],
     whyTitle: solution.overviewTitle ?? solution.title,
@@ -179,7 +179,7 @@ function buildIndustrySolutionContent(solution: SolutionPage, path: string): Seo
         const sol = getSolution(solSlug);
         return sol ? [{ label: sol.title, href: `/${sol.slug}` }] : [];
       }),
-      { label: "All industries", href: "/industries" },
+      solution.parent === "solutions" ? { label: "All solutions", href: "/solutions" } : { label: "All industries", href: "/industries" },
       ...coreLinks
     ]
   };

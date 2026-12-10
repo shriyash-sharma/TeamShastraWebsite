@@ -87,6 +87,8 @@ export type SolutionPage = {
   /** Feature pages (/features/<slug>) this industry relies on, with an industry-specific line. */
   helps?: Array<{ feature: string; text: string }>;
   benefits?: string[];
+  /** Breadcrumb parent for hand-written pages. Defaults to the industries hub. */
+  parent?: "industries" | "solutions";
 };
 
 export type SeoPageContent = {

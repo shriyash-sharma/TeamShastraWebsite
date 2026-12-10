@@ -721,6 +721,98 @@ export const solutions: SolutionPage[] = [
     ],
     relatedCitySlugs: ["mumbai", "pune", "bengaluru", "chennai"],
     relatedSolutionSlugs: ["field-service-management-software-india", "digital-work-orders", "maintenance-management-software"]
+  },
+  {
+    slug: "free-quotation-maker",
+    title: "Free Quotation Maker App for Service Teams",
+    metaDescription:
+      "Free quotation maker for electricians, CCTV installers and AC technicians. Make a GST quotation on your phone, share the PDF on WhatsApp. 30 days free.",
+    eyebrow: "Free Quotation Maker",
+    headline: "Free quotation maker for electricians, CCTV installers and service teams",
+    lead: "Make a clean GST quotation on your phone while you are still at the customer's site, then share the PDF on WhatsApp. New companies can try TeamShastra free for 30 days.",
+    overviewTitle: "Looking for a free quotation app? Start here",
+    overview: [
+      "Most people search for a free quotation maker because they are tired of typing the same table into Word. The rates change, the file gets saved under a random name, and the customer who said yes last week cannot be found.",
+      "A quotation app fixes the typing. You choose the customer, add items from your own list with rate and GST, and the PDF is ready in a minute. Once the customer agrees, the same quote can become a job or an invoice.",
+      "You can try this on real quotes for 30 days at no cost. Every new company gets the Growth plan free for 30 days, and the Starter plan is free to keep. Check the pricing page for what each plan includes before you decide."
+    ],
+    challenges: [
+      "Quotations typed again in Word or Excel for every customer",
+      "Old quotes saved under random file names that nobody can find",
+      "GST added by hand, with mistakes in the total",
+      "Prices retyped into the bill after the customer says yes",
+      "No list of quotes that are still waiting for an answer"
+    ],
+    industries: [
+      { name: "Electricians and contractors", description: "Wiring, panel and repair jobs where the customer wants a rate before work begins." },
+      { name: "CCTV and security installers", description: "Camera, recorder and cable quotes that must show each item and the installation charge." },
+      { name: "AC and appliance technicians", description: "Installation and repair quotes with parts and labour on separate lines." },
+      { name: "Solar and home automation installers", description: "Larger quotes that need a site visit first and a clear validity date." }
+    ],
+    useCases: [
+      {
+        title: "Quote from the customer's site",
+        industry: "CCTV installation",
+        problem: "The owner goes back to the office, types the quote in the evening and sends it the next day.",
+        solution: "The quote is made on the phone from the item list, and the customer gets the PDF before the technician leaves.",
+        benefits: ["Same-day quote", "No retyping", "Customer can compare less"]
+      },
+      {
+        title: "From approved quote to bill",
+        industry: "Electrical contracting",
+        problem: "The accounts person types the approved quote again into a bill, and the rates do not match.",
+        solution: "The approved quote is converted into a GST invoice, and every line, rate and tax moves across.",
+        benefits: ["No mismatch between quote and bill", "Faster payment", "Less office work"]
+      }
+    ],
+    helps: [
+      { feature: "quotation-estimate-app", text: "Make a quotation from your item list, share the PDF on WhatsApp, and keep every quote with its status in one list." },
+      { feature: "gst-billing-invoice", text: "Turn an approved quote into a GST invoice without typing the lines again, and collect by UPI." },
+      { feature: "customer-management", text: "Keep each customer's quotes, jobs and bills together, so you can see what was promised before you call." },
+      { feature: "job-work-order-management", text: "Convert a yes into a job for the same customer and assign a technician from the same screen." }
+    ],
+    benefits: [
+      "A quote ready while you are still at the site",
+      "GST worked out for you on every line",
+      "Approved quotes become jobs or invoices",
+      "All quotes in one list, with the pending ones easy to follow up",
+      "30 days free for new companies, with a free Starter plan after that"
+    ],
+    faqs: [
+      {
+        question: "Is there really a free quotation maker for service businesses?",
+        answer:
+          "Yes. Every new company on TeamShastra gets the Growth plan free for 30 days, and the Starter plan is free to keep. See the pricing page for exactly what each plan includes."
+      },
+      {
+        question: "Can I make a GST quotation on my phone?",
+        answer:
+          "Yes. Choose the customer, add items from your catalog with the tax rate, and the total is worked out for you. The quotation works on Android and on the web."
+      },
+      {
+        question: "How do I send the quotation to a customer?",
+        answer:
+          "Send the PDF on WhatsApp from the same screen. You can also download it and send it by email."
+      },
+      {
+        question: "Can I turn a quotation into an invoice?",
+        answer:
+          "Yes. After the customer agrees, convert the quotation into a GST invoice or into a job. The original quote stays locked, so you can always see what was first promised."
+      },
+      {
+        question: "Do I need to know accounting to use it?",
+        answer:
+          "No. If you can write a rate list on paper, you can make a quotation. Your CA only needs the exports at the end of the month."
+      },
+      {
+        question: "Is there a quotation format I can copy first?",
+        answer:
+          "Yes. Our guide on quotation format for service jobs has a blank table and a filled sample you can copy into Word or Excel."
+      }
+    ],
+    relatedCitySlugs: ["mumbai", "delhi", "pune", "hyderabad"],
+    relatedSolutionSlugs: ["electrician-workforce-management", "gst-invoicing-software-india", "hvac-service-management"],
+    parent: "solutions"
   }
 ];
 

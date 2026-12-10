@@ -1,3 +1,4 @@
+import { additionGuides } from "./guides/additions";
 import { growGuides } from "./guides/grow";
 import { gstGuides } from "./guides/gst";
 import { jobsGuides } from "./guides/jobs";
@@ -20,7 +21,8 @@ export const guides: Guide[] = [
   ...teamGuides,
   ...jobsGuides,
   ...growGuides,
-  ...templateGuides
+  ...templateGuides,
+  ...additionGuides
 ];
 
 /** Groups on /blog, in display order. */
