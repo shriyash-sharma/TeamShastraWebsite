@@ -14,7 +14,7 @@ type Props = {
 
 export function MarketingPage({ content, path, cardsHeading, children }: Props) {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="page-hero">
         <div className="section-inner">
           <PageBreadcrumbs label={content.eyebrow} path={path} />

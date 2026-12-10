@@ -23,7 +23,7 @@ type LegalPageProps = {
 
 export function LegalPage({ title, updatedAt, intro, sections, children }: LegalPageProps) {
   return (
-    <main className="legal-page">
+    <main id="main-content" tabIndex={-1} className="legal-page">
       <section className="legal-card">
         <h1>{title}</h1>
         <p className="legal-meta">Last updated: {updatedAt}</p>

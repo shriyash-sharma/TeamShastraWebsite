@@ -42,7 +42,7 @@ function SectionBody({ section }: { section: LandingSection }) {
 /** Shared template for /features/<slug> and /industries/<slug>. All copy comes from lib/seo/landing. */
 export function LandingPage({ view }: Props) {
   return (
-    <main className="seo-page">
+    <main id="main-content" tabIndex={-1} className="seo-page">
       <LandingStructuredData view={view} />
 
       <section className="page-hero">

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="page-hero">
         <div className="section-inner">
           <span className="eyebrow">404</span>

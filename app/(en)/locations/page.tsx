@@ -33,7 +33,7 @@ function CityGroup({ title, slugs }: { title: string; slugs: string[] }) {
 
 export default function LocationsPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="page-hero">
         <div className="section-inner">
           <PageBreadcrumbs label="Locations" path="/locations" />

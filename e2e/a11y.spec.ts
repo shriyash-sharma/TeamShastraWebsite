@@ -101,3 +101,15 @@ test("WhatsApp button on contact has at least 4.5:1 contrast", async ({ page }) 
   });
   expect(ratio).toBeGreaterThanOrEqual(4.5);
 });
+
+// Keyboard users can jump past the header straight to the page content.
+test("skip link is the first tab stop and moves focus to main content", async ({ page }) => {
+  await page.goto("/pricing");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to main content" });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main#main-content")).toBeFocused();
+  await expect(page.locator("main#main-content")).toHaveCount(1);
+});

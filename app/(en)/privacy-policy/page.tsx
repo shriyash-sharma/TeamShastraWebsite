@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata(
 
 export default function PrivacyPolicyPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="page-hero">
         <div className="section-inner">
           <span className="eyebrow">Privacy Policy</span>

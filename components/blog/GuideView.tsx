@@ -123,7 +123,7 @@ export function GuideView({ guide }: Props) {
   });
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <GuideStructuredData guide={guide} />
       <section className="page-hero">
         <div className="section-inner seo-prose">

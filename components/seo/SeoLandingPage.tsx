@@ -28,7 +28,7 @@ export function SeoLandingPage({ content }: Props) {
   );
 
   return (
-    <main className="seo-page">
+    <main id="main-content" tabIndex={-1} className="seo-page">
       <SeoStructuredData content={content} />
 
       <section className="page-hero">

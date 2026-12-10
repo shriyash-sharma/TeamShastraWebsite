@@ -11,7 +11,7 @@ const content = marketingPages.blog;
 
 export default function BlogPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="page-hero">
         <div className="section-inner">
           <PageBreadcrumbs label="Guides" path="/blog" />

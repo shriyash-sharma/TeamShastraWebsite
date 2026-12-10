@@ -64,7 +64,7 @@ function CompareStructuredData({ page }: Props) {
 export function ComparePageView({ page }: Props) {
   const checked = formatCheckedDate(page.lastChecked);
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <CompareStructuredData page={page} />
       <section className="page-hero">
         <div className="section-inner">

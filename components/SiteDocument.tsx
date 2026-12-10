@@ -58,6 +58,9 @@ export function SiteDocument({ lang, children }: Readonly<{ lang: string; childr
             });
           `}
         </Script>
+        <a className="skip-link" href="#main-content">
+          {lang.startsWith("hi") ? "मुख्य सामग्री पर जाएँ" : "Skip to main content"}
+        </a>
         <Header />
         <AppHashRedirect />
         {children}

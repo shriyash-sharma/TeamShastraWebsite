@@ -102,7 +102,7 @@ export function HindiPageView({ page }: Props) {
   });
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <HindiStructuredData page={page} />
       <section className="page-hero">
         <div className="section-inner">

@@ -62,7 +62,7 @@ const plans = [
 
 export default function PricingPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <section className="page-hero">
         <div className="section-inner">
