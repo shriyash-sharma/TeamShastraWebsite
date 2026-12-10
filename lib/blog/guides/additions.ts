@@ -151,17 +151,17 @@ export const additionGuides: Guide[] = [
     category: "money",
     title: "GST, TDS, PF, ESI Due Dates Calendar | TeamShastra",
     metaDescription:
-      "A simple monthly calendar of GST, TDS, PF and ESI due dates for a small service business, with the usual dates, who does what, and how to avoid late fees.",
+      "A simple monthly calendar of GST, TDS, PF and ESI filings for a small service business: what repeats, who does it, and how to avoid late fees.",
     h1: "GST, TDS, PF and ESI due dates: a monthly calendar for small service businesses",
     primaryKeyword: "GST TDS PF ESI due dates",
     secondaryKeywords: ["compliance calendar for small business", "monthly GST due dates", "PF ESI due date"],
     datePublished: published,
     dateModified: published,
     summary:
-      "Most small businesses have a few dates that come back every month: GST returns, TDS deposit, PF and ESI payment. Put them in one calendar, give each a person, and send papers to your CA early in the month. The dates below are the usual ones. The government can change them, so check the official portal before you rely on a date.",
+      "Most small businesses have a few dates that come back every month: GST returns, TDS deposit, PF and ESI payment. Put them in one calendar, give each a person, and send papers to your CA early in the month. The government sets and changes the exact dates, so read them on the official portal each time.",
     legal: true,
     disclaimerNote:
-      "The dates in the table are the commonly followed ones and may change by notification or for your registration type. Confirm with your CA.",
+      "Due dates are set by the government, change by notification and differ by registration type. Confirm every date with your CA or the official portal.",
     sections: [
       {
         id: "why-calendar",
@@ -173,23 +173,23 @@ export const additionGuides: Guide[] = [
       },
       {
         id: "monthly-table",
-        heading: "The usual monthly and quarterly dates",
-        paragraphs: ["The table shows the dates most small service firms follow. If you are in a special scheme, your dates may differ."],
+        heading: "What comes back every month and every quarter",
+        paragraphs: ["The table shows what most small service firms have to do and how often. Read the exact date for each one on the portal named in the last column."],
         table: {
-          caption: "Usual due dates for a small service business (check the official portal before relying on any date)",
-          head: ["What", "Usual date", "Who normally does it", "Where to confirm"],
+          caption: "Regular filings for a small service business (confirm exact dates on the official portal)",
+          head: ["What", "How often", "Who normally does it", "Where to confirm"],
           rows: [
-            ["GSTR-1, sales details", "11th of the next month", "CA or accounts person", "GST portal"],
-            ["GSTR-3B, summary and tax payment", "20th of the next month", "CA or accounts person", "GST portal"],
-            ["TDS deposit, if you deduct tax", "7th of the next month", "Accounts person", "Income tax portal"],
-            ["TDS return, Form 26Q", "Once a quarter, after the quarter ends", "CA", "Income tax portal"],
-            ["PF payment and return", "15th of the next month", "Accounts person", "EPFO portal"],
-            ["ESI contribution", "15th of the next month", "Accounts person", "ESIC portal"],
+            ["GSTR-1, sales details", "Every month", "CA or accounts person", "GST portal"],
+            ["GSTR-3B, summary and tax payment", "Every month", "CA or accounts person", "GST portal"],
+            ["TDS deposit, if you deduct tax", "Every month", "Accounts person", "Income tax portal"],
+            ["TDS return, Form 26Q", "Every quarter", "CA", "Income tax portal"],
+            ["PF payment and return", "Every month", "Accounts person", "EPFO portal"],
+            ["ESI contribution", "Every month", "Accounts person", "ESIC portal"],
             ["Professional tax", "Depends on your state", "Accounts person", "Your state tax site"]
           ]
         },
         after: [
-          "Businesses that file GST quarterly have a different rhythm. Your CA can tell you which scheme you are on, so write those dates down."
+          "Businesses that file GST quarterly have a different rhythm. Your CA can tell you which scheme you are on, so write your own dates down."
         ]
       },
       {
@@ -197,7 +197,7 @@ export const additionGuides: Guide[] = [
         heading: "Give every date an owner",
         paragraphs: [
           "A date with no name next to it will be missed. Write the person who gathers the papers, the person who files and the day the papers must reach them. Most owners should not file themselves, but they should know the dates.",
-          "A good rule is to send the CA everything by the 5th of the month. That leaves a week before the first return is due."
+          "A good rule is to send the CA everything in the first week of the month. That leaves time before the first return is due."
         ]
       },
       {
@@ -237,17 +237,17 @@ export const additionGuides: Guide[] = [
       {
         question: "What are the GST due dates every month?",
         answer:
-          "For most regular taxpayers, GSTR-1 is usually due on the 11th and GSTR-3B on the 20th of the following month. Quarterly filers have different dates. Check the GST portal each month."
+          "Most regular taxpayers file two returns every month, GSTR-1 for sales and GSTR-3B for the summary and tax payment. Quarterly filers follow a different schedule. The GST portal shows the exact dates."
       },
       {
         question: "When is PF payment due every month?",
         answer:
-          "PF contribution and the monthly return are usually due by the 15th of the next month. Check the EPFO portal for the current date and any grace rules."
+          "PF contribution and the monthly return are due once a month. The EPFO portal shows the current date and any grace rules."
       },
       {
         question: "When is ESI payment due?",
         answer:
-          "ESI contribution is usually due by the 15th of the following month. Confirm on the ESIC portal, since rules for your coverage can change."
+          "ESI contribution is paid once a month. Confirm the exact date on the ESIC portal, since rules for your coverage can change."
       },
       {
         question: "Who should track these dates in a small business?",
