@@ -80,7 +80,12 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <p className="footer-copyright">&copy; {new Date().getFullYear()} TeamShastra. All rights reserved.</p>
+        <p className="footer-copyright">
+          &copy; {new Date().getFullYear()} TeamShastra. All rights reserved. ·{" "}
+          <a href="https://shriyashsharma.com" target="_blank" rel="noopener noreferrer">
+            Website by Shriyash Sharma
+          </a>
+        </p>
         <CookieSettingsButton />
       </div>
     </footer>
