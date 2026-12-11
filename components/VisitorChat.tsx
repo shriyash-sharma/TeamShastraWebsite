@@ -11,8 +11,19 @@ const STORAGE_KEY = "ts_visitor_support_v1";
 const POSITION_KEY = "ts_visitor_chat_pos_v1";
 const PRESENCE_KEY = "ts_visitor_presence_sent_v1";
 const LANDING_PATH_KEY = "ts_visitor_landing_path_v1";
+const SESSION_KEY = "ts_visitor_session_id_v1";
 /** Ignore bounce / crawler hits that leave before a real read — cuts DB noise. */
 const PRESENCE_DWELL_MS = 3000;
+const PRESENCE_HEARTBEAT_MS = 15_000;
+
+const presenceClock = {
+  opened: false,
+  accumulatedMs: 0,
+  visibleStartedAt: 0,
+  listenersBound: false,
+  openTimer: 0 as number | undefined,
+  heartbeatTimer: 0 as number | undefined
+};
 const CALLBACK_WAIT_MS = 60_000;
 const POLL_MS = 4000;
 const DRAG_MEDIA = "(min-width: 721px)";
@@ -86,26 +97,137 @@ function collectLandingAttribution(): {
   };
 }
 
-/** Once per tab session after the visitor stays ~3s with the page visible. */
-function pingVisitorPresence() {
-  if (typeof document !== "undefined" && document.visibilityState === "hidden") {
-    return;
-  }
+function clientSessionId(): string {
   try {
-    if (sessionStorage.getItem(PRESENCE_KEY)) return;
-    sessionStorage.setItem(PRESENCE_KEY, "1");
+    const existing = sessionStorage.getItem(SESSION_KEY);
+    if (existing) return existing.slice(0, 64);
   } catch {
-    // Private mode / blocked storage: still try once this mount.
+    /* private mode */
   }
-  const landing = collectLandingAttribution();
-  void fetch(`${supportApiBase}/visitor/presence`, {
+  const id =
+    typeof crypto !== "undefined" && "randomUUID" in crypto
+      ? crypto.randomUUID()
+      : `s-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  try {
+    sessionStorage.setItem(SESSION_KEY, id);
+  } catch {
+    /* private mode */
+  }
+  return id.slice(0, 64);
+}
+
+function visibleMs() {
+  let total = presenceClock.accumulatedMs;
+  if (document.visibilityState === "visible" && presenceClock.visibleStartedAt) {
+    total += Date.now() - presenceClock.visibleStartedAt;
+  }
+  return total;
+}
+
+function dwellSeconds() {
+  return Math.max(0, Math.floor(visibleMs() / 1000));
+}
+
+function postPresence(body: Record<string, unknown>, useBeacon: boolean) {
+  const url = `${supportApiBase}/visitor/presence`;
+  const payload = JSON.stringify(body);
+  if (useBeacon && typeof navigator.sendBeacon === "function") {
+    try {
+      const ok = navigator.sendBeacon(url, new Blob([payload], { type: "application/json" }));
+      if (ok) return;
+    } catch {
+      /* fall through */
+    }
+  }
+  void fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(landing),
+    body: payload,
     keepalive: true
   }).catch(() => {
     /* ignore — presence is best-effort */
   });
+}
+
+function sendPresence(opts?: { beacon?: boolean; forceOpen?: boolean }) {
+  const forceOpen = opts?.forceOpen === true;
+  if (!presenceClock.opened && !forceOpen) return;
+  if (!presenceClock.opened) {
+    try {
+      sessionStorage.setItem(PRESENCE_KEY, "1");
+    } catch {
+      /* private mode */
+    }
+    presenceClock.opened = true;
+  }
+  postPresence(
+    {
+      ...collectLandingAttribution(),
+      session_id: clientSessionId(),
+      dwell_seconds: dwellSeconds()
+    },
+    opts?.beacon === true
+  );
+}
+
+function pauseVisibleClock() {
+  if (presenceClock.visibleStartedAt) {
+    presenceClock.accumulatedMs += Date.now() - presenceClock.visibleStartedAt;
+    presenceClock.visibleStartedAt = 0;
+  }
+}
+
+function resumeVisibleClock() {
+  if (document.visibilityState === "visible" && !presenceClock.visibleStartedAt) {
+    presenceClock.visibleStartedAt = Date.now();
+  }
+}
+
+/** Once per tab after ~3s visible stay; heartbeats update visible dwell seconds. */
+function ensurePresenceTracking() {
+  if (presenceClock.listenersBound) return;
+  presenceClock.listenersBound = true;
+  freezeLandingPath();
+  clientSessionId();
+  resumeVisibleClock();
+
+  try {
+    if (sessionStorage.getItem(PRESENCE_KEY)) presenceClock.opened = true;
+  } catch {
+    /* private mode */
+  }
+
+  const onVisibility = () => {
+    if (document.visibilityState === "hidden") {
+      pauseVisibleClock();
+      if (presenceClock.opened) sendPresence({ beacon: true });
+      return;
+    }
+    resumeVisibleClock();
+    if (presenceClock.opened) sendPresence();
+  };
+
+  const onPageHide = () => {
+    pauseVisibleClock();
+    if (presenceClock.opened) sendPresence({ beacon: true });
+  };
+
+  document.addEventListener("visibilitychange", onVisibility);
+  window.addEventListener("pagehide", onPageHide);
+
+  if (!presenceClock.opened) {
+    presenceClock.openTimer = window.setTimeout(() => {
+      if (document.visibilityState === "hidden") return;
+      sendPresence({ forceOpen: true });
+      presenceClock.heartbeatTimer = window.setInterval(() => {
+        if (document.visibilityState === "visible") sendPresence();
+      }, PRESENCE_HEARTBEAT_MS);
+    }, PRESENCE_DWELL_MS);
+  } else if (presenceClock.heartbeatTimer == null) {
+    presenceClock.heartbeatTimer = window.setInterval(() => {
+      if (document.visibilityState === "visible") sendPresence();
+    }, PRESENCE_HEARTBEAT_MS);
+  }
 }
 
 type ChatPosition = { left: number; top: number };
@@ -219,35 +341,7 @@ export function VisitorChat() {
   useEffect(() => {
     setSession(loadSession());
     if (canDragChat()) setPosition(loadPosition());
-    freezeLandingPath();
-
-    // Wait so Meta/Google preview crawlers and bounce tabs never write a row.
-    let cancelled = false;
-    let waitingForVisible = false;
-
-    const fireIfVisible = () => {
-      if (cancelled) return;
-      if (document.visibilityState === "hidden") {
-        waitingForVisible = true;
-        return;
-      }
-      waitingForVisible = false;
-      pingVisitorPresence();
-    };
-
-    const onVisibility = () => {
-      if (waitingForVisible && document.visibilityState === "visible") {
-        fireIfVisible();
-      }
-    };
-
-    const timer = window.setTimeout(fireIfVisible, PRESENCE_DWELL_MS);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
+    ensurePresenceTracking();
   }, []);
 
   useEffect(() => {

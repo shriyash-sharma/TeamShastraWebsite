@@ -44,7 +44,7 @@ export default function PrivacyPage() {
             "Offline data: pending attendance actions, media uploads, and form drafts stored locally until sync.",
             "Diagnostics: crash reports and operational logs (for example via Firebase Crashlytics) to improve reliability and security.",
             "Website visitor chat: name (optional), email, and mobile number when you start a chat on teamshastra.com, plus the messages you send.",
-            "Website chat launcher: if you stay on a teamshastra.com page briefly (about two seconds) with the chat button available, we may store your IP address, an approximate city/region estimated from that IP, the page path, referrer or UTM landing source, browser navigation type, and device/OS/browser inferred from the user-agent for lead and abuse analysis. This is not precise GPS location. Brief bounce visits and known crawlers are not stored.",
+            "Website chat launcher: if you stay on a teamshastra.com page briefly (about two seconds) with the chat button available, we may store your IP address, an approximate city/region estimated from that IP, the page path, referrer or UTM landing source, browser navigation type, device/OS/browser inferred from the user-agent, and an approximate visible time on the site (updated while the tab is open) for lead and abuse analysis. This is not precise GPS location. Brief bounce visits and known crawlers are not stored.",
             "Website analytics: if you accept cookies on teamshastra.com, Google Analytics may collect approximate usage metrics such as pages viewed and device/browser type."
           ]
         },
