@@ -20,21 +20,26 @@ const presenceClock = {
   opened: false,
   accumulatedMs: 0,
   visibleStartedAt: 0,
+  currentPath: "",
+  pageMs: {} as Record<string, number>,
   listenersBound: false,
+  historyPatched: false,
   openTimer: 0 as number | undefined,
-  heartbeatTimer: 0 as number | undefined
+  heartbeatTimer: 0 as number | undefined,
+  pathPollTimer: 0 as number | undefined
 };
 const CALLBACK_WAIT_MS = 60_000;
 const POLL_MS = 4000;
 const DRAG_MEDIA = "(min-width: 721px)";
 const DRAG_PAD = 8;
 
+function livePath(): string {
+  return `${window.location.pathname || "/"}${window.location.search || ""}`.slice(0, 512);
+}
+
 /** First page of this tab session (frozen so SPA hops don't rewrite landing). */
 function freezeLandingPath(): string {
-  const current = `${window.location.pathname || "/"}${window.location.search || ""}`.slice(
-    0,
-    512
-  );
+  const current = livePath();
   try {
     const existing = sessionStorage.getItem(LANDING_PATH_KEY);
     if (existing) return existing.slice(0, 512);
@@ -116,6 +121,33 @@ function clientSessionId(): string {
   return id.slice(0, 64);
 }
 
+function addPageMs(path: string, ms: number) {
+  if (!path || ms <= 0) return;
+  presenceClock.pageMs[path] = (presenceClock.pageMs[path] || 0) + ms;
+}
+
+function flushActivePage() {
+  if (!presenceClock.currentPath || !presenceClock.visibleStartedAt) return;
+  const elapsed = Date.now() - presenceClock.visibleStartedAt;
+  addPageMs(presenceClock.currentPath, elapsed);
+  presenceClock.accumulatedMs += elapsed;
+  presenceClock.visibleStartedAt = 0;
+}
+
+function notePath(path: string) {
+  const next = (path || "/").slice(0, 512);
+  if (!presenceClock.currentPath) {
+    presenceClock.currentPath = next;
+    return;
+  }
+  if (next === presenceClock.currentPath) return;
+  if (document.visibilityState === "visible" && presenceClock.visibleStartedAt) {
+    flushActivePage();
+    presenceClock.visibleStartedAt = Date.now();
+  }
+  presenceClock.currentPath = next;
+}
+
 function visibleMs() {
   let total = presenceClock.accumulatedMs;
   if (document.visibilityState === "visible" && presenceClock.visibleStartedAt) {
@@ -126,6 +158,26 @@ function visibleMs() {
 
 function dwellSeconds() {
   return Math.max(0, Math.floor(visibleMs() / 1000));
+}
+
+function pageDwellsPayload(): Record<string, number> {
+  const out: Record<string, number> = {};
+  const live =
+    document.visibilityState === "visible" && presenceClock.visibleStartedAt
+      ? Date.now() - presenceClock.visibleStartedAt
+      : 0;
+  const paths = new Set([
+    ...Object.keys(presenceClock.pageMs),
+    ...(presenceClock.currentPath ? [presenceClock.currentPath] : [])
+  ]);
+  for (const path of paths) {
+    const ms =
+      (presenceClock.pageMs[path] || 0) +
+      (path === presenceClock.currentPath ? live : 0);
+    const seconds = Math.floor(ms / 1000);
+    if (seconds > 0) out[path] = seconds;
+  }
+  return out;
 }
 
 function postPresence(body: Record<string, unknown>, useBeacon: boolean) {
@@ -164,17 +216,15 @@ function sendPresence(opts?: { beacon?: boolean; forceOpen?: boolean }) {
     {
       ...collectLandingAttribution(),
       session_id: clientSessionId(),
-      dwell_seconds: dwellSeconds()
+      dwell_seconds: dwellSeconds(),
+      page_dwells: pageDwellsPayload()
     },
     opts?.beacon === true
   );
 }
 
 function pauseVisibleClock() {
-  if (presenceClock.visibleStartedAt) {
-    presenceClock.accumulatedMs += Date.now() - presenceClock.visibleStartedAt;
-    presenceClock.visibleStartedAt = 0;
-  }
+  flushActivePage();
 }
 
 function resumeVisibleClock() {
@@ -183,13 +233,31 @@ function resumeVisibleClock() {
   }
 }
 
-/** Once per tab after ~3s visible stay; heartbeats update visible dwell seconds. */
+function patchHistoryForPathTracking() {
+  if (presenceClock.historyPatched) return;
+  presenceClock.historyPatched = true;
+  const wrap = (method: "pushState" | "replaceState") => {
+    const original = history[method].bind(history);
+    history[method] = (...args: Parameters<History["pushState"]>) => {
+      const result = original(...args);
+      notePath(livePath());
+      return result;
+    };
+  };
+  wrap("pushState");
+  wrap("replaceState");
+  window.addEventListener("popstate", () => notePath(livePath()));
+}
+
+/** Once per tab after ~3s visible stay; heartbeats update per-page dwell seconds. */
 function ensurePresenceTracking() {
   if (presenceClock.listenersBound) return;
   presenceClock.listenersBound = true;
   freezeLandingPath();
   clientSessionId();
+  notePath(livePath());
   resumeVisibleClock();
+  patchHistoryForPathTracking();
 
   try {
     if (sessionStorage.getItem(PRESENCE_KEY)) presenceClock.opened = true;
@@ -214,6 +282,7 @@ function ensurePresenceTracking() {
 
   document.addEventListener("visibilitychange", onVisibility);
   window.addEventListener("pagehide", onPageHide);
+  presenceClock.pathPollTimer = window.setInterval(() => notePath(livePath()), 1000);
 
   if (!presenceClock.opened) {
     presenceClock.openTimer = window.setTimeout(() => {
