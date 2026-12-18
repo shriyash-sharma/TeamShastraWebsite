@@ -13,7 +13,7 @@ const PRESENCE_KEY = "ts_visitor_presence_sent_v1";
 const LANDING_PATH_KEY = "ts_visitor_landing_path_v1";
 const SESSION_KEY = "ts_visitor_session_id_v1";
 /** Ignore bounce / crawler hits that leave before a real read — cuts DB noise. */
-const PRESENCE_DWELL_MS = 3000;
+const PRESENCE_DWELL_MS = 3500;
 const PRESENCE_HEARTBEAT_MS = 15_000;
 
 const presenceClock = {
