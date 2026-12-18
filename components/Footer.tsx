@@ -13,6 +13,7 @@ const footerGroups = [
       { label: "Industries", href: "/industries" },
       { label: "Locations", href: "/locations" },
       { label: "Pricing", href: "/pricing" },
+      { label: "Help guides", href: "/help" },
       { label: "FAQ", href: "/faq" },
       { label: "Compare", href: "/compare" }
     ]
