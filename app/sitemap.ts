@@ -4,6 +4,7 @@ import { featureLandingPath, featureLandings } from "@/lib/seo/landing/features"
 import { industryLandingPath, industryLandings } from "@/lib/seo/landing/industries";
 import { compareHub, comparePages } from "@/lib/seo/compare";
 import { guidePath, guides } from "@/lib/blog";
+import { helpArticlesFor, helpPath } from "@/lib/help";
 import { hindiPages } from "@/lib/seo/landing/hi";
 import { hindiPathFor } from "@/lib/seo/landing/hi/paths";
 import { getAllSeoSlugs } from "@/lib/seo/slugs";
@@ -59,8 +60,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6
   }));
 
+  const helpPages: MetadataRoute.Sitemap = [
+    { url: `${marketingUrl}/help`, lastModified, changeFrequency: "monthly" as const, priority: 0.7 },
+    ...helpArticlesFor("en").map((article) => ({
+      url: `${marketingUrl}${helpPath(article.slug, "en")}`,
+      lastModified: new Date(article.dateModified),
+      changeFrequency: "monthly" as const,
+      priority: 0.7
+    }))
+  ];
+
   // English pages with a Hindi version list both as hreflang alternates (xhtml:link), as do the Hindi pages.
-  return [...staticPages, ...seoPages, ...landingPages, ...comparisonPages, ...hindi, ...guidePages].map((entry) => {
+  return [...staticPages, ...seoPages, ...landingPages, ...comparisonPages, ...hindi, ...guidePages, ...helpPages].map((entry) => {
     const path = entry.url.slice(marketingUrl.length) || "/";
     const hindiPage = hindiPages.find((page) => page.path === path);
     const englishPath = hindiPage ? hindiPage.enPath : path;
