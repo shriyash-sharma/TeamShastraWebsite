@@ -2,9 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/CookieConsent";
 import { SupportChannels } from "@/components/ContactChannelIcons";
+import { locales, type Locale } from "@/lib/i18n/locales";
+import { t, type ChromeKey } from "@/lib/i18n/ui";
 import { appUrl, betaStatus, legalOperator, loginUrl, playStoreUrl, signupUrl } from "@/lib/site";
 
-const footerGroups = [
+const footerGroups: { title: ChromeKey; links: { label: string; href: string }[] }[] = [
   {
     title: "Product",
     links: [
@@ -13,6 +15,7 @@ const footerGroups = [
       { label: "Industries", href: "/industries" },
       { label: "Locations", href: "/locations" },
       { label: "Pricing", href: "/pricing" },
+      { label: "Free tools", href: "/tools" },
       { label: "Help guides", href: "/help" },
       { label: "FAQ", href: "/faq" },
       { label: "Compare", href: "/compare" }
@@ -47,31 +50,34 @@ const footerGroups = [
   }
 ];
 
-export function Footer() {
+export function Footer({ locale = "en" }: { locale?: Locale }) {
+  // Labels are interface text keys; "TeamShastra vs Vyapar" is a name and stays as is.
+  const label = (text: string) => (text === "TeamShastra vs Vyapar" ? text : t(locale, text as ChromeKey));
   return (
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Link className="brand" href="/" aria-label="TeamShastra home">
+          <Link className="brand" href={locales[locale].homePath} aria-label={t(locale, "TeamShastra home")}>
             <Image src="/brand/teamshastra_header_logo.svg" width={240} height={49} alt="TeamShastra" />
           </Link>
-          <p className="footer-note">{betaStatus}</p>
-          <p className="footer-credit">Operated by {legalOperator}</p>
+          <p className="footer-note">{locale === "en" ? betaStatus : t(locale, "TeamShastra is field service management software for owners, managers, and technicians.")}</p>
+          <p className="footer-credit">{t(locale, "Operated by")} {legalOperator}</p>
           <SupportChannels compact />
         </div>
         <div className="footer-groups">
           {footerGroups.map((group) => (
             <div className="footer-group" key={group.title}>
-              <p className="footer-group-title">{group.title}</p>
+              <p className="footer-group-title">{t(locale, group.title)}</p>
               <div className="footer-links">
                 {group.links.map((item) =>
                   item.href.startsWith("http") ? (
                     <a key={item.href} href={item.href}>
-                      {item.label}
+                      {label(item.label)}
                     </a>
                   ) : (
-                    <Link key={item.href} href={item.href}>
-                      {item.label}
+                    // /tools pages carry their own CSS and widgets; don't prefetch them from every page.
+                    <Link key={item.href} href={item.href} prefetch={item.href === "/tools" ? false : undefined}>
+                      {label(item.label)}
                     </Link>
                   )
                 )}
@@ -82,7 +88,7 @@ export function Footer() {
       </div>
       <div className="footer-bottom">
         <p className="footer-copyright">
-          &copy; {new Date().getFullYear()} TeamShastra. All rights reserved. ·{" "}
+          &copy; {new Date().getFullYear()} TeamShastra. {t(locale, "All rights reserved.")} ·{" "}
           <a href="https://shriyashsharma.com" target="_blank" rel="noopener noreferrer">
             Website by Shriyash Sharma
           </a>

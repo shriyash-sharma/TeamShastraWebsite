@@ -9,6 +9,7 @@ import { featureLandingPath, getFeatureLanding } from "@/lib/seo/landing/feature
 import { industryLink } from "@/lib/seo/landing/industries";
 import { getSolution } from "@/lib/seo/solutions";
 import { marketingUrl, organizationSchema } from "@/lib/site";
+import { toolPath, toolsForGuide } from "@/lib/tools";
 
 type Props = {
   guide: Guide;
@@ -117,6 +118,7 @@ export function GuideView({ guide }: Props) {
     const page = getSolution(slug);
     return page ? [{ href: `/${slug}`, label: page.title }] : [];
   });
+  const freeTools = toolsForGuide(guide.slug).slice(0, 3);
   const related = guide.relatedGuides.flatMap((slug) => {
     const other = getGuide(slug);
     return other ? [other] : [];
@@ -143,6 +145,21 @@ export function GuideView({ guide }: Props) {
             <h2>Quick answer</h2>
             <p>{guide.summary}</p>
           </div>
+          {freeTools.length > 0 ? (
+            <div className="card guide-tools">
+              <h2>Free tools for this</h2>
+              <ul>
+                {freeTools.map((tool) => (
+                  <li key={tool.slug}>
+                    <Link href={toolPath(tool.slug)} prefetch={false}>
+                      {tool.name}
+                    </Link>
+                    : {tool.card}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <nav className="guide-toc" aria-label="On this page">
             <h2>On this page</h2>
             <ol>

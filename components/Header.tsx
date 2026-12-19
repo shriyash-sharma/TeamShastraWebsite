@@ -3,9 +3,12 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { LanguageMenu } from "@/components/LanguageMenu";
+import { locales, type Locale } from "@/lib/i18n/locales";
+import { t, type ChromeKey } from "@/lib/i18n/ui";
 import { loginUrl, navItems, playStoreUrl, signupUrl } from "@/lib/site";
 
-export function Header() {
+export function Header({ locale = "en" }: { locale?: Locale }) {
   const [open, setOpen] = useState(false);
   // The drawer's links mount on first open, so the page HTML lists each nav link once (Prompt 18). They stay mounted
   // afterwards so the close animation still has content.
@@ -24,31 +27,35 @@ export function Header() {
     };
   }, [open]);
 
+  const label = (item: { label: string }) => t(locale, item.label as ChromeKey);
+  const homePath = locales[locale].homePath;
+
   return (
     <header className="site-header">
-      <nav className="nav-shell" aria-label="Primary navigation">
-        <Link className="brand" href="/" aria-label="TeamShastra home" onClick={() => setOpen(false)}>
+      <nav className="nav-shell" aria-label={t(locale, "Primary navigation")}>
+        <Link className="brand" href={homePath} aria-label={t(locale, "TeamShastra home")} onClick={() => setOpen(false)}>
           <Image src="/brand/teamshastra_header_logo.svg" width={210} height={43} alt="TeamShastra" priority />
         </Link>
         <div className="nav-links">
           {navItems.map((item) => (
             <Link key={item.href} href={item.href}>
-              {item.label}
+              {label(item)}
             </Link>
           ))}
         </div>
+        <LanguageMenu locale={locale} />
         <div className="nav-actions">
           <a className="button secondary" href={loginUrl}>
-            Login
+            {t(locale, "Login")}
           </a>
           <a className="button primary" href={signupUrl}>
-            Start free trial
+            {t(locale, "Start free trial")}
           </a>
         </div>
         <button
           type="button"
           className={`nav-toggle${open ? " is-open" : ""}`}
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={t(locale, open ? "Close menu" : "Open menu")}
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => {
@@ -72,25 +79,25 @@ export function Header() {
             <div className="nav-drawer-links">
               {navItems.map((item) => (
                 <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
-                  {item.label}
+                  {label(item)}
                 </Link>
               ))}
             </div>
             <div className="nav-drawer-actions">
               <a className="button secondary" href={loginUrl} onClick={() => setOpen(false)}>
-                Login
+                {t(locale, "Login")}
               </a>
               <a className="button primary" href={signupUrl} onClick={() => setOpen(false)}>
-                Start free trial
+                {t(locale, "Start free trial")}
               </a>
               <a className="button ghost" href={playStoreUrl} onClick={() => setOpen(false)}>
-                Get it on Google Play
+                {t(locale, "Get it on Google Play")}
               </a>
             </div>
           </>
         ) : null}
       </div>
-      {open ? <button type="button" className="nav-scrim" aria-label="Close menu" onClick={() => setOpen(false)} /> : null}
+      {open ? <button type="button" className="nav-scrim" aria-label={t(locale, "Close menu")} onClick={() => setOpen(false)} /> : null}
     </header>
   );
 }

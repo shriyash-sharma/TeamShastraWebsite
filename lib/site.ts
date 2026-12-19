@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { hindiPathFor } from "./seo/landing/hi/paths";
+import { locales, type TranslatedLocale } from "./i18n/locales";
+import { hreflangFor } from "./i18n/paths";
 
 export const marketingUrl = "https://teamshastra.com";
 export const appUrl = "https://app.teamshastra.com";
@@ -214,13 +215,13 @@ export const pages = [
 export function pageMetadata(path: string, title: string, description: string, ogImage = "/opengraph-image"): Metadata {
   const url = `${marketingUrl}${path === "/" ? "" : path}`;
   const image = { url: ogImage, width: 1200, height: 630, alt: title };
-  const hindiPath = hindiPathFor(path);
+  const languages = hreflangFor(path, marketingUrl);
 
   return {
     title,
     description,
     metadataBase: new URL(marketingUrl),
-    alternates: hindiPath ? { canonical: url, languages: hreflangLanguages(path, hindiPath) } : { canonical: url },
+    alternates: languages ? { canonical: url, languages } : { canonical: url },
     robots: { index: true, follow: true },
     verification: { google: googleSiteVerification },
     openGraph: {
@@ -241,33 +242,28 @@ export function pageMetadata(path: string, title: string, description: string, o
   };
 }
 
-/** hreflang map for an English page and its Hindi version; both pages carry the same map. */
-export function hreflangLanguages(englishPath: string, hindiPath: string): Record<string, string> {
-  const english = `${marketingUrl}${englishPath === "/" ? "" : englishPath}`;
-  return { "en-IN": english, "hi-IN": `${marketingUrl}${hindiPath}`, "x-default": english };
-}
-
 /**
- * Metadata for a page under /hi: canonical is the Hindi URL itself, og:locale is hi_IN, and the
- * share image is the English page's card (the OG renderer has no Devanagari font).
+ * Metadata for a translated page (e.g. under /hi): canonical is its own URL, og:locale is the
+ * language's, hreflang lists every version, and the share image is the English page's card.
  */
-export function hindiPageMetadata(
+export function localizedPageMetadata(
+  locale: TranslatedLocale,
   path: string,
-  englishPath: string,
   title: string,
   description: string,
   ogImage: string
 ): Metadata {
   const url = `${marketingUrl}${path}`;
   const image = { url: ogImage, width: 1200, height: 630, alt: title };
+  const languages = hreflangFor(path, marketingUrl);
   return {
     title,
     description,
     metadataBase: new URL(marketingUrl),
-    alternates: { canonical: url, languages: hreflangLanguages(englishPath, path) },
+    alternates: languages ? { canonical: url, languages } : { canonical: url },
     robots: { index: true, follow: true },
     verification: { google: googleSiteVerification },
-    openGraph: { type: "website", siteName: "TeamShastra", locale: "hi_IN", title, description, url, images: [image] },
+    openGraph: { type: "website", siteName: "TeamShastra", locale: locales[locale].ogLocale, title, description, url, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image] }
   };
 }

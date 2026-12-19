@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
-import { hreflangLanguages, marketingUrl, pages, siteContentUpdatedAt } from "@/lib/site";
+import { marketingUrl, pages, siteContentUpdatedAt } from "@/lib/site";
 import { featureLandingPath, featureLandings } from "@/lib/seo/landing/features";
 import { industryLandingPath, industryLandings } from "@/lib/seo/landing/industries";
 import { compareHub, comparePages } from "@/lib/seo/compare";
 import { guidePath, guides } from "@/lib/blog";
 import { helpArticlesFor, helpPath } from "@/lib/help";
-import { hindiPages } from "@/lib/seo/landing/hi";
-import { hindiPathFor } from "@/lib/seo/landing/hi/paths";
+import { hreflangFor } from "@/lib/i18n/paths";
+import { allLocalizedPages } from "@/lib/seo/landing/localized";
 import { getAllSeoSlugs } from "@/lib/seo/slugs";
+import { toolPath, tools, toolsHubPath, toolsUpdatedAt } from "@/lib/tools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(siteContentUpdatedAt);
@@ -46,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  const hindi: MetadataRoute.Sitemap = hindiPages.map((page) => ({
+  const translated: MetadataRoute.Sitemap = allLocalizedPages().map(({ page }) => ({
     url: `${marketingUrl}${page.path}`,
     lastModified: new Date(page.lastUpdated),
     changeFrequency: "monthly" as const,
@@ -70,12 +71,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   ];
 
-  // English pages with a Hindi version list both as hreflang alternates (xhtml:link), as do the Hindi pages.
-  return [...staticPages, ...seoPages, ...landingPages, ...comparisonPages, ...hindi, ...guidePages, ...helpPages].map((entry) => {
-    const path = entry.url.slice(marketingUrl.length) || "/";
-    const hindiPage = hindiPages.find((page) => page.path === path);
-    const englishPath = hindiPage ? hindiPage.enPath : path;
-    const hindiPath = hindiPage ? hindiPage.path : hindiPathFor(path);
-    return hindiPath ? { ...entry, alternates: { languages: hreflangLanguages(englishPath, hindiPath) } } : entry;
+  const toolPages: MetadataRoute.Sitemap = [
+    { url: `${marketingUrl}${toolsHubPath}`, lastModified: new Date(toolsUpdatedAt), changeFrequency: "weekly" as const, priority: 0.85 },
+    ...tools.map((tool) => ({
+      url: `${marketingUrl}${toolPath(tool.slug)}`,
+      lastModified: new Date(tool.dateModified),
+      changeFrequency: "monthly" as const,
+      priority: 0.75
+    }))
+  ];
+
+  // Every version of a translated page (English and each language) lists all versions as hreflang
+  // alternates (xhtml:link), the same map its <head> carries.
+  return [...staticPages, ...seoPages, ...landingPages, ...comparisonPages, ...translated, ...guidePages, ...helpPages, ...toolPages].map((entry) => {
+    const languages = hreflangFor(entry.url.slice(marketingUrl.length) || "/", marketingUrl);
+    return languages ? { ...entry, alternates: { languages } } : entry;
   });
 }

@@ -561,7 +561,8 @@ h3 { font-size: 1.18rem; }
 .seo-index-links a { font-size: 0.82rem; color: var(--brand); font-weight: 650; }
 .seo-index-links a:hover { text-decoration: underline; }
 
-@media (max-width: 960px) {
+/* 1180 px: below this the eight nav links, the language menu and both buttons no longer fit in one row. */
+@media (max-width: 1180px) {
   .nav-shell { padding: 12px 0; }
   .nav-links, .nav-actions { display: none; }
   .nav-toggle { display: flex; }
@@ -699,3 +700,49 @@ html[data-ts-consent] .cookie-banner { display: none; }
 .help-table-wrap caption { text-align: left; color: var(--muted); padding-bottom: 8px; }
 .help-table-wrap th, .help-table-wrap td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
 .help-table-wrap th { background: var(--soft); }
+
+/* Free tools list (home page, tool pages). */
+.tools-directory-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 28px; margin-bottom: 20px; }
+.tools-directory-links h3 { margin: 0 0 8px; font-size: 1rem; color: var(--brand-dark); }
+.tools-directory-links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.tools-directory-links a { color: var(--ink); font-size: 0.93rem; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.tools-directory-links a:hover { color: var(--brand-dark); text-decoration-color: currentColor; }
+@media (max-width: 900px) { .tools-directory-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .tools-directory-links { grid-template-columns: minmax(0, 1fr); } }
+.guide-tools { margin: 18px 0; border-left: 4px solid var(--accent); }
+.guide-tools h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.guide-tools ul { margin: 0; padding-left: 18px; color: var(--muted); }
+.guide-tools li { margin-bottom: 4px; }
+
+/* Language menu (components/LanguageMenu.tsx): one <details> in the header at every width. */
+.lang-menu { position: relative; flex-shrink: 0; }
+.lang-menu-button { list-style: none; display: inline-flex; align-items: center; gap: 4px; min-height: 42px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-weight: 720; font-size: 0.88rem; cursor: pointer; user-select: none; }
+.lang-menu-button::-webkit-details-marker { display: none; }
+.lang-menu-button:hover { border-color: var(--brand); color: var(--brand-dark); }
+.lang-menu-button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.lang-menu-caret { transition: transform 0.18s ease; }
+.lang-menu[open] .lang-menu-caret { transform: rotate(180deg); }
+.lang-menu-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; min-width: 220px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 18px 36px rgba(23, 32, 28, 0.14); }
+.lang-menu-panel ul { margin: 0; padding: 0; list-style: none; }
+.lang-menu-panel a { display: flex; align-items: baseline; gap: 8px; padding: 10px 12px; border-radius: 8px; color: var(--ink); font-weight: 680; font-size: 0.98rem; }
+.lang-menu-panel a:hover, .lang-menu-panel a:focus-visible { background: var(--soft); }
+.lang-menu-panel a.is-current { color: var(--brand-dark); background: rgba(23, 111, 88, 0.08); }
+.lang-menu-panel small { color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+.lang-menu-panel .lang-menu-english { margin-left: auto; }
+@media (max-width: 1180px) {
+  .lang-menu { margin-left: auto; }
+}
+/* Full header row: keep room for the menu (Windows fonts run wider than macOS ones). */
+@media (min-width: 1181px) {
+  .nav-shell { gap: 12px; }
+  .nav-links { gap: 13px; }
+  .lang-menu-caret { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lang-menu-caret { transition: none; } }
+
+/* Indian scripts: prefer each OS's own font for the script (no web font download), and give
+   headings room for vowel signs above and below the line. */
+:lang(hi), :lang(mr) { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif; }
+:lang(gu) { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Nirmala UI", "Noto Sans Gujarati", "Gujarati Sangam MN", sans-serif; }
+:lang(bn) { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Nirmala UI", "Noto Sans Bengali", "Bangla Sangam MN", sans-serif; }
+:lang(hi) :is(h1, h2, h3), :lang(mr) :is(h1, h2, h3), :lang(gu) :is(h1, h2, h3), :lang(bn) :is(h1, h2, h3) { line-height: 1.32; }

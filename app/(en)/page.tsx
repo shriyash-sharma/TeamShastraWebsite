@@ -16,6 +16,8 @@ import {
   youtubeUrl
 } from "@/lib/site";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { ToolsDirectory } from "@/components/tools/ToolsDirectory";
+import { tools } from "@/lib/tools";
 
 export const metadata: Metadata = pageMetadata(
   "/",
@@ -174,6 +176,22 @@ export default function Home() {
         </div>
       </section>
       <AppScreenshotGallery />
+      <section className="section alt" id="free-tools">
+        <div className="section-inner">
+          <div className="section-head">
+            <h2>{tools.length} free tools for service businesses</h2>
+            <p className="section-copy">
+              Make a salary slip, GST invoice or quotation PDF, work out per-day salary, PF and GST, or print a UPI QR. Free, no sign-up, and it all runs in your browser.
+            </p>
+          </div>
+          <ToolsDirectory prefetch={false} />
+          <p className="seo-internal-links">
+            <Link href="/tools" prefetch={false}>
+              See all free tools
+            </Link>
+          </p>
+        </div>
+      </section>
       <SeoFaq items={homeFaqs} title="TeamShastra FAQs" />
       <section className="section alt">
         <div className="section-inner banner">

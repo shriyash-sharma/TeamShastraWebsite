@@ -10,7 +10,7 @@ export const metadata: Metadata = { ...siteMetadata, ...notFoundMetadata };
 
 export default function GlobalNotFound() {
   return (
-    <SiteDocument lang="en">
+    <SiteDocument locale="en">
       <NotFound />
     </SiteDocument>
   );

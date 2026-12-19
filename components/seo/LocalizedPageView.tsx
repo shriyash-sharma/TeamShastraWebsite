@@ -2,24 +2,33 @@ import Link from "next/link";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { SeoBreadcrumbs } from "@/components/seo/SeoBreadcrumbs";
 import { SeoFaq } from "@/components/seo/SeoFaq";
-import { getHindiPageBySlug, type HindiPage } from "@/lib/seo/landing/hi";
+import { locales, localeOfPath, type TranslatedLocale } from "@/lib/i18n/locales";
+import { localizedPageStrings } from "@/lib/i18n/ui";
 import type { HindiSection } from "@/lib/seo/landing/hi/types";
+import { getLocalizedPageBySlug, type LocalizedPage } from "@/lib/seo/landing/localized";
 import { marketingUrl, organizationSchema, playStoreUrl, signupUrl, supportPhoneWhatsApp } from "@/lib/site";
 
 type Props = {
-  page: HindiPage;
+  page: LocalizedPage;
 };
+
+/** The language of a translated page, from its path prefix. */
+function localeOf(page: LocalizedPage): TranslatedLocale {
+  return localeOfPath(page.path) as TranslatedLocale;
+}
 
 type Crumb = { label: string; href?: string };
 
-export function hindiBreadcrumbs(page: HindiPage): Crumb[] {
-  if (page.kind === "home") return [{ label: "होम" }];
-  const hub = page.kind === "feature" ? { label: "फ़ीचर", href: "/features" } : { label: "इंडस्ट्री", href: "/industries" };
-  return [{ label: "होम", href: "/hi" }, hub, { label: page.name }];
+export function localizedBreadcrumbs(page: LocalizedPage): Crumb[] {
+  const locale = localeOf(page);
+  const text = localizedPageStrings[locale];
+  if (page.kind === "home") return [{ label: text.home }];
+  const hub = page.kind === "feature" ? { label: text.features, href: "/features" } : { label: text.industries, href: "/industries" };
+  return [{ label: text.home, href: locales[locale].homePath }, hub, { label: page.name }];
 }
 
-/** One @graph per Hindi page. Every string here is also visible on the page. */
-function HindiStructuredData({ page }: Props) {
+/** One @graph per translated page. Every string here is also visible on the page. */
+function LocalizedStructuredData({ page }: Props) {
   const pageUrl = `${marketingUrl}${page.path}`;
   const websiteId = `${marketingUrl}/#website`;
   const graph = [
@@ -31,14 +40,14 @@ function HindiStructuredData({ page }: Props) {
       url: pageUrl,
       name: page.title,
       description: page.metaDescription,
-      inLanguage: "hi-IN",
+      inLanguage: locales[localeOf(page)].tag,
       dateModified: page.lastUpdated,
       isPartOf: { "@id": websiteId },
       publisher: { "@id": organizationSchema["@id"] }
     },
     {
       "@type": "BreadcrumbList",
-      itemListElement: hindiBreadcrumbs(page).map((crumb, index) => ({
+      itemListElement: localizedBreadcrumbs(page).map((crumb, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: crumb.label,
@@ -95,25 +104,27 @@ function SectionBody({ section }: { section: HindiSection }) {
   );
 }
 
-export function HindiPageView({ page }: Props) {
+export function LocalizedPageView({ page }: Props) {
+  const locale = localeOf(page);
+  const text = localizedPageStrings[locale];
   const related = page.related.flatMap((slug) => {
-    const target = getHindiPageBySlug(slug);
+    const target = getLocalizedPageBySlug(locale, slug);
     return target ? [target] : [];
   });
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <HindiStructuredData page={page} />
+      <LocalizedStructuredData page={page} />
       <section className="page-hero">
         <div className="section-inner">
-          {page.kind === "home" ? null : <SeoBreadcrumbs items={hindiBreadcrumbs(page)} />}
-          <LanguageSwitch hindiPath={page.path} englishPath={page.enPath} />
+          {page.kind === "home" ? null : <SeoBreadcrumbs items={localizedBreadcrumbs(page)} />}
+          <LanguageSwitch translatedPath={page.path} englishPath={page.enPath} />
           <span className="eyebrow">{page.eyebrow}</span>
           <h1>{page.h1}</h1>
           <p className="page-lead">{page.intro}</p>
           <div className="hero-actions">
-            <a className="button primary" href={playStoreUrl}>Google Play से ऐप लें</a>
-            <a className="button secondary" href={signupUrl}>फ्री ट्रायल शुरू करें</a>
+            <a className="button primary" href={playStoreUrl}>{text.getApp}</a>
+            <a className="button secondary" href={signupUrl}>{text.startTrial}</a>
           </div>
         </div>
       </section>
@@ -129,20 +140,20 @@ export function HindiPageView({ page }: Props) {
 
       <SeoFaq
         items={page.faqs}
-        title="सवाल-जवाब"
+        title={text.faqTitle}
         id="faq"
-        intro="मालिक और मैनेजर अक्सर यही पूछते हैं।"
+        intro={text.faqIntro}
         questionHeadings
       />
 
       {related.length ? (
         <section className="section alt">
           <div className="section-inner seo-prose">
-            <h2>हिंदी में और पढ़ें</h2>
+            <h2>{text.moreInLanguage}</h2>
             <p className="seo-internal-links">
               {related.map((target) => <Link key={target.path} href={target.path}>{target.name}</Link>)}
-              <Link href="/hi">हिंदी होम</Link>
-              <Link href="/pricing">कीमत (English)</Link>
+              <Link href={locales[locale].homePath}>{text.languageHome}</Link>
+              <Link href="/pricing">{text.pricingInEnglish}</Link>
             </p>
           </div>
         </section>
@@ -151,12 +162,12 @@ export function HindiPageView({ page }: Props) {
       <section className="section alt">
         <div className="section-inner banner">
           <div>
-            <h2>अपनी टीम के साथ आज़माइए</h2>
-            <p>हर नई कंपनी को 30 दिन का फ्री Growth ट्रायल मिलता है, सारे फ़ीचर के साथ। सवाल हो तो WhatsApp कीजिए, सोमवार से शनिवार, सुबह 10 से शाम 7 बजे तक।</p>
+            <h2>{text.bannerTitle}</h2>
+            <p>{text.bannerText}</p>
           </div>
           <div className="seo-cta-actions">
-            <a className="button primary" href={playStoreUrl}>Google Play से ऐप लें</a>
-            <a className="button secondary" href={supportPhoneWhatsApp}>WhatsApp पर पूछें</a>
+            <a className="button primary" href={playStoreUrl}>{text.getApp}</a>
+            <a className="button secondary" href={supportPhoneWhatsApp}>{text.askOnWhatsApp}</a>
           </div>
         </div>
       </section>

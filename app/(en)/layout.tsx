@@ -4,5 +4,5 @@ import "../globals.css";
 export const metadata = siteMetadata;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <SiteDocument lang="en">{children}</SiteDocument>;
+  return <SiteDocument locale="en">{children}</SiteDocument>;
 }
