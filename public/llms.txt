@@ -53,6 +53,10 @@ Some capabilities (customer portal, bulk data export, data restore from a snapsh
 - Field expenses (India): https://teamshastra.com/field-expense-software-india
 - Field service (India): https://teamshastra.com/field-service-management-software-india
 - Attendance (India): https://teamshastra.com/attendance-management-software-india
+- Digital work orders: https://teamshastra.com/digital-work-orders
+- Field employee tracking: https://teamshastra.com/field-employee-tracking
+- Service report software: https://teamshastra.com/service-report-software
+- Technician management: https://teamshastra.com/technician-management-software
 - Solutions: https://teamshastra.com/solutions
 - Locations: https://teamshastra.com/locations
 - Industries: https://teamshastra.com/industries
@@ -151,6 +155,52 @@ Some capabilities (customer portal, bulk data export, data restore from a snapsh
 - Service report format: a template your customers will actually read: https://teamshastra.com/blog/service-report-format
 - Job card format for service technicians heading out to a job: https://teamshastra.com/blog/job-card-format
 
+## Compare
+
+- All comparisons: https://teamshastra.com/compare
+- TeamShastra vs Vyapar: https://teamshastra.com/vyapar-alternative
+- TeamShastra vs Khatabook: https://teamshastra.com/compare/teamshastra-vs-khatabook
+- TeamShastra vs myBillBook: https://teamshastra.com/compare/teamshastra-vs-mybillbook
+- TeamShastra vs Zoho FSM: https://teamshastra.com/compare/teamshastra-vs-zoho-fsm
+
+## Cities
+
+Field service management pages for teams in these cities (all cities: https://teamshastra.com/locations).
+
+- Mumbai: https://teamshastra.com/field-service-management-mumbai
+- Delhi: https://teamshastra.com/field-service-management-delhi
+- Pune: https://teamshastra.com/field-service-management-pune
+- Bengaluru: https://teamshastra.com/field-service-management-bengaluru
+- Hyderabad: https://teamshastra.com/field-service-management-hyderabad
+- Chennai: https://teamshastra.com/field-service-management-chennai
+- Kolkata: https://teamshastra.com/field-service-management-kolkata
+- Ahmedabad: https://teamshastra.com/field-service-management-ahmedabad
+- Surat: https://teamshastra.com/field-service-management-surat
+- Jaipur: https://teamshastra.com/field-service-management-jaipur
+- Lucknow: https://teamshastra.com/field-service-management-lucknow
+- Coimbatore: https://teamshastra.com/field-service-management-coimbatore
+- Vadodara: https://teamshastra.com/field-service-management-vadodara
+- Indore: https://teamshastra.com/field-service-management-indore
+
+## Hindi pages (हिंदी)
+
+Hindi versions of key pages, written for Hindi readers (each links to its English page; the header language menu switches between them).
+
+- Home (field service app in Hindi): https://teamshastra.com/hi
+- Jobs & work orders: https://teamshastra.com/hi/features/job-work-order-management
+- GPS attendance with selfie: https://teamshastra.com/hi/features/gps-attendance-app
+- Staff salary & payroll: https://teamshastra.com/hi/features/staff-salary-payroll
+- Salary advances & payslips: https://teamshastra.com/hi/features/salary-advance-payslip
+- GST billing & invoices: https://teamshastra.com/hi/features/gst-billing-invoice
+- Quotations & estimates: https://teamshastra.com/hi/features/quotation-estimate-app
+- AMC contracts: https://teamshastra.com/hi/features/amc-contract-management
+- Field expenses: https://teamshastra.com/hi/features/field-expense-tracking
+- Hindi & Indian languages: https://teamshastra.com/hi/features/hindi-multi-language-app
+- AC & HVAC service: https://teamshastra.com/hi/hvac-service-management
+- CCTV & security installers: https://teamshastra.com/hi/industries/cctv-installer-software
+- RO & water purifier service: https://teamshastra.com/hi/industries/ro-water-purifier-service-software
+- Appliance repair: https://teamshastra.com/hi/industries/appliance-repair-service-software
+
 ## Free tools
 
 Free online tools for Indian service businesses: no sign-up and nothing to install; documents are saved as PDF from the browser. Each tool page also explains how the TeamShastra app does the same job every day (Android app on Google Play).
@@ -221,6 +271,7 @@ Free online tools for Indian service businesses: no sign-up and nothing to insta
 ## Legal and support
 
 - Privacy: https://teamshastra.com/privacy
+- Privacy information (short page): https://teamshastra.com/privacy-policy
 - Terms: https://teamshastra.com/terms
 - Cookies: https://teamshastra.com/cookies
 - Account deletion: https://teamshastra.com/account-deletion
