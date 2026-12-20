@@ -17,6 +17,15 @@ function visitorIp(request: Request): string | null {
   return null;
 }
 
+/** Loopback or private-network address: a local `next start`/`next dev`, not a real visitor. */
+export function isLocalIp(ip: string | null): boolean {
+  if (!ip) return false;
+  const v4 = ip.replace(/^::ffff:/i, "");
+  if (/^(127\.|10\.|192\.168\.|169\.254\.)/.test(v4) || /^172\.(1[6-9]|2\d|3[01])\./.test(v4)) return true;
+  const v6 = ip.toLowerCase();
+  return v6 === "::1" || /^f[cd][0-9a-f]{2}:/.test(v6) || v6.startsWith("fe80:");
+}
+
 export async function proxySupport(
   path: string,
   request: Request,
@@ -31,6 +40,11 @@ export async function proxySupport(
   if (session) headers.set("x-visitor-session", session);
 
   const ip = visitorIp(request);
+  // Local builds (e2e, Lighthouse, previews) would otherwise log 127.0.0.1 visits in the production
+  // "Website visitors" list. Drop presence pings from local callers unless a backend was set explicitly.
+  if (path === "/visitor/presence" && isLocalIp(ip) && !process.env.SUPPORT_API_BASE_URL) {
+    return new Response(null, { status: 204 });
+  }
   if (ip) {
     headers.set("x-forwarded-for", ip);
     headers.set("x-real-ip", ip);
