@@ -103,28 +103,45 @@ for (const tool of tools) {
   });
 }
 
-test("salary slip: typing updates the slip and print shows only the document", async ({ page }) => {
+test("salary slip: four boxes make a slip, print shows only the document", async ({ page }) => {
   await dismissCookies(page);
   await page.goto("/tools/salary-slip-generator");
+  // Extras start folded so a first-time visitor sees only the boxes that matter.
+  await expect(page.getByLabel("UAN (PF)")).toBeHidden();
   await page.getByLabel("Business name").fill("Sharma AC Service");
-  await page.getByLabel("Name", { exact: true }).first().fill("Ravi Kumar");
-  await page.getByLabel("Days paid").fill("24");
+  await page.getByLabel("Employee name").fill("Ravi Kumar");
+  await page.getByLabel("Monthly salary (₹)").fill("18000");
+  await page.getByLabel(/^Days paid/).fill("24");
   const paper = page.locator(".tool-print-area");
   await expect(paper).toContainText("Sharma AC Service");
   await expect(paper).toContainText("Ravi Kumar");
   await expect(paper).toContainText("24 of 26");
-  // 12,000 + 3,000 + 1,500 + 1,500 for 26 days, 24 paid. Each line is prorated and rounded to paise,
-  // as payslips print them: 11,076.92 + 2,769.23 + 1,384.62 + 1,384.62 = 16,615.39 gross.
-  await expect(paper).toContainText("₹11,076.92");
-  await expect(paper).toContainText("₹16,615.39");
+  // 18,000 ÷ 26 × 24 = 16,615.38; no deductions unless the visitor adds them.
+  await expect(paper).toContainText("₹16,615.38");
+  await expect(paper.locator(".doc-net")).toContainText("₹16,615.38");
+  // Opening "More options" reveals the extras, and PF/ESI still work.
+  await page.getByText("Overtime, bonus, PF, ESI, deductions").click();
+  await page.getByLabel("Work out ESI at 0.75% if gross is ₹21,000 or less").check();
+  await expect(paper).toContainText("ESI (0.75%)");
   await page.emulateMedia({ media: "print" });
   await expect(page.locator(".site-header")).toBeHidden();
   await expect(page.locator(".tool-form")).toBeHidden();
+  await expect(page.locator(".tool-fab")).toBeHidden();
   await expect(paper).toBeVisible();
   // Saved for next time.
   await page.emulateMedia({ media: "screen" });
   await page.reload();
   await expect(page.getByLabel("Business name")).toHaveValue("Sharma AC Service");
+});
+
+test("on a phone, a Download PDF button stays in reach while filling the form", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await dismissCookies(page);
+  await page.goto("/tools/gst-invoice-generator");
+  const fab = page.locator(".tool-fab");
+  await expect(fab).toBeVisible();
+  await page.locator(".tool-print-area").scrollIntoViewIfNeeded();
+  await expect(fab).toBeHidden();
 });
 
 test("GST invoice: same state splits CGST and SGST, other state is IGST", async ({ page }) => {
@@ -133,6 +150,7 @@ test("GST invoice: same state splits CGST and SGST, other state is IGST", async 
   const paper = page.locator(".tool-print-area");
   await expect(paper).toContainText("CGST 9%");
   await expect(paper).toContainText("₹1,770.00");
+  await page.getByText("Address, phone, GSTIN, state").click();
   await page.getByLabel("Place of supply (state)").selectOption("29");
   await expect(paper).toContainText("IGST 18%");
   await expect(paper).not.toContainText("CGST");

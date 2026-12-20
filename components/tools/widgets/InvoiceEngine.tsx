@@ -8,6 +8,7 @@ import {
   CheckField,
   DocHeader,
   FieldGroup,
+  MoreOptions,
   PrintBar,
   SelectField,
   TextArea,
@@ -70,6 +71,7 @@ export function InvoiceEngine({ variant }: { variant: InvoiceVariant }) {
   const [showPrices, setShowPrices] = useState(true);
   const [discount, setDiscount] = useState("");
   const [roundOff, setRoundOff] = useState(true);
+  const [detailedItems, setDetailedItems] = useState(false);
   const [notes, setNotes] = useState(variant.defaultNotes);
   const [terms, setTerms] = useState(variant.defaultTerms);
 
@@ -120,37 +122,49 @@ export function InvoiceEngine({ variant }: { variant: InvoiceVariant }) {
   const stateOptions = gstStates.map((state) => ({ value: state.code, label: `${state.code} ${state.name}` }));
   const stateLabel = (code: string) => gstStates.find((state) => state.code === code)?.name ?? code;
 
+  const itemFields = (item: Item, index: number) => (
+    <div className="tool-item" key={index}>
+      <TextField label={`Item ${index + 1}`} value={item.description} onChange={(v) => setItem(index, "description", v)} placeholder="Description" />
+      <div className="tool-row tool-row-4">
+        <TextField label="Qty" value={item.qty} onChange={(v) => setItem(index, "qty", v)} inputMode="decimal" />
+        {priced ? <TextField label="Rate (₹)" value={item.rate} onChange={(v) => setItem(index, "rate", v)} inputMode="decimal" /> : null}
+        {gstOn ? <SelectField label="GST" value={item.gst} onChange={(v) => setItem(index, "gst", v)} options={rateOptions} /> : null}
+        {detailedItems && variant.gst ? <TextField label="HSN/SAC" value={item.hsn} onChange={(v) => setItem(index, "hsn", v)} inputMode="numeric" /> : null}
+        {detailedItems ? <TextField label="Unit" value={item.unit} onChange={(v) => setItem(index, "unit", v)} /> : null}
+      </div>
+      {items.length > 1 ? (
+        <button type="button" className="tool-link-button" onClick={() => setItems(items.filter((_, i) => i !== index))}>
+          Remove item {index + 1}
+        </button>
+      ) : null}
+    </div>
+  );
+
   const form = (
     <>
       <BusinessFields business={business} setBusiness={setBusiness} showGstin={variant.gst} />
-      {variant.gst ? (
-        <FieldGroup title="GST">
-          <CheckField label="Charge GST on this document" checked={withGst} onChange={setWithGst} />
-          {withGst ? (
-            <SelectField
-              label="Your state"
-              value={sellerState.code}
-              onChange={(code) => setSellerState({ code })}
-              options={stateOptions}
-              hint="Same state as the customer: CGST + SGST. Different state: IGST."
-            />
-          ) : null}
-        </FieldGroup>
-      ) : null}
       <FieldGroup title={variant.partyLabel}>
-        <TextField label="Name" value={party.name} onChange={(name) => setParty({ ...party, name })} />
-        <TextArea label="Address" value={party.address} onChange={(address) => setParty({ ...party, address })} rows={2} />
-        <div className="tool-row">
-          <TextField label="Phone" type="tel" value={party.phone} onChange={(phone) => setParty({ ...party, phone })} />
-          {variant.gst ? (
-            <TextField label="GSTIN (if any)" value={party.gstin} maxLength={15} onChange={(gstin) => setParty({ ...party, gstin: gstin.toUpperCase() })} />
+        <TextField label={/supplier|vendor/i.test(variant.partyLabel) ? "Supplier name" : "Customer name"} value={party.name} onChange={(name) => setParty({ ...party, name })} />
+        <MoreOptions label={variant.gst ? "Address, phone, GSTIN, state" : "Address, phone"}>
+          <TextArea label="Address" value={party.address} onChange={(address) => setParty({ ...party, address })} rows={2} />
+          <div className="tool-row">
+            <TextField label="Phone" type="tel" value={party.phone} onChange={(phone) => setParty({ ...party, phone })} />
+            {variant.gst ? (
+              <TextField label="GSTIN (if any)" value={party.gstin} maxLength={15} onChange={(gstin) => setParty({ ...party, gstin: gstin.toUpperCase() })} />
+            ) : null}
+          </div>
+          {gstOn || variant.showSupplyFields ? (
+            <SelectField label="Place of supply (state)" value={party.state} onChange={(state) => setParty({ ...party, state })} options={stateOptions} />
           ) : null}
-        </div>
-        {gstOn || variant.showSupplyFields ? (
-          <SelectField label="Place of supply (state)" value={party.state} onChange={(state) => setParty({ ...party, state })} options={stateOptions} />
-        ) : null}
+        </MoreOptions>
       </FieldGroup>
-      <FieldGroup title="Details">
+      <FieldGroup title="Items">
+        {items.map(itemFields)}
+        <button type="button" className="button secondary" onClick={() => setItems([...items, { ...blankItem }])}>
+          Add item
+        </button>
+      </FieldGroup>
+      <MoreOptions label={`${variant.numberLabel}, date${variant.gst ? ", GST" : ""}, discount, notes`}>
         <div className="tool-row">
           <TextField label={variant.numberLabel} value={number} onChange={setNumber} />
           <TextField label="Date" type="date" value={date} onChange={setDate} />
@@ -162,49 +176,41 @@ export function InvoiceEngine({ variant }: { variant: InvoiceVariant }) {
           <TextField label={variant.extraField.label} value={extra} onChange={setExtra} placeholder={variant.extraField.placeholder} />
         ) : null}
         {variant.pricesOptional ? <CheckField label="Show prices" checked={showPrices} onChange={setShowPrices} /> : null}
-      </FieldGroup>
-      <FieldGroup title="Items">
-        {items.map((item, index) => (
-          <div className="tool-item" key={index}>
-            <TextField label={`Item ${index + 1}`} value={item.description} onChange={(v) => setItem(index, "description", v)} placeholder="Description" />
-            <div className="tool-row tool-row-4">
-              {variant.gst ? <TextField label="HSN/SAC" value={item.hsn} onChange={(v) => setItem(index, "hsn", v)} inputMode="numeric" /> : null}
-              <TextField label="Qty" value={item.qty} onChange={(v) => setItem(index, "qty", v)} inputMode="decimal" />
-              <TextField label="Unit" value={item.unit} onChange={(v) => setItem(index, "unit", v)} />
-              {priced ? <TextField label="Rate (₹)" value={item.rate} onChange={(v) => setItem(index, "rate", v)} inputMode="decimal" /> : null}
-              {gstOn ? <SelectField label="GST" value={item.gst} onChange={(v) => setItem(index, "gst", v)} options={rateOptions} /> : null}
-            </div>
-            {items.length > 1 ? (
-              <button type="button" className="tool-link-button" onClick={() => setItems(items.filter((_, i) => i !== index))}>
-                Remove item {index + 1}
-              </button>
+        {variant.gst ? (
+          <>
+            <CheckField label="Charge GST on this document" checked={withGst} onChange={setWithGst} />
+            {withGst ? (
+              <SelectField
+                label="Your state"
+                value={sellerState.code}
+                onChange={(code) => setSellerState({ code })}
+                options={stateOptions}
+                hint="Same state as the customer: CGST + SGST. Different state: IGST."
+              />
             ) : null}
-          </div>
-        ))}
-        <button type="button" className="button secondary" onClick={() => setItems([...items, { ...blankItem }])}>
-          Add item
-        </button>
+          </>
+        ) : null}
+        <CheckField label={variant.gst ? "Add HSN/SAC and unit to items" : "Add a unit to items"} checked={detailedItems} onChange={setDetailedItems} />
         {priced ? (
           <div className="tool-row">
             <TextField label="Discount (₹)" value={discount} onChange={setDiscount} inputMode="decimal" />
             <CheckField label="Round off total" checked={roundOff} onChange={setRoundOff} />
           </div>
         ) : null}
-      </FieldGroup>
-      {variant.showBank && priced ? (
-        <FieldGroup title="Payment details" open={false}>
-          <TextField label="Bank name" value={bank.bankName} onChange={(bankName) => setBank({ ...bank, bankName })} />
-          <div className="tool-row">
-            <TextField label="Account number" value={bank.account} onChange={(account) => setBank({ ...bank, account })} inputMode="numeric" />
-            <TextField label="IFSC" value={bank.ifsc} onChange={(ifsc) => setBank({ ...bank, ifsc: ifsc.toUpperCase() })} />
-          </div>
-          <TextField label="UPI ID" value={bank.upi} onChange={(upi) => setBank({ ...bank, upi })} placeholder="yourshop@okaxis" />
-        </FieldGroup>
-      ) : null}
-      <FieldGroup title="Notes and terms" open={false}>
+        {variant.showBank && priced ? (
+          <>
+            <p className="tool-more-title">Payment details</p>
+            <TextField label="Bank name" value={bank.bankName} onChange={(bankName) => setBank({ ...bank, bankName })} />
+            <div className="tool-row">
+              <TextField label="Account number" value={bank.account} onChange={(account) => setBank({ ...bank, account })} inputMode="numeric" />
+              <TextField label="IFSC" value={bank.ifsc} onChange={(ifsc) => setBank({ ...bank, ifsc: ifsc.toUpperCase() })} />
+            </div>
+            <TextField label="UPI ID" value={bank.upi} onChange={(upi) => setBank({ ...bank, upi })} placeholder="yourshop@okaxis" />
+          </>
+        ) : null}
         <TextArea label="Notes" value={notes} onChange={setNotes} rows={2} />
         <TextArea label="Terms" value={terms} onChange={setTerms} rows={3} />
-      </FieldGroup>
+      </MoreOptions>
     </>
   );
 

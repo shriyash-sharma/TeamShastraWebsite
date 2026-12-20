@@ -8,6 +8,7 @@ import {
   CheckField,
   DocHeader,
   FieldGroup,
+  MoreOptions,
   NumberField,
   PrintBar,
   SelectField,
@@ -28,20 +29,15 @@ export function SalarySlipGenerator() {
   const [workingDays, setWorkingDays] = useState("26");
   const [paidDays, setPaidDays] = useState("26");
   const [prorate, setProrate] = useState(true);
-  const [earnings, setEarnings] = useState<Row[]>([
-    { label: "Basic", amount: "12000" },
-    { label: "HRA", amount: "3000" },
-    { label: "Conveyance", amount: "1500" },
-    { label: "Special allowance", amount: "1500" }
-  ]);
+  const [earnings, setEarnings] = useState<Row[]>([{ label: "Basic salary", amount: "15000" }]);
   const [extras, setExtras] = useState<Row[]>([
     { label: "Overtime", amount: "" },
     { label: "Bonus / incentive", amount: "" }
   ]);
   const [autoPf, setAutoPf] = useState(false);
-  const [autoEsi, setAutoEsi] = useState(true);
+  const [autoEsi, setAutoEsi] = useState(false);
   const [deductions, setDeductions] = useState<Row[]>([
-    { label: "Professional tax", amount: "200" },
+    { label: "Professional tax", amount: "" },
     { label: "Salary advance recovery", amount: "" },
     { label: "TDS", amount: "" }
   ]);
@@ -102,57 +98,69 @@ export function SalarySlipGenerator() {
   const form = (
     <>
       <BusinessFields business={business} setBusiness={setBusiness} title="Company" />
-      <FieldGroup title="Employee">
+      <FieldGroup title="Employee and salary">
         <div className="tool-row">
-          <TextField label="Name" value={employee.name} onChange={set("name")} placeholder="Ravi Kumar" />
-          <TextField label="Employee ID" value={employee.code} onChange={set("code")} />
+          <TextField label="Employee name" value={employee.name} onChange={set("name")} placeholder="Ravi Kumar" />
+          <TextField label="Salary month" type="month" value={month} onChange={setMonth} />
         </div>
         <div className="tool-row">
-          <TextField label="Designation" value={employee.designation} onChange={set("designation")} />
-          <TextField label="Date of joining" type="date" value={employee.joining} onChange={set("joining")} />
-        </div>
-        <div className="tool-row">
-          <TextField label="UAN (PF)" value={employee.uan} onChange={set("uan")} inputMode="numeric" />
-          <TextField label="PAN" value={employee.pan} onChange={(v) => set("pan")(v.toUpperCase())} maxLength={10} />
-        </div>
-        <TextField label="Bank account (last 4 digits is enough)" value={employee.bank} onChange={set("bank")} />
-      </FieldGroup>
-      <FieldGroup title="Month and days">
-        <TextField label="Salary month" type="month" value={month} onChange={setMonth} />
-        <SelectField
-          label="Days in a salary month"
-          value={divisor}
-          onChange={setDivisor}
-          options={[
-            { value: "26", label: "26 days (Sundays already paid)" },
-            { value: "30", label: "30 days" },
-            { value: "calendar", label: "Actual days in the month" },
-            { value: "custom", label: "My own number" }
-          ]}
-        />
-        <div className="tool-row">
-          <NumberField label="Working days" value={workingDays} onChange={(v) => { setDivisor("custom"); setWorkingDays(v); }} />
-          <NumberField label="Days paid" value={paidDays} onChange={setPaidDays} hint="Present + paid leave + paid holidays" />
-        </div>
-        <CheckField label="Cut fixed pay for unpaid days" checked={prorate} onChange={setProrate} />
-      </FieldGroup>
-      <FieldGroup title="Monthly earnings (full month)">{editRows(earnings, setEarnings, "Add an earning")}</FieldGroup>
-      <FieldGroup title="This month only">{editRows(extras, setExtras, "Add another")}</FieldGroup>
-      <FieldGroup title="Deductions">
-        <CheckField label="Work out PF at 12% of Basic + DA" checked={autoPf} onChange={setAutoPf} hint="Wages up to ₹25,000" />
-        <CheckField label="Work out ESI at 0.75% if gross is ₹21,000 or less" checked={autoEsi} onChange={setAutoEsi} />
-        {editRows(deductions, setDeductions, "Add a deduction")}
-      </FieldGroup>
-      <FieldGroup title="Payment" open={false}>
-        <div className="tool-row">
-          <SelectField
-            label="Paid by"
-            value={payment.mode}
-            onChange={(mode) => setPayment({ ...payment, mode })}
-            options={["Bank transfer", "UPI", "Cash", "Cheque"].map((value) => ({ value, label: value }))}
+          <NumberField
+            label="Monthly salary (₹)"
+            value={earnings[0]?.amount ?? ""}
+            onChange={(amount) => setEarnings(earnings.map((row, i) => (i === 0 ? { ...row, amount } : row)))}
+            hint={earnings.length > 1 ? "First line of the breakup below" : "Full month, before cuts"}
           />
-          <TextField label="Payment date" type="date" value={payment.date} onChange={(date) => setPayment({ ...payment, date })} />
+          <NumberField label={`Days paid (out of ${workingDays || 26})`} value={paidDays} onChange={setPaidDays} hint="Present + paid leave + holidays" />
         </div>
+        <MoreOptions label="Salary breakup (HRA, allowances)">
+          {editRows(earnings, setEarnings, "Add an earning")}
+        </MoreOptions>
+        <MoreOptions label="Overtime, bonus, PF, ESI, deductions">
+          <p className="tool-more-title">This month only</p>
+          {editRows(extras, setExtras, "Add another")}
+          <p className="tool-more-title">Deductions</p>
+          <CheckField label="Work out PF at 12% of Basic + DA" checked={autoPf} onChange={setAutoPf} hint="Wages up to ₹25,000" />
+          <CheckField label="Work out ESI at 0.75% if gross is ₹21,000 or less" checked={autoEsi} onChange={setAutoEsi} />
+          {editRows(deductions, setDeductions, "Add a deduction")}
+        </MoreOptions>
+        <MoreOptions label="Employee ID, UAN, PAN, bank, payment">
+          <div className="tool-row">
+            <TextField label="Employee ID" value={employee.code} onChange={set("code")} />
+            <TextField label="Designation" value={employee.designation} onChange={set("designation")} />
+          </div>
+          <div className="tool-row">
+            <TextField label="Date of joining" type="date" value={employee.joining} onChange={set("joining")} />
+            <TextField label="UAN (PF)" value={employee.uan} onChange={set("uan")} inputMode="numeric" />
+          </div>
+          <div className="tool-row">
+            <TextField label="PAN" value={employee.pan} onChange={(v) => set("pan")(v.toUpperCase())} maxLength={10} />
+            <TextField label="Bank account (last 4 digits)" value={employee.bank} onChange={set("bank")} />
+          </div>
+          <div className="tool-row">
+            <SelectField
+              label="Paid by"
+              value={payment.mode}
+              onChange={(mode) => setPayment({ ...payment, mode })}
+              options={["Bank transfer", "UPI", "Cash", "Cheque"].map((value) => ({ value, label: value }))}
+            />
+            <TextField label="Payment date" type="date" value={payment.date} onChange={(date) => setPayment({ ...payment, date })} />
+          </div>
+        </MoreOptions>
+        <MoreOptions label="Working days rule">
+          <SelectField
+            label="Days in a salary month"
+            value={divisor}
+            onChange={setDivisor}
+            options={[
+              { value: "26", label: "26 days (Sundays already paid)" },
+              { value: "30", label: "30 days" },
+              { value: "calendar", label: "Actual days in the month" },
+              { value: "custom", label: "My own number" }
+            ]}
+          />
+          <NumberField label="Working days" value={workingDays} onChange={(v) => { setDivisor("custom"); setWorkingDays(v); }} />
+          <CheckField label="Cut fixed pay for unpaid days" checked={prorate} onChange={setProrate} />
+        </MoreOptions>
       </FieldGroup>
     </>
   );

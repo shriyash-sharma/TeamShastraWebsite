@@ -10,11 +10,13 @@ const customerFields = [
 
 const jobCard: FormDocConfig = {
   tool: "job-card-generator",
+  quick: ["customer", "phone", "equipment", "complaint", "work"],
+  quickTitle: "Job",
   docTitle: "Job Card",
   numberPrefix: "JC",
   groups: [
     {
-      title: "Job",
+      title: "Job no., date, technician, priority",
       fields: [
         { key: "number", label: "Job card no.", half: true },
         { key: "date", label: "Date", type: "date", today: true, half: true },
@@ -24,9 +26,9 @@ const jobCard: FormDocConfig = {
         { key: "visitTime", label: "Visit time", type: "time", half: true }
       ]
     },
-    { title: "Customer", fields: customerFields },
+    { title: "Customer address and phone", fields: customerFields },
     {
-      title: "Equipment and problem",
+      title: "Serial no., checks, parts",
       fields: [
         { key: "equipment", label: "Equipment / model", placeholder: "Split AC 1.5 ton, Brand X", half: true },
         { key: "serial", label: "Serial no.", half: true },
@@ -42,7 +44,7 @@ const jobCard: FormDocConfig = {
       ]
     },
     {
-      title: "Close the job",
+      title: "Time in/out, status, amount",
       fields: [
         { key: "timeIn", label: "Time in", type: "time", half: true },
         { key: "timeOut", label: "Time out", type: "time", half: true },
@@ -69,11 +71,13 @@ const jobCard: FormDocConfig = {
 
 const serviceReport: FormDocConfig = {
   tool: "service-report-generator",
+  quick: ["customer", "equipment", "observation", "action"],
+  quickTitle: "Visit",
   docTitle: "Service Report",
   numberPrefix: "SR",
   groups: [
     {
-      title: "Visit",
+      title: "Report no., date, engineer, contract",
       fields: [
         { key: "number", label: "Report no.", half: true },
         { key: "date", label: "Visit date", type: "date", today: true, half: true },
@@ -82,9 +86,9 @@ const serviceReport: FormDocConfig = {
         { key: "contract", label: "AMC / contract no. (if any)" }
       ]
     },
-    { title: "Customer", fields: customerFields },
+    { title: "Customer address and phone", fields: customerFields },
     {
-      title: "Findings",
+      title: "Serial no., parts, next visit",
       fields: [
         { key: "equipment", label: "Equipment / model", half: true },
         { key: "serial", label: "Serial no.", half: true },
@@ -97,7 +101,7 @@ const serviceReport: FormDocConfig = {
       ]
     },
     {
-      title: "Customer sign-off",
+      title: "Customer rating and feedback",
       fields: [
         { key: "rating", label: "Customer rating", type: "select", options: ["Not asked", "5 - Excellent", "4 - Good", "3 - Okay", "2 - Poor", "1 - Very poor"] },
         { key: "feedback", label: "Customer feedback", type: "textarea" }
@@ -121,12 +125,14 @@ const serviceReport: FormDocConfig = {
 
 const paymentReceipt: FormDocConfig = {
   tool: "payment-receipt-generator",
+  quick: ["payer", "amount", "mode", "against"],
+  quickTitle: "Receipt",
   docTitle: "Payment Receipt",
   numberPrefix: "RCPT",
   showGstin: true,
   groups: [
     {
-      title: "Receipt",
+      title: "Receipt no., date, reference, balance",
       fields: [
         { key: "number", label: "Receipt no.", half: true },
         { key: "date", label: "Date", type: "date", today: true, half: true },
@@ -152,11 +158,13 @@ const paymentReceipt: FormDocConfig = {
 
 const warrantyCard: FormDocConfig = {
   tool: "warranty-card-generator",
+  quick: ["product", "period", "customer", "phone"],
+  quickTitle: "Warranty",
   docTitle: "Warranty Card",
   numberPrefix: "WC",
   groups: [
     {
-      title: "Product",
+      title: "Warranty no., dates, serial numbers",
       fields: [
         { key: "number", label: "Warranty no.", half: true },
         { key: "date", label: "Installation date", type: "date", today: true, half: true },
@@ -166,9 +174,9 @@ const warrantyCard: FormDocConfig = {
         { key: "until", label: "Valid until", type: "date", half: true }
       ]
     },
-    { title: "Customer", fields: [...customerFields, { key: "invoice", label: "Invoice no." }] },
+    { title: "Customer address, invoice no.", fields: [...customerFields, { key: "invoice", label: "Invoice no." }] },
     {
-      title: "Terms",
+      title: "What is covered, how to claim",
       fields: [
         {
           key: "covered",

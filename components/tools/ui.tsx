@@ -189,6 +189,21 @@ export function FieldGroup({ title, children, open = true }: { title: string; ch
   );
 }
 
+/**
+ * Folded extras: closed by default so a first-time visitor sees only the few boxes that matter.
+ * The document already has sensible defaults for everything inside.
+ */
+export function MoreOptions({ label = "More options", hint = "optional", children }: { label?: string; hint?: string; children: ReactNode }) {
+  return (
+    <details className="tool-more">
+      <summary>
+        {label} {hint ? <span className="tool-more-hint">({hint})</span> : null}
+      </summary>
+      <div className="tool-more-body">{children}</div>
+    </details>
+  );
+}
+
 /** Logo picker: shrinks the image to 320 px wide so it fits in localStorage. */
 export function LogoField({ value, onChange }: { value: string; onChange: (dataUrl: string) => void }) {
   const id = useId();
@@ -305,24 +320,41 @@ export function BusinessFields({
   business,
   setBusiness,
   showGstin = true,
-  title = "Your business"
+  title = "Your business",
+  allVisible = false
 }: {
   business: BusinessProfile;
   setBusiness: (update: (prev: BusinessProfile) => BusinessProfile) => void;
   showGstin?: boolean;
   title?: string;
+  /** Visiting card and letterhead: the address and logo are the point, so show them up front. */
+  allVisible?: boolean;
 }) {
   const set = (key: keyof BusinessProfile) => (value: string) => setBusiness((prev) => ({ ...prev, [key]: value }));
   return (
     <FieldGroup title={title}>
-      <TextField label="Business name" value={business.name} onChange={set("name")} placeholder="Sharma AC Service" />
-      <TextArea label="Address" value={business.address} onChange={set("address")} rows={2} />
       <div className="tool-row">
+        <TextField label="Business name" value={business.name} onChange={set("name")} placeholder="Sharma AC Service" />
         <TextField label="Phone" type="tel" value={business.phone} onChange={set("phone")} />
-        <TextField label="Email" type="email" value={business.email} onChange={set("email")} />
       </div>
-      {showGstin ? <TextField label="GSTIN (optional)" value={business.gstin} onChange={(v) => set("gstin")(v.toUpperCase())} maxLength={15} /> : null}
-      <LogoField value={business.logo} onChange={set("logo")} />
+      {allVisible ? (
+        <>
+          <TextArea label="Address" value={business.address} onChange={set("address")} rows={2} />
+          <LogoField value={business.logo} onChange={set("logo")} />
+          <MoreOptions label={showGstin ? "Email, GSTIN" : "Email"}>
+            <TextField label="Email" type="email" value={business.email} onChange={set("email")} />
+            {showGstin ? <TextField label="GSTIN" value={business.gstin} onChange={(v) => set("gstin")(v.toUpperCase())} maxLength={15} /> : null}
+          </MoreOptions>
+        </>
+      ) : (
+        <MoreOptions label={showGstin ? "Address, GSTIN, email, logo" : "Address, email, logo"}>
+          <TextArea label="Address" value={business.address} onChange={set("address")} rows={2} />
+          <TextField label="Email" type="email" value={business.email} onChange={set("email")} />
+          {showGstin ? <TextField label="GSTIN" value={business.gstin} onChange={(v) => set("gstin")(v.toUpperCase())} maxLength={15} /> : null}
+          <LogoField value={business.logo} onChange={set("logo")} />
+        </MoreOptions>
+      )}
+      <small className="tool-saved-note">Saved in this browser, so you type it only once.</small>
     </FieldGroup>
   );
 }
@@ -357,13 +389,37 @@ export function DocHeader({ business, title, meta }: { business: BusinessProfile
 
 /** Two-column tool layout: form on the left, live document on the right. */
 export function ToolLayout({ form, preview, actions }: { form: ReactNode; preview: ReactNode; actions?: ReactNode }) {
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [previewVisible, setPreviewVisible] = useState(true);
+  // On phones the preview sits under the form: keep a Download button in reach until it scrolls in.
+  useEffect(() => {
+    const node = previewRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setPreviewVisible(entry.isIntersecting), { rootMargin: "0px 0px -40% 0px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   return (
     <div className="tool-layout">
-      <div className="tool-form">{form}</div>
-      <div className="tool-preview">
+      <div className="tool-form">
+        <p className="tool-quick">
+          Fill the boxes below. The document updates as you type. Press <strong>Download PDF</strong> when it looks right.
+        </p>
+        {form}
+      </div>
+      <div className="tool-preview" ref={previewRef}>
         {actions}
         <div className="doc-paper tool-print-area">{preview}</div>
       </div>
+      {previewVisible ? null : (
+        <button
+          type="button"
+          className="button primary tool-fab"
+          onClick={() => previewRef.current?.querySelector<HTMLButtonElement>(".tool-actions .button.primary")?.click()}
+        >
+          Download PDF
+        </button>
+      )}
     </div>
   );
 }

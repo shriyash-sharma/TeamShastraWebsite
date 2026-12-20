@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BusinessFields, FieldGroup, PrintBar, SelectField, TextField, ToolLayout, useBusiness, useStoredState } from "../ui";
+import { BusinessFields, FieldGroup, MoreOptions, PrintBar, SelectField, TextField, ToolLayout, useBusiness, useStoredState } from "../ui";
 
 const colours = [
   { value: "#176f58", label: "Green" },
@@ -51,35 +51,37 @@ export function VisitingCardGenerator() {
 
   const form = (
     <>
-      <BusinessFields business={business} setBusiness={setBusiness} showGstin={false} />
+      <BusinessFields business={business} setBusiness={setBusiness} showGstin={false} allVisible />
       <FieldGroup title="Card">
         <div className="tool-row">
           <TextField label="Your name" value={card.person} onChange={set("person")} />
           <TextField label="Role" value={card.role} onChange={set("role")} />
         </div>
         <TextField label="Services (one line)" value={card.services} onChange={set("services")} maxLength={60} />
-        <TextField label="Website or Instagram (optional)" value={card.website} onChange={set("website")} />
-        <div className="tool-row">
-          <SelectField label="Colour" value={card.colour} onChange={set("colour")} options={colours} />
+        <MoreOptions label="Website, colour, layout, cards per sheet">
+          <TextField label="Website or Instagram" value={card.website} onChange={set("website")} />
+          <div className="tool-row">
+            <SelectField label="Colour" value={card.colour} onChange={set("colour")} options={colours} />
+            <SelectField
+              label="Layout"
+              value={card.layout}
+              onChange={set("layout")}
+              options={[
+                { value: "left", label: "Side by side" },
+                { value: "center", label: "Centred" }
+              ]}
+            />
+          </div>
           <SelectField
-            label="Layout"
-            value={card.layout}
-            onChange={set("layout")}
+            label="Cards on the A4 sheet"
+            value={sheet}
+            onChange={setSheet}
             options={[
-              { value: "left", label: "Side by side" },
-              { value: "center", label: "Centred" }
+              { value: "1", label: "1 (for sharing as PDF)" },
+              { value: "10", label: "10 (print and cut)" }
             ]}
           />
-        </div>
-        <SelectField
-          label="Cards on the A4 sheet"
-          value={sheet}
-          onChange={setSheet}
-          options={[
-            { value: "1", label: "1 (for sharing as PDF)" },
-            { value: "10", label: "10 (print and cut)" }
-          ]}
-        />
+        </MoreOptions>
       </FieldGroup>
     </>
   );
@@ -101,14 +103,19 @@ export function VisitingCardGenerator() {
 
 export function LetterheadGenerator() {
   const [business, setBusiness] = useBusiness();
-  const [style, setStyle] = useStoredState("ts_tools_letterhead_v1", { colour: "#176f58", align: "left", tagline: "", footer: "" });
+  const [style, setStyle] = useStoredState("ts_tools_letterhead_v1", {
+    colour: "#176f58",
+    align: "left",
+    tagline: "",
+    footer: ""
+  });
   const set = (key: keyof typeof style) => (value: string) => setStyle({ ...style, [key]: value });
 
   const form = (
     <>
-      <BusinessFields business={business} setBusiness={setBusiness} />
-      <FieldGroup title="Design">
-        <TextField label="Tagline (optional)" value={style.tagline} onChange={set("tagline")} placeholder="CCTV, intercom and home automation" />
+      <BusinessFields business={business} setBusiness={setBusiness} allVisible />
+      <MoreOptions label="Colour, tagline, footer line">
+        <TextField label="Tagline" value={style.tagline} onChange={set("tagline")} placeholder="CCTV, intercom and home automation" />
         <div className="tool-row">
           <SelectField label="Colour" value={style.colour} onChange={set("colour")} options={colours} />
           <SelectField
@@ -122,7 +129,7 @@ export function LetterheadGenerator() {
           />
         </div>
         <TextField label="Footer line (optional)" value={style.footer} onChange={set("footer")} placeholder="Registered office address, CIN or Udyam number" />
-      </FieldGroup>
+      </MoreOptions>
     </>
   );
 
@@ -139,9 +146,7 @@ export function LetterheadGenerator() {
           </p>
           {style.tagline ? <p className="doc-small">{style.tagline}</p> : null}
           <p className="doc-small">{business.address.split("\n").join(", ")}</p>
-          <p className="doc-small">
-            {[business.phone, business.email, business.gstin ? `GSTIN ${business.gstin}` : ""].filter(Boolean).join(" · ")}
-          </p>
+          <p className="doc-small">{[business.phone, business.email, business.gstin ? `GSTIN ${business.gstin}` : ""].filter(Boolean).join(" · ")}</p>
         </div>
       </div>
       <div className="doc-letterhead-body" />

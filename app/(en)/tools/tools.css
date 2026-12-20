@@ -36,6 +36,18 @@
 .tool-checklist { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
 .tool-item { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
 .tool-link-button { justify-self: start; border: 0; background: none; padding: 0; color: var(--brand-dark); font: inherit; font-size: 0.86rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.tool-quick { margin: 0; padding: 10px 14px; border-radius: 8px; background: color-mix(in srgb, var(--brand) 8%, #fff); color: var(--ink); font-size: 0.95rem; }
+.tool-more { border-top: 1px dashed var(--line); padding-top: 8px; }
+.tool-more > summary { cursor: pointer; font-weight: 700; color: var(--brand-dark); padding: 6px 0; list-style: none; display: flex; gap: 6px; align-items: center; }
+.tool-more > summary::-webkit-details-marker { display: none; }
+.tool-more > summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid currentColor; font-size: 0.9rem; line-height: 1; }
+.tool-more[open] > summary::before { content: "–"; }
+.tool-more-hint { color: var(--muted); font-weight: 500; }
+.tool-more-body { display: grid; gap: 12px; padding-top: 8px; }
+.tool-more-body > .tool-group { background: #fff; }
+.tool-more-title { margin: 4px 0 0; font-weight: 700; font-size: 0.9rem; }
+.tool-saved-note { color: var(--muted); font-size: 0.82rem; }
+.tool-fab { display: none; }
 .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .tool-actions .button { cursor: pointer; font: inherit; font-weight: 760; }
 .tool-note { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 0.84rem; }
@@ -192,6 +204,8 @@
 @media (max-width: 900px) {
   .tool-layout, .tool-layout-calc { grid-template-columns: minmax(0, 1fr); }
   .tool-preview, .tool-result { position: static; }
+  /* Sits above the chat launcher (56px pill at bottom-right). */
+  .tool-fab { display: block; position: fixed; left: 12px; right: 12px; bottom: calc(80px + var(--cookie-banner-offset, 0px) + env(safe-area-inset-bottom)); z-index: 40; padding: 14px; font: inherit; font-weight: 760; cursor: pointer; box-shadow: 0 8px 24px rgb(0 0 0 / 0.22); }
 }
 @media (max-width: 560px) {
   .doc-paper { padding: 16px; font-size: 12px; }
@@ -214,7 +228,7 @@
   .tool-section { padding: 0 !important; }
   .tool-section .section-inner { width: 100% !important; max-width: none !important; }
   .tool-layout { display: block !important; }
-  .tool-form, .tool-actions, .tool-note { display: none !important; }
+  .tool-form, .tool-actions, .tool-note, .tool-fab { display: none !important; }
   .tool-preview > :not(.tool-print-area), .tool-result > :not(.tool-print-area) { display: none !important; }
   .tool-preview, .tool-result { position: static !important; border: 0 !important; padding: 0 !important; background: none !important; display: block !important; }
   .tool-print-area { margin: 0; border: 0 !important; box-shadow: none !important; border-radius: 0; padding: 0; overflow: visible; }

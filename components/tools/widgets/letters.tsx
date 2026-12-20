@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { formatDate, inr, num, todayIso } from "@/lib/tools/format";
-import { BusinessFields, DocHeader, FieldGroup, NumberField, PrintBar, SelectField, TextArea, TextField, ToolLayout, useBusiness } from "../ui";
+import { BusinessFields, DocHeader, FieldGroup, MoreOptions, NumberField, PrintBar, SelectField, TextArea, TextField, ToolLayout, useBusiness } from "../ui";
 
 type LetterField = {
   key: string;
@@ -20,6 +20,9 @@ type LetterConfig = {
   tool: string;
   title: string;
   fields: Array<{ group: string; items: LetterField[] }>;
+  /** The few boxes shown up front; the rest fold under "More options" with good defaults. */
+  quick: string[];
+  quickTitle: string;
   /** Addressee lines under the date. */
   to: (v: Values) => string[];
   subject: (v: Values) => string;
@@ -59,26 +62,35 @@ function LetterEngine({ config }: { config: LetterConfig }) {
   const set = (key: string) => (value: string) => setValues((prev) => ({ ...prev, [key]: value }));
   const name = business.name || "[Company name]";
 
+  const renderField = (f: LetterField) =>
+    f.type === "select" ? (
+      <SelectField key={f.key} label={f.label} value={values[f.key]} onChange={set(f.key)} options={(f.options ?? []).map((o) => ({ value: o, label: o }))} />
+    ) : f.type === "number" ? (
+      <NumberField key={f.key} label={f.label} value={values[f.key]} onChange={set(f.key)} />
+    ) : f.type === "textarea" ? (
+      <TextArea key={f.key} label={f.label} value={values[f.key]} onChange={set(f.key)} placeholder={f.placeholder} />
+    ) : (
+      <TextField key={f.key} label={f.label} type={f.type === "date" ? "date" : "text"} value={values[f.key]} onChange={set(f.key)} placeholder={f.placeholder} />
+    );
+  const quickSet = new Set(config.quick);
+  const byKey = new Map(all.map((f) => [f.key, f]));
+
   const form = (
     <>
       <BusinessFields business={business} setBusiness={setBusiness} title="Company" showGstin={false} />
-      {config.fields.map((group) => (
-        <FieldGroup title={group.group} key={group.group}>
-          {group.items.map((f) =>
-            f.type === "select" ? (
-              <SelectField key={f.key} label={f.label} value={values[f.key]} onChange={set(f.key)} options={(f.options ?? []).map((o) => ({ value: o, label: o }))} />
-            ) : f.type === "number" ? (
-              <NumberField key={f.key} label={f.label} value={values[f.key]} onChange={set(f.key)} />
-            ) : f.type === "textarea" ? (
-              <TextArea key={f.key} label={f.label} value={values[f.key]} onChange={set(f.key)} placeholder={f.placeholder} />
-            ) : (
-              <TextField key={f.key} label={f.label} type={f.type === "date" ? "date" : "text"} value={values[f.key]} onChange={set(f.key)} placeholder={f.placeholder} />
-            )
-          )}
-        </FieldGroup>
-      ))}
-      <FieldGroup title="Anything to add" open={false}>
-        <TextArea label="Extra paragraph (optional)" value={extra} onChange={setExtra} rows={4} />
+      <FieldGroup title={config.quickTitle}>
+        {config.quick.map((key) => byKey.get(key)).filter((f): f is LetterField => Boolean(f)).map(renderField)}
+        {config.fields.map((group) => {
+          const rest = group.items.filter((f) => !quickSet.has(f.key));
+          return rest.length ? (
+            <MoreOptions key={group.group} label={group.group}>
+              {rest.map(renderField)}
+            </MoreOptions>
+          ) : null;
+        })}
+        <MoreOptions label="Add your own paragraph">
+          <TextArea label="Extra paragraph" value={extra} onChange={setExtra} rows={4} />
+        </MoreOptions>
       </FieldGroup>
     </>
   );
@@ -148,11 +160,13 @@ const employeeBasics: LetterField[] = [
 
 const offer: LetterConfig = {
   tool: "offer-letter-generator",
+  quick: ["name", "designation", "joining", "salary"],
+  quickTitle: "Offer",
   title: "Offer letter",
   fields: [
-    { group: "Letter", items: [{ key: "date", label: "Letter date", type: "date", today: true }, { key: "ref", label: "Reference no. (optional)" }] },
+    { group: "Letter date and reference no.", items: [{ key: "date", label: "Letter date", type: "date", today: true }, { key: "ref", label: "Reference no. (optional)" }] },
     {
-      group: "Offer",
+      group: "Address, location, hours, probation",
       items: [
         ...employeeBasics,
         { key: "joining", label: "Joining date", type: "date" },
@@ -184,11 +198,13 @@ const offer: LetterConfig = {
 
 const appointment: LetterConfig = {
   tool: "appointment-letter-generator",
+  quick: ["name", "designation", "joining", "salary"],
+  quickTitle: "Appointment",
   title: "Appointment letter",
   fields: [
-    { group: "Letter", items: [{ key: "date", label: "Letter date", type: "date", today: true }, { key: "ref", label: "Reference no. (optional)" }] },
+    { group: "Letter date and reference no.", items: [{ key: "date", label: "Letter date", type: "date", today: true }, { key: "ref", label: "Reference no. (optional)" }] },
     {
-      group: "Appointment",
+      group: "Employee ID, hours, leave, notice period",
       items: [
         ...employeeBasics,
         { key: "employeeId", label: "Employee ID" },
@@ -232,11 +248,13 @@ const appointment: LetterConfig = {
 
 const experience: LetterConfig = {
   tool: "experience-letter-generator",
+  quick: ["name", "designation", "from", "to"],
+  quickTitle: "Employee",
   title: "Experience letter",
   fields: [
-    { group: "Letter", items: [{ key: "date", label: "Letter date", type: "date", today: true }, { key: "ref", label: "Reference no. (optional)" }] },
+    { group: "Letter date and reference no.", items: [{ key: "date", label: "Letter date", type: "date", today: true }, { key: "ref", label: "Reference no. (optional)" }] },
     {
-      group: "Employee",
+      group: "Work done, conduct, he/she/they",
       items: [
         { key: "name", label: "Employee name" },
         { key: "pronoun", label: "Refer to them as", type: "select", options: ["they", "he", "she"] },
@@ -268,11 +286,13 @@ const experience: LetterConfig = {
 
 const relieving: LetterConfig = {
   tool: "relieving-letter-generator",
+  quick: ["name", "designation", "relieved"],
+  quickTitle: "Employee",
   title: "Relieving letter",
   fields: [
-    { group: "Letter", items: [{ key: "date", label: "Letter date", type: "date", today: true }, { key: "ref", label: "Reference no. (optional)" }] },
+    { group: "Letter date and reference no.", items: [{ key: "date", label: "Letter date", type: "date", today: true }, { key: "ref", label: "Reference no. (optional)" }] },
     {
-      group: "Employee",
+      group: "Employee ID, address, resignation date",
       items: [
         ...employeeBasics,
         { key: "employeeId", label: "Employee ID" },
@@ -297,11 +317,13 @@ const relieving: LetterConfig = {
 
 const amcContract: LetterConfig = {
   tool: "amc-contract-generator",
+  quick: ["customer", "equipment", "start", "end", "fee"],
+  quickTitle: "Contract",
   title: "AMC contract",
   fields: [
-    { group: "Contract", items: [{ key: "date", label: "Contract date", type: "date", today: true }, { key: "ref", label: "Contract no.", value: "AMC-001" }] },
+    { group: "Contract date and no.", items: [{ key: "date", label: "Contract date", type: "date", today: true }, { key: "ref", label: "Contract no.", value: "AMC-001" }] },
     {
-      group: "Customer",
+      group: "Customer address and contact",
       items: [
         { key: "customer", label: "Customer name" },
         { key: "address", label: "Site address", type: "textarea" },
@@ -309,7 +331,7 @@ const amcContract: LetterConfig = {
       ]
     },
     {
-      group: "Cover",
+      group: "Contract type, visits, payment terms",
       items: [
         { key: "equipment", label: "Equipment covered", type: "textarea", value: "3 split ACs (1.5 ton) at the office, serial numbers listed in the annexure" },
         { key: "type", label: "Contract type", type: "select", options: ["Non-comprehensive (labour only)", "Comprehensive (labour and parts)"] },

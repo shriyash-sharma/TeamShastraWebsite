@@ -7,6 +7,7 @@ import {
   CheckField,
   DocHeader,
   FieldGroup,
+  MoreOptions,
   NumberField,
   PrintBar,
   SelectField,
@@ -47,6 +48,9 @@ export type FormDocConfig = {
   blocks: FormBlock[];
   fileName: (values: Record<string, string>) => string;
   showGstin?: boolean;
+  /** The few boxes shown up front, in this order; every other field folds under "More options". */
+  quick: string[];
+  quickTitle: string;
 };
 
 /** Checklist values are stored as "label|1" lines (1 = ticked). */
@@ -142,30 +146,41 @@ export function FormDocEngine({ config }: { config: FormDocConfig }) {
     }
   };
 
+  const toRows = (fields: FormField[]) => {
+    const rows: FormField[][] = [];
+    fields.forEach((field) => {
+      const last = rows[rows.length - 1];
+      if (field.half && last && last.length === 1 && last[0].half) last.push(field);
+      else rows.push([field]);
+    });
+    return rows.map((row, index) =>
+      row.length > 1 ? (
+        <div className="tool-row" key={index}>
+          {row.map(renderField)}
+        </div>
+      ) : (
+        renderField(row[0])
+      )
+    );
+  };
+  const quickFields = config.quick.map((key) => fieldByKey.get(key)).filter((field): field is FormField => Boolean(field));
+  const quickSet = new Set(config.quick);
+
   const form = (
     <>
       <BusinessFields business={business} setBusiness={setBusiness} showGstin={config.showGstin ?? false} />
-      {config.groups.map((group) => {
-        const rows: FormField[][] = [];
-        group.fields.forEach((field) => {
-          const last = rows[rows.length - 1];
-          if (field.half && last && last.length === 1 && last[0].half) last.push(field);
-          else rows.push([field]);
-        });
-        return (
-          <FieldGroup title={group.title} key={group.title}>
-            {rows.map((row, index) =>
-              row.length > 1 ? (
-                <div className="tool-row" key={index}>
-                  {row.map(renderField)}
-                </div>
-              ) : (
-                renderField(row[0])
-              )
-            )}
-          </FieldGroup>
-        );
-      })}
+      <FieldGroup title={config.quickTitle}>
+        {toRows(quickFields)}
+        {config.groups.map((group) => {
+          const rest = group.fields.filter((field) => !quickSet.has(field.key));
+          if (rest.length === 0) return null;
+          return (
+            <MoreOptions key={group.title} label={group.title}>
+              {toRows(rest)}
+            </MoreOptions>
+          );
+        })}
+      </FieldGroup>
     </>
   );
 

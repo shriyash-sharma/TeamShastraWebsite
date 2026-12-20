@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { inr, inrWhole, num } from "@/lib/tools/format";
 import { codeWages, esiContribution, newRegimeSlabs, newRegimeTax, NEW_REGIME_STANDARD_DEDUCTION, pfContribution } from "@/lib/tools/payroll";
-import { BigNumber, CalcLayout, CheckField, FieldGroup, NumberField, ResultRows, SelectField } from "../ui";
+import { BigNumber, CalcLayout, CheckField, FieldGroup, MoreOptions, NumberField, ResultRows, SelectField } from "../ui";
 
 export function CtcInHandCalculator() {
   const [ctc, setCtc] = useState("600000");
@@ -43,9 +43,15 @@ export function CtcInHandCalculator() {
         <>
           <FieldGroup title="CTC">
             <NumberField label="Yearly CTC (₹)" value={ctc} onChange={setCtc} />
-            <NumberField label="Basic + DA as % of gross" value={basicPct} onChange={setBasicPct} suffix="%" hint="The Labour Codes treat at least 50% of pay as wages." />
           </FieldGroup>
-          <FieldGroup title="Deductions">
+          <MoreOptions label="Basic %, PF, gratuity, professional tax, income tax">
+            <NumberField
+              label="Basic + DA as % of gross"
+              value={basicPct}
+              onChange={setBasicPct}
+              suffix="%"
+              hint="The Labour Codes treat at least 50% of pay as wages."
+            />
             <SelectField
               label="PF"
               value={pfMode}
@@ -60,7 +66,7 @@ export function CtcInHandCalculator() {
             <CheckField label="Gratuity is part of the CTC" checked={gratuityInCtc} onChange={setGratuityInCtc} />
             <NumberField label="Professional tax a month (₹)" value={pt} onChange={setPt} hint="Depends on your state; 0 if none." />
             <CheckField label="Take out income tax (new regime)" checked={withTax} onChange={setWithTax} />
-          </FieldGroup>
+          </MoreOptions>
         </>
       }
       result={
@@ -90,7 +96,9 @@ export function CtcInHandCalculator() {
                 {newRegimeSlabs
                   .map((slab, i) => {
                     const from = i === 0 ? 0 : newRegimeSlabs[i - 1].upTo;
-                    return slab.upTo === Infinity ? `above ${inrWhole(from)} at ${slab.rate * 100}%` : `${inrWhole(from)} to ${inrWhole(slab.upTo)} at ${slab.rate * 100}%`;
+                    return slab.upTo === Infinity
+                      ? `above ${inrWhole(from)} at ${slab.rate * 100}%`
+                      : `${inrWhole(from)} to ${inrWhole(slab.upTo)} at ${slab.rate * 100}%`;
                   })
                   .join("; ")}
                 . Surcharge on income above ₹50 lakh is not included.

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { inr, inrWhole, num, round2 } from "@/lib/tools/format";
-import { BigNumber, CalcLayout, FieldGroup, NumberField, ResultRows, SelectField } from "../ui";
+import { BigNumber, CalcLayout, FieldGroup, MoreOptions, NumberField, ResultRows, SelectField } from "../ui";
 
 export function ProfitMarginCalculator() {
   const [cost, setCost] = useState("1000");
@@ -209,16 +209,26 @@ export function AmcPriceCalculator() {
               <NumberField label="Units covered" value={units} onChange={setUnits} />
               <NumberField label="Visits a year" value={visits} onChange={setVisits} />
             </div>
-            <NumberField label="Minutes per unit per visit" value={minutes} onChange={setMinutes} />
-            <NumberField label="Expected breakdown calls a year" value={breakdowns} onChange={setBreakdowns} />
-          </FieldGroup>
-          <FieldGroup title="Your costs">
-            <NumberField label="Technician cost per hour (₹)" value={labourHour} onChange={setLabourHour} hint="Monthly salary ÷ working hours, plus a share of overheads." />
-            <NumberField label="Travel per visit (₹)" value={travel} onChange={setTravel} />
-            <NumberField label="Consumables per unit per visit (₹)" value={consumables} onChange={setConsumables} />
-            <NumberField label="Parts risk per unit a year (₹)" value={partsRisk} onChange={setPartsRisk} hint="Only for comprehensive AMCs; 0 if parts are charged extra." />
             <NumberField label="Margin you want (%)" value={margin} onChange={setMargin} suffix="%" />
           </FieldGroup>
+          <MoreOptions label="Time, travel, consumables, parts risk">
+            <NumberField label="Minutes per unit per visit" value={minutes} onChange={setMinutes} />
+            <NumberField label="Expected breakdown calls a year" value={breakdowns} onChange={setBreakdowns} />
+            <NumberField
+              label="Technician cost per hour (₹)"
+              value={labourHour}
+              onChange={setLabourHour}
+              hint="Monthly salary ÷ working hours, plus a share of overheads."
+            />
+            <NumberField label="Travel per visit (₹)" value={travel} onChange={setTravel} />
+            <NumberField label="Consumables per unit per visit (₹)" value={consumables} onChange={setConsumables} />
+            <NumberField
+              label="Parts risk per unit a year (₹)"
+              value={partsRisk}
+              onChange={setPartsRisk}
+              hint="Only for comprehensive AMCs; 0 if parts are charged extra."
+            />
+          </MoreOptions>
         </>
       }
       result={
@@ -273,15 +283,19 @@ export function ServiceChargeCalculator() {
               <NumberField label="Hours on site" value={hours} onChange={setHours} />
               <NumberField label="Technicians" value={people} onChange={setPeople} />
             </div>
+            <NumberField label="Parts at your cost (₹)" value={parts} onChange={setParts} />
+          </FieldGroup>
+          <MoreOptions label="Technician cost, travel, markup, margin, GST">
             <NumberField label="Cost of one technician per hour (₹)" value={hourCost} onChange={setHourCost} />
             <NumberField label="Travel cost (₹)" value={travel} onChange={setTravel} />
-            <div className="tool-row">
-              <NumberField label="Parts at your cost (₹)" value={parts} onChange={setParts} />
-              <NumberField label="Markup on parts (%)" value={partsMarkup} onChange={setPartsMarkup} suffix="%" />
-            </div>
-          </FieldGroup>
-          <FieldGroup title="Your business">
-            <NumberField label="Overheads on labour (%)" value={overhead} onChange={setOverhead} suffix="%" hint="Office rent, phone, vehicle upkeep, software." />
+            <NumberField label="Markup on parts (%)" value={partsMarkup} onChange={setPartsMarkup} suffix="%" />
+            <NumberField
+              label="Overheads on labour (%)"
+              value={overhead}
+              onChange={setOverhead}
+              suffix="%"
+              hint="Office rent, phone, vehicle upkeep, software."
+            />
             <NumberField label="Margin on service (%)" value={margin} onChange={setMargin} suffix="%" />
             <SelectField
               label="GST"
@@ -293,7 +307,7 @@ export function ServiceChargeCalculator() {
                 { value: "0", label: "Not registered / no GST" }
               ]}
             />
-          </FieldGroup>
+          </MoreOptions>
         </>
       }
       result={

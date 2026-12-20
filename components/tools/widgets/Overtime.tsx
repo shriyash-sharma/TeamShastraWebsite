@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { inr, num, round2 } from "@/lib/tools/format";
-import { BigNumber, CalcLayout, FieldGroup, NumberField, ResultRows, SelectField } from "../ui";
+import { BigNumber, CalcLayout, FieldGroup, MoreOptions, NumberField, ResultRows, SelectField } from "../ui";
 
 export function OvertimeCalculator() {
   const [payType, setPayType] = useState("monthly");
@@ -33,33 +33,37 @@ export function OvertimeCalculator() {
               { value: "hourly", label: "Per hour" }
             ]}
           />
-          <NumberField label={payType === "monthly" ? "Monthly salary (₹)" : payType === "daily" ? "Daily wage (₹)" : "Hourly rate (₹)"} value={pay} onChange={setPay} />
-          {payType === "monthly" ? (
-            <SelectField
-              label="Days in a salary month"
-              value={divisor}
-              onChange={setDivisor}
-              options={[
-                { value: "26", label: "26 days" },
-                { value: "30", label: "30 days" }
-              ]}
-              hint="Use the same number you use to cut pay for leave."
-            />
-          ) : null}
-          <div className="tool-row">
-            <NumberField label="Normal hours a day" value={hours} onChange={setHours} />
-            <NumberField label="Overtime hours" value={otHours} onChange={setOtHours} />
-          </div>
-          <SelectField
-            label="Overtime rate"
-            value={multiplier}
-            onChange={setMultiplier}
-            options={[
-              { value: "2", label: "2× normal rate (legal minimum)" },
-              { value: "2.5", label: "2.5× normal rate" },
-              { value: "3", label: "3× normal rate" }
-            ]}
+          <NumberField
+            label={payType === "monthly" ? "Monthly salary (₹)" : payType === "daily" ? "Daily wage (₹)" : "Hourly rate (₹)"}
+            value={pay}
+            onChange={setPay}
           />
+          <NumberField label="Overtime hours" value={otHours} onChange={setOtHours} />
+          <MoreOptions label="Normal hours, days in a month, overtime rate">
+            <NumberField label="Normal hours a day" value={hours} onChange={setHours} />
+            {payType === "monthly" ? (
+              <SelectField
+                label="Days in a salary month"
+                value={divisor}
+                onChange={setDivisor}
+                options={[
+                  { value: "26", label: "26 days" },
+                  { value: "30", label: "30 days" }
+                ]}
+                hint="Use the same number you use to cut pay for leave."
+              />
+            ) : null}
+            <SelectField
+              label="Overtime rate"
+              value={multiplier}
+              onChange={setMultiplier}
+              options={[
+                { value: "2", label: "2× normal rate (legal minimum)" },
+                { value: "2.5", label: "2.5× normal rate" },
+                { value: "3", label: "3× normal rate" }
+              ]}
+            />
+          </MoreOptions>
         </FieldGroup>
       }
       result={

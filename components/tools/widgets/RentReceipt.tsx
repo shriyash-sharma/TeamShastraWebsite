@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { formatMonth, inr, monthNames, num, rupeesInWords, thisMonthIso } from "@/lib/tools/format";
-import { CheckField, FieldGroup, NumberField, PrintBar, SelectField, TextArea, TextField, ToolLayout, useStoredState } from "../ui";
+import { CheckField, FieldGroup, MoreOptions, NumberField, PrintBar, SelectField, TextArea, TextField, ToolLayout, useStoredState } from "../ui";
 
 const TOOL = "rent-receipt-generator";
 
@@ -52,34 +52,36 @@ export function RentReceiptGenerator() {
 
   const form = (
     <>
-      <FieldGroup title="Tenant and landlord">
-        <TextField label="Tenant name (you)" value={tenant.tenant} onChange={set("tenant")} />
-        <TextField label="Landlord name" value={tenant.landlord} onChange={set("landlord")} />
-        <TextField
-          label="Landlord PAN"
-          value={tenant.landlordPan}
-          onChange={(v) => set("landlordPan")(v.toUpperCase())}
-          maxLength={10}
-          hint={yearly > 100000 ? "Needed: your rent is above ₹1 lakh a year." : "Needed only when rent is above ₹1 lakh a year."}
-        />
-        <TextArea label="Rented property address" value={tenant.address} onChange={set("address")} rows={3} />
-      </FieldGroup>
-      <FieldGroup title="Rent">
+      <FieldGroup title="Rent receipts">
         <div className="tool-row">
-          <NumberField label="Monthly rent (₹)" value={tenant.rent} onChange={set("rent")} />
-          <SelectField
-            label="Paid by"
-            value={tenant.mode}
-            onChange={set("mode")}
-            options={["Bank transfer", "UPI", "Cash", "Cheque"].map((value) => ({ value, label: value }))}
+          <TextField label="Tenant name (you)" value={tenant.tenant} onChange={set("tenant")} />
+          <TextField label="Landlord name" value={tenant.landlord} onChange={set("landlord")} />
+        </div>
+        <NumberField label="Monthly rent (₹)" value={tenant.rent} onChange={set("rent")} />
+        <TextArea label="Rented property address" value={tenant.address} onChange={set("address")} rows={2} />
+        <MoreOptions label="Months, landlord PAN, payment mode">
+          <div className="tool-row">
+            <TextField label="From month" type="month" value={from} onChange={setFrom} />
+            <TextField label="To month" type="month" value={to} onChange={setTo} />
+          </div>
+          <TextField
+            label="Landlord PAN"
+            value={tenant.landlordPan}
+            onChange={(v) => set("landlordPan")(v.toUpperCase())}
+            maxLength={10}
+            hint={yearly > 100000 ? "Needed: your rent is above ₹1 lakh a year." : "Needed only when rent is above ₹1 lakh a year."}
           />
-        </div>
-        <div className="tool-row">
-          <TextField label="From month" type="month" value={from} onChange={setFrom} />
-          <TextField label="To month" type="month" value={to} onChange={setTo} />
-        </div>
-        <NumberField label="Rent paid on day" value={day} onChange={setDay} min={1} />
-        <CheckField label="Show a box for a revenue stamp (cash rent above ₹5,000)" checked={revenueStamp} onChange={setRevenueStamp} />
+          <div className="tool-row">
+            <SelectField
+              label="Paid by"
+              value={tenant.mode}
+              onChange={set("mode")}
+              options={["Bank transfer", "UPI", "Cash", "Cheque"].map((value) => ({ value, label: value }))}
+            />
+            <NumberField label="Rent paid on day" value={day} onChange={setDay} min={1} />
+          </div>
+          <CheckField label="Show a box for a revenue stamp (cash rent above ₹5,000)" checked={revenueStamp} onChange={setRevenueStamp} />
+        </MoreOptions>
       </FieldGroup>
     </>
   );
