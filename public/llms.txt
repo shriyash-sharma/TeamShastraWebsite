@@ -57,6 +57,8 @@ Some capabilities (customer portal, bulk data export, data restore from a snapsh
 - Locations: https://teamshastra.com/locations
 - Industries: https://teamshastra.com/industries
 - Pricing: https://teamshastra.com/pricing
+- Free tools: https://teamshastra.com/tools
+- Help centre: https://teamshastra.com/help
 - About: https://teamshastra.com/about
 - Contact: https://teamshastra.com/contact
 
@@ -148,6 +150,73 @@ Some capabilities (customer portal, bulk data export, data restore from a snapsh
 - How to get Google reviews for business without breaking Google's rules: https://teamshastra.com/blog/get-google-reviews-service-business
 - Service report format: a template your customers will actually read: https://teamshastra.com/blog/service-report-format
 - Job card format for service technicians heading out to a job: https://teamshastra.com/blog/job-card-format
+
+## Free tools
+
+Free online tools for Indian service businesses: no sign-up and nothing to install; documents are saved as PDF from the browser. Each tool page also explains how the TeamShastra app does the same job every day (Android app on Google Play).
+
+- All free tools: https://teamshastra.com/tools
+- Salary slip generator: https://teamshastra.com/tools/salary-slip-generator
+- GST invoice generator: https://teamshastra.com/tools/gst-invoice-generator
+- Bill generator: https://teamshastra.com/tools/bill-generator
+- Quotation maker: https://teamshastra.com/tools/quotation-generator
+- Delivery challan generator: https://teamshastra.com/tools/delivery-challan-generator
+- Purchase order generator: https://teamshastra.com/tools/purchase-order-generator
+- Payment receipt generator: https://teamshastra.com/tools/payment-receipt-generator
+- Rent receipt generator: https://teamshastra.com/tools/rent-receipt-generator
+- Job card generator: https://teamshastra.com/tools/job-card-generator
+- Service report generator: https://teamshastra.com/tools/service-report-generator
+- Warranty card generator: https://teamshastra.com/tools/warranty-card-generator
+- AMC contract generator: https://teamshastra.com/tools/amc-contract-generator
+- Visiting card generator: https://teamshastra.com/tools/visiting-card-generator
+- Letterhead generator: https://teamshastra.com/tools/letterhead-generator
+- Per-day salary calculator: https://teamshastra.com/tools/salary-calculator-per-day
+- Overtime calculator: https://teamshastra.com/tools/overtime-calculator
+- CTC to in-hand salary calculator: https://teamshastra.com/tools/ctc-to-in-hand-salary-calculator
+- PF and ESI calculator: https://teamshastra.com/tools/pf-esi-calculator
+- Gratuity calculator: https://teamshastra.com/tools/gratuity-calculator
+- Bonus calculator: https://teamshastra.com/tools/bonus-calculator
+- Leave encashment calculator: https://teamshastra.com/tools/leave-encashment-calculator
+- Offer letter generator: https://teamshastra.com/tools/offer-letter-generator
+- Appointment letter generator: https://teamshastra.com/tools/appointment-letter-generator
+- Experience letter generator: https://teamshastra.com/tools/experience-letter-generator
+- Relieving letter generator: https://teamshastra.com/tools/relieving-letter-generator
+- Attendance sheet: https://teamshastra.com/tools/attendance-sheet-generator
+- GST calculator: https://teamshastra.com/tools/gst-calculator
+- Amount in words converter: https://teamshastra.com/tools/amount-in-words-converter
+- GSTIN checker: https://teamshastra.com/tools/gstin-validator
+- GST, TDS, PF due date calendar: https://teamshastra.com/tools/gst-due-date-calendar
+- Profit margin calculator: https://teamshastra.com/tools/profit-margin-calculator
+- Break-even calculator: https://teamshastra.com/tools/break-even-calculator
+- Business loan EMI calculator: https://teamshastra.com/tools/business-loan-emi-calculator
+- AMC price calculator: https://teamshastra.com/tools/amc-price-calculator
+- Service charge calculator: https://teamshastra.com/tools/service-charge-calculator
+- UPI QR code generator: https://teamshastra.com/tools/upi-qr-code-generator
+- Google review QR poster: https://teamshastra.com/tools/google-review-qr-code-generator
+- WhatsApp link generator: https://teamshastra.com/tools/whatsapp-link-generator
+- Payment reminder messages: https://teamshastra.com/tools/payment-reminder-message-templates
+- Business name generator: https://teamshastra.com/tools/business-name-generator
+
+## Help
+
+- Help centre: https://teamshastra.com/help
+- FAQ: https://teamshastra.com/faq
+- Getting started with TeamShastra: https://teamshastra.com/help/getting-started-with-teamshastra
+- Create and manage jobs (work orders) in TeamShastra: https://teamshastra.com/help/manage-jobs-and-work-orders
+- Attendance: check in, check out and manage leave: https://teamshastra.com/help/attendance-check-in-check-out
+- Catalog, quotations and invoices: https://teamshastra.com/help/quotations-invoices-and-catalog
+- Send an invoice or quotation to your customer: https://teamshastra.com/help/send-invoice-quotation-to-customer
+- GST and TDS on bills: https://teamshastra.com/help/gst-and-tds-on-bills
+- Payroll: wages, salary and payslips: https://teamshastra.com/help/payroll-salary-and-payslips
+- Expenses, staff cash and bank accounts: https://teamshastra.com/help/expenses-cash-and-bank-accounts
+- Add your team and manage roles: https://teamshastra.com/help/add-team-and-manage-roles
+- Customers, suppliers and the customer portal: https://teamshastra.com/help/customer-portal-and-parties
+- Import your data from Vyapar: https://teamshastra.com/help/import-data-from-vyapar
+- Reports and dashboard: https://teamshastra.com/help/reports-and-dashboard
+- AMC contracts and recurring visits: https://teamshastra.com/help/amc-contracts-and-recurring-visits
+- Purchases and suppliers: https://teamshastra.com/help/purchases-and-suppliers
+- Settings: company profile, branding and invoice format: https://teamshastra.com/help/settings-company-profile-and-branding
+- Work offline, sync and use the web app: https://teamshastra.com/help/work-offline-and-use-the-web-app
 
 ## Legal and support
 

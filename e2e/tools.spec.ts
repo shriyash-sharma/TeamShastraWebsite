@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { getGuide } from "../lib/blog";
 import { getFeatureLanding } from "../lib/seo/landing/features";
@@ -23,6 +24,12 @@ function toolText(slug: string): string {
     ...tool.faqs.flatMap((f) => [f.question, f.answer])
   ].join("\n");
 }
+
+test("llms.txt lists the tools hub and every tool", () => {
+  const llms = readFileSync("public/llms.txt", "utf8");
+  const missing = ["/tools", ...tools.map((tool) => toolPath(tool.slug))].filter((path) => !llms.includes(`https://teamshastra.com${path}\n`));
+  expect(missing).toEqual([]);
+});
 
 test("tool data: unique, linked and within the SEO limits", () => {
   expect(tools.length).toBe(40);
