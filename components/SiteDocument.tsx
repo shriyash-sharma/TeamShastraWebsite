@@ -4,7 +4,9 @@ import { AppHashRedirect } from "@/components/AppHashRedirect";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { InstallScanMount } from "@/components/InstallScanMount";
 import { LazyVisitorChat } from "@/components/LazyVisitorChat";
+import { ReferralLinks } from "@/components/ReferralLinks";
 import { WhatsAppDemoButton } from "@/components/WhatsAppDemoButton";
 import { locales, type Locale } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/ui";
@@ -74,6 +76,8 @@ export function SiteDocument({ locale, children }: Readonly<{ locale: Locale; ch
         <WhatsAppDemoButton />
         <LazyVisitorChat />
         <CookieConsent />
+        <ReferralLinks />
+        <InstallScanMount />
       </body>
     </html>
   );

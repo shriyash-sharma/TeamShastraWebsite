@@ -121,7 +121,7 @@ test("salary slip: four boxes make a slip, print shows only the document", async
   await expect(paper).toContainText("₹16,615.38");
   await expect(paper.locator(".doc-net")).toContainText("₹16,615.38");
   await expect(paper).toContainText("Generated via TeamShastra — Field Operations & Billing App for Contractors");
-  await expect(page.getByTestId("tool-install-prompt")).toContainText("Save this customer & send automatic WhatsApp AMC reminders in the TeamShastra App");
+  await expect(page.getByTestId("tool-install-prompt")).toContainText("Save your customers & see which AMC visits are due in the TeamShastra App");
   await expect(page.getByTestId("tool-install-prompt").getByRole("link", { name: "Install Free App on Google Play" })).toHaveAttribute(
     "href",
     "https://play.google.com/store/apps/details?id=com.teamshastra.mobile"

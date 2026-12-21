@@ -93,6 +93,7 @@ export function CookieConsent() {
 
   function choose(choice: ConsentChoice) {
     window.localStorage.setItem(STORAGE_KEY, choice);
+    window.dispatchEvent(new Event("ts-cookie-consent"));
     applyConsent(choice);
     setVisible(false);
   }

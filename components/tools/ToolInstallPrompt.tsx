@@ -16,7 +16,7 @@ export function ToolInstallPrompt() {
 
   return (
     <aside className={`tool-install-prompt${ready ? " is-ready" : ""}`} data-testid="tool-install-prompt">
-      <p>Save this customer &amp; send automatic WhatsApp AMC reminders in the TeamShastra App</p>
+      <p>Save your customers &amp; see which AMC visits are due in the TeamShastra App</p>
       <a className="button primary" href={playStoreUrl}>
         Install Free App on Google Play
       </a>
