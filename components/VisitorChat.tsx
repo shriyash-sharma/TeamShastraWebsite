@@ -12,6 +12,9 @@ const POSITION_KEY = "ts_visitor_chat_pos_v1";
 const PRESENCE_KEY = "ts_visitor_presence_sent_v1";
 const LANDING_PATH_KEY = "ts_visitor_landing_path_v1";
 const SESSION_KEY = "ts_visitor_session_id_v1";
+/** One visit = one full page load. SPA hops inside that load stay on the same visit. */
+let visitSessionId = "";
+let visitLandingPath = "";
 /**
  * Visible time needed before a visit is logged — cuts bounce / crawler noise.
  * Keep in step with MIN_LOGGED_DWELL_SECONDS in the backend.
@@ -40,12 +43,12 @@ function livePath(): string {
   return `${window.location.pathname || "/"}${window.location.search || ""}`.slice(0, 512);
 }
 
-/** First page of this tab session (frozen so SPA hops don't rewrite landing). */
+/** Landing page of this visit (frozen so SPA hops don't rewrite it). */
 function freezeLandingPath(): string {
+  if (visitLandingPath) return visitLandingPath;
   const current = livePath();
+  visitLandingPath = current;
   try {
-    const existing = sessionStorage.getItem(LANDING_PATH_KEY);
-    if (existing) return existing.slice(0, 512);
     sessionStorage.setItem(LANDING_PATH_KEY, current);
   } catch {
     /* private mode */
@@ -106,22 +109,19 @@ function collectLandingAttribution(): {
 }
 
 function clientSessionId(): string {
-  try {
-    const existing = sessionStorage.getItem(SESSION_KEY);
-    if (existing) return existing.slice(0, 64);
-  } catch {
-    /* private mode */
-  }
+  if (visitSessionId) return visitSessionId;
   const id =
     typeof crypto !== "undefined" && "randomUUID" in crypto
       ? crypto.randomUUID()
       : `s-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  visitSessionId = id.slice(0, 64);
   try {
-    sessionStorage.setItem(SESSION_KEY, id);
+    sessionStorage.setItem(SESSION_KEY, visitSessionId);
+    sessionStorage.removeItem(PRESENCE_KEY);
   } catch {
     /* private mode */
   }
-  return id.slice(0, 64);
+  return visitSessionId;
 }
 
 function addPageMs(path: string, ms: number) {
@@ -284,12 +284,6 @@ function ensurePresenceTracking() {
   notePath(livePath());
   resumeVisibleClock();
   patchHistoryForPathTracking();
-
-  try {
-    if (sessionStorage.getItem(PRESENCE_KEY)) presenceClock.opened = true;
-  } catch {
-    /* private mode */
-  }
 
   const onVisibility = () => {
     if (document.visibilityState === "hidden") {

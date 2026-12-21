@@ -41,3 +41,23 @@ test("hidden time does not count, and returning resumes the clock", async ({ pag
   expect(dwells).toEqual([]);
   await expect.poll(() => dwells, { timeout: 5_000 }).toEqual([4]);
 });
+
+test("a later page load in the same tab starts a new visit", async ({ page }) => {
+  const sessions: string[] = [];
+  await dismissCookies(page);
+  await mockSupport(page);
+  page.on("request", (request) => {
+    if (!request.url().endsWith("/visitor/presence")) return;
+    const sessionId = request.postDataJSON().session_id as string | undefined;
+    if (sessionId) sessions.push(sessionId);
+  });
+
+  await page.goto("/");
+  await page.getByTestId("visitor-chat-launch").waitFor();
+  await expect.poll(() => sessions.length, { timeout: 8_000 }).toBeGreaterThan(0);
+  const first = sessions[0];
+
+  await page.goto("/tools/salary-slip-generator");
+  await page.getByTestId("visitor-chat-launch").waitFor();
+  await expect.poll(() => sessions.some((id) => id !== first), { timeout: 8_000 }).toBe(true);
+});
