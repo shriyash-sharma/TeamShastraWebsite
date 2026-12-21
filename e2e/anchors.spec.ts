@@ -78,15 +78,18 @@ test("the desktop nav shows every link and both buttons at 1280 px", async ({ pa
     const last = [...document.querySelectorAll(".nav-links a")].at(-1)!.getBoundingClientRect();
     const lang = document.querySelector(".lang-menu")!.getBoundingClientRect();
     const actions = document.querySelector(".nav-actions")!.getBoundingClientRect();
+    const shell = document.querySelector(".nav-shell")!.getBoundingClientRect();
     return {
       brandToNav: first.left - brand.right,
-      navToLang: lang.left - last.right,
-      langToActions: actions.left - lang.right,
-      actionsOverflow: actions.right - window.innerWidth
+      navToActions: actions.left - last.right,
+      actionsToLang: lang.left - actions.right,
+      langAtRight: shell.right - lang.right,
+      langOverflow: lang.right - window.innerWidth
     };
   });
   expect(gaps.brandToNav).toBeGreaterThan(6);
-  expect(gaps.navToLang).toBeGreaterThan(6);
-  expect(gaps.langToActions).toBeGreaterThan(6);
-  expect(gaps.actionsOverflow).toBeLessThan(0);
+  expect(gaps.navToActions).toBeGreaterThan(6);
+  expect(gaps.actionsToLang).toBeGreaterThan(6);
+  expect(gaps.langAtRight).toBeLessThan(2);
+  expect(gaps.langOverflow).toBeLessThan(0);
 });

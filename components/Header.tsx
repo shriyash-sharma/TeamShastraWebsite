@@ -3,16 +3,23 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { locales, type Locale } from "@/lib/i18n/locales";
+import { englishPathOf } from "@/lib/i18n/paths";
 import { t, type ChromeKey } from "@/lib/i18n/ui";
 import { loginUrl, navItems, playStoreUrl, signupUrl } from "@/lib/site";
 
 export function Header({ locale = "en" }: { locale?: Locale }) {
+  const pathname = usePathname() || locales[locale].homePath;
   const [open, setOpen] = useState(false);
   // The drawer's links mount on first open, so the page HTML lists each nav link once (Prompt 18). They stay mounted
   // afterwards so the close animation still has content.
   const [drawerReady, setDrawerReady] = useState(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -29,21 +36,29 @@ export function Header({ locale = "en" }: { locale?: Locale }) {
 
   const label = (item: { label: string }) => t(locale, item.label as ChromeKey);
   const homePath = locales[locale].homePath;
+  const currentEnglish = englishPathOf(pathname) ?? pathname;
+  const isCurrent = (href: string) =>
+    href === "/"
+      ? currentEnglish === "/"
+      : currentEnglish === href || currentEnglish.startsWith(`${href}/`);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${open ? " is-menu-open" : ""}`}>
       <nav className="nav-shell" aria-label={t(locale, "Primary navigation")}>
         <Link className="brand" href={homePath} aria-label={t(locale, "TeamShastra home")} onClick={() => setOpen(false)}>
-          <Image src="/brand/teamshastra_header_logo.svg" width={210} height={43} alt="TeamShastra" priority />
+          <Image src="/brand/teamshastra_header_logo.svg" width={240} height={50} alt="TeamShastra" priority />
         </Link>
         <div className="nav-links">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href}>
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+            >
               {label(item)}
             </Link>
           ))}
         </div>
-        <LanguageMenu locale={locale} />
         <div className="nav-actions">
           <a className="nav-text-link" href={loginUrl}>
             {t(locale, "Login")}
@@ -55,6 +70,10 @@ export function Header({ locale = "en" }: { locale?: Locale }) {
             {t(locale, "Install Free App on Google Play")}
           </a>
         </div>
+        <a className="button primary nav-compact-install" href={playStoreUrl}>
+          {t(locale, "Install app")}
+        </a>
+        <LanguageMenu locale={locale} />
         <button
           type="button"
           className={`nav-toggle${open ? " is-open" : ""}`}
@@ -81,7 +100,12 @@ export function Header({ locale = "en" }: { locale?: Locale }) {
           <>
             <div className="nav-drawer-links">
               {navItems.map((item) => (
-                <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isCurrent(item.href) ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                >
                   {label(item)}
                 </Link>
               ))}
@@ -90,15 +114,14 @@ export function Header({ locale = "en" }: { locale?: Locale }) {
               <a className="button primary" href={playStoreUrl} onClick={() => setOpen(false)}>
                 {t(locale, "Install Free App on Google Play")}
               </a>
-              <p className="nav-drawer-web">
-                <a href={loginUrl} onClick={() => setOpen(false)}>
+              <div className="nav-drawer-web">
+                <a className="button secondary" href={loginUrl} onClick={() => setOpen(false)}>
                   {t(locale, "Login")}
                 </a>
-                {" · "}
-                <a href={signupUrl} onClick={() => setOpen(false)}>
+                <a className="button secondary" href={signupUrl} onClick={() => setOpen(false)}>
                   {t(locale, "Create company")}
                 </a>
-              </p>
+              </div>
             </div>
           </>
         ) : null}

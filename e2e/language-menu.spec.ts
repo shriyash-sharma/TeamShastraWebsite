@@ -49,10 +49,11 @@ test.describe("in the browser", () => {
   });
 
   test("switching language keeps the page and translates the header", async ({ page }) => {
-    await page.goto("/features/gps-attendance-app");
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/features/gps-attendance-app", { waitUntil: "networkidle" });
     const menu = page.locator(".lang-menu");
     await menu.locator("summary").click();
-    await expect(menu.getByRole("link", { name: /English/ })).toHaveAttribute("aria-current", "true");
+    await expect(menu.getByRole("link", { name: "English", exact: true })).toHaveAttribute("aria-current", "true");
     await menu.getByRole("link", { name: /हिन्दी/ }).click();
     await expect(page).toHaveURL(/\/hi\/features\/gps-attendance-app$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "hi-IN");
@@ -60,8 +61,9 @@ test.describe("in the browser", () => {
     await expect(page.locator(".site-footer")).toContainText("सर्वाधिकार सुरक्षित");
     await expect(menu).not.toHaveAttribute("open", "");
     await menu.locator("summary").click();
-    await menu.getByRole("link", { name: /English/ }).click();
+    await menu.getByRole("link", { name: "English", exact: true }).click();
     await expect(page).toHaveURL(/\/features\/gps-attendance-app$/);
+    await expect(page).not.toHaveURL(/\/hi\//);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
   });
 
