@@ -20,9 +20,10 @@ export const siteMetadata: Metadata = {
     "Field service software for Indian teams: jobs, attendance, GST invoices, purchases, expenses, staff salary, and reports.",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.ico", sizes: "96x96" },
       { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
       { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon-512x512.png", sizes: "512x512", type: "image/png" },
       { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/brand/teamshastra_favicon.svg", type: "image/svg+xml" }
     ],
