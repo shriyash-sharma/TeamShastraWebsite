@@ -10,6 +10,7 @@ import {
 } from "@/lib/app-install-copy";
 import { playStoreUrl } from "@/lib/site";
 import { TOOL_COMPLETE_EVENT } from "@/components/tools/ui";
+import { InstallScanQr } from "@/components/InstallScanQr";
 
 export const APP_INSTALL_DISMISS_KEY = "ts_app_install_dismissed_v1";
 const BAR_OFFSET_VAR = "--app-install-bar-offset";
@@ -206,7 +207,6 @@ export function AppInstallPrompt() {
 
   useEffect(() => {
     if (!modalOpen) return;
-    window.dispatchEvent(new Event("ts-app-install-visible"));
     const previous = document.activeElement;
     closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
@@ -261,11 +261,14 @@ export function AppInstallPrompt() {
             <button ref={closeRef} type="button" className="app-install-dismiss" aria-label={dismissLabel} onClick={dismiss}>
               ×
             </button>
-            <p className="app-install-kicker">TeamShastra for Android</p>
-            <h2 id={titleId}>{copy.benefit}</h2>
-            <a className="button primary" href={playStoreUrl}>
-              {copy.cta}
-            </a>
+            <div className="app-install-modal-copy">
+              <p className="app-install-kicker">TeamShastra for Android</p>
+              <h2 id={titleId}>{copy.benefit}</h2>
+              <a className="button primary" href={playStoreUrl}>
+                {copy.cta}
+              </a>
+            </div>
+            {pathname === "/get" ? null : <InstallScanQr variant="panel" />}
           </div>
         </div>
       ) : null}

@@ -899,12 +899,35 @@ html[data-ts-consent] .cookie-banner { display: none; }
   box-shadow: var(--shadow);
 }
 .app-install-modal .app-install-dismiss { position: absolute; top: 10px; right: 10px; }
+.app-install-modal-copy { display: grid; gap: 12px; align-content: center; min-width: 0; }
 .app-install-kicker { margin: 0; color: var(--brand-dark); font-size: 0.78rem; font-weight: 760; letter-spacing: 0.04em; text-transform: uppercase; }
-.app-install-modal h2 { margin: 0; font-size: 1.35rem; line-height: 1.25; padding-right: 28px; }
+.app-install-modal h2 { margin: 0 0 6px; font-size: 1.35rem; line-height: 1.25; padding-right: 28px; }
 .app-install-modal p { margin: 0; color: var(--muted); }
-.app-install-modal .button { justify-self: start; }
+.app-install-modal .button { justify-self: start; min-height: 44px; padding: 0 22px; box-shadow: none; }
 @media (min-width: 921px) {
   .app-install-bar { display: none; }
+  .app-install-modal:has([data-testid="install-scan-qr"]) {
+    width: min(640px, 100%);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 28px;
+    align-items: center;
+    padding: 44px 32px 32px;
+  }
+  .app-install-modal:has([data-testid="install-scan-qr"]) h2 { padding-right: 0; }
+
+  /* Dark CTA banners: copy on the left spans both rows; buttons and QR stack in the right column. */
+  .banner:has(> [data-ts-install-qr]) { row-gap: 16px; }
+  .banner:has(> [data-ts-install-qr]) > :first-child { grid-row: 1 / span 2; }
+  .banner:has(> [data-ts-install-qr]) > :nth-child(2) { align-self: end; }
+  .banner > [data-ts-install-qr] { grid-column: 2; align-self: start; }
+  .banner > [data-ts-install-qr] > a { margin-top: 0; }
+  .banner [data-ts-install-qr] {
+    --install-qr-bg: rgba(255, 255, 255, 0.08);
+    --install-qr-border: rgba(255, 255, 255, 0.22);
+    --install-qr-border-hover: rgba(255, 255, 255, 0.6);
+    --install-qr-text: #ffffff;
+    --install-qr-muted: rgba(255, 255, 255, 0.75);
+  }
 }
 @media print {
   .app-install-bar, .app-install-overlay, .app-install-inline { display: none !important; }

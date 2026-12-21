@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { InstallScanQr } from "@/components/InstallScanQr";
 import { isSignupHref, isTeamShastraPlayHref } from "@/lib/referral";
 
-const GROUP_SELECTOR = ".hero-actions, .seo-cta-actions, .cta-actions, [data-testid='tool-install-prompt'] .app-install-modal, [data-testid='app-install-modal'] .app-install-modal";
+const GROUP_SELECTOR = ".hero-actions, .seo-cta-actions, .cta-actions";
 
 function groupHasInstallLink(group: Element): boolean {
   return [...group.querySelectorAll("a[href]")].some((node) => {
@@ -19,16 +19,13 @@ function collectHosts(): HTMLElement[] {
   const hosts: HTMLElement[] = [];
   document.querySelectorAll(GROUP_SELECTOR).forEach((group) => {
     if (!(group instanceof HTMLElement) || !groupHasInstallLink(group)) return;
-    const inside = group.classList.contains("app-install-modal");
-    const parent = inside ? group : group.parentElement;
+    const parent = group.parentElement;
     if (!parent) return;
-    const marker = inside ? "tool" : "cta";
-    let host = parent.querySelector<HTMLElement>(`:scope > [data-ts-install-qr="${marker}"]`);
+    let host = parent.querySelector<HTMLElement>(':scope > [data-ts-install-qr="cta"]');
     if (!host) {
       host = document.createElement("div");
-      host.dataset.tsInstallQr = marker;
-      if (inside) group.appendChild(host);
-      else group.insertAdjacentElement("afterend", host);
+      host.dataset.tsInstallQr = "cta";
+      group.insertAdjacentElement("afterend", host);
     }
     hosts.push(host);
   });
@@ -51,11 +48,9 @@ export function InstallScanMount() {
     };
     place();
     const frame = window.requestAnimationFrame(place);
-    window.addEventListener("ts-app-install-visible", place);
     return () => {
       cancelled = true;
       window.cancelAnimationFrame(frame);
-      window.removeEventListener("ts-app-install-visible", place);
       document.querySelectorAll("[data-ts-install-qr]").forEach((node) => node.remove());
     };
   }, [pathname]);
