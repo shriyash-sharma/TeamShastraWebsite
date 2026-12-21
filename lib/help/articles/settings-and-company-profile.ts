@@ -13,14 +13,15 @@ export const settingsArticle: HelpArticle = {
     "Set your company name, logo and brand colour, the bank and UPI details on your bills, the language, office locations, categories, and storage. Settings are changed by the owner, except for your own account settings.",
   whoCanUse: "Owners change company settings. Every person can change their own account settings.",
   datePublished: published,
-  dateModified: published,
+  dateModified: "2026-12-21",
   relatedArticles: ["getting-started-with-teamshastra", "gst-and-tds-on-bills", "import-data-from-vyapar"],
   sections: [
     {
       id: "company-profile",
       heading: "Company name, logo and branding",
       paragraphs: [
-        "Open Settings and edit the company name and logo. The logo and brand colour appear on quotations, invoices and PDFs. Changes apply to new documents."
+        "Open Settings and edit the company name and logo. The logo and brand colour appear on quotations, invoices and PDFs. Changes apply to new documents.",
+        "Check the logo on one test invoice PDF before you send bills to customers. A wide logo with a lot of white space prints very small in the header, so crop it close first."
       ]
     },
     {

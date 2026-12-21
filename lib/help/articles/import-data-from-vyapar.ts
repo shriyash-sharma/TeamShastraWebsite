@@ -13,7 +13,7 @@ export const importDataArticle: HelpArticle = {
     "Export your data from Vyapar as Excel or CSV, upload it in TeamShastra, check the preview, and save. Import in the order in this guide so that items and parties exist before the bills that use them.",
   whoCanUse: "Owners only.",
   datePublished: published,
-  dateModified: published,
+  dateModified: "2026-12-21",
   relatedArticles: ["quotations-invoices-and-catalog", "customer-portal-and-parties", "getting-started-with-teamshastra"],
   sections: [
     {
@@ -63,7 +63,9 @@ export const importDataArticle: HelpArticle = {
       list: [
         "Check a few items, parties and invoices after the import.",
         "Use the same item names in Vyapar and TeamShastra, so stock matches correctly.",
-        "Make sure the party balances are right. A party that is owed money is saved as a customer, and a party you owe is saved as a supplier."
+        "Make sure the party balances are right. A party that is owed money is saved as a customer, and a party you owe is saved as a supplier.",
+        "Import one month of sales first as a test. If the preview looks right, import the rest of the year.",
+        "Keep your Vyapar files after the import, in case you need to check an old bill."
       ]
     }
   ]

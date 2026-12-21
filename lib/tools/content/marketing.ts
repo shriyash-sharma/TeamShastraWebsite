@@ -104,6 +104,10 @@ export const marketingTools: Tool[] = [
       {
         question: "Does the QR stop working if my link changes?",
         answer: "The QR opens whatever link you put in. If you change your business profile, make a new QR with the new link."
+      },
+      {
+        question: "How big should the QR be on a poster?",
+        answer: "At least 4 cm across on a counter or door, so a phone reads it from arm's length. On a van, print it around 15 cm wide and test it from two steps away."
       }
     ],
     app: "TeamShastra's customer portal and WhatsApp service reports keep customers in the loop after the job, which is when happy customers are most likely to leave a review.",
@@ -111,7 +115,7 @@ export const marketingTools: Tool[] = [
     relatedGuides: ["get-google-reviews-service-business", "get-more-customers-for-service-business", "service-report-format"],
     relatedTools: ["visiting-card-generator", "whatsapp-link-generator", "service-report-generator"],
     datePublished: d,
-    dateModified: d
+    dateModified: expanded
   },
   {
     slug: "whatsapp-link-generator",
@@ -175,6 +179,10 @@ export const marketingTools: Tool[] = [
       {
         question: "Can I make separate links for each branch?",
         answer: "Yes. Make one link per WhatsApp number. A Pune office and a Nashik office can each have their own link and message, like \"Hi, I need AC service in Nashik\", so the right person replies first."
+      },
+      {
+        question: "Why does it open WhatsApp Web on a laptop?",
+        answer: "On a computer, wa.me opens WhatsApp Web or the desktop app. On a phone, it opens the app."
       }
     ],
     app: "Once the chat turns into a booking, create the job in TeamShastra, assign a technician, and send the quotation, invoice and service report back on WhatsApp from the app.",

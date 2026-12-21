@@ -13,7 +13,7 @@ export const reportsArticle: HelpArticle = {
     "The Home dashboard shows today's numbers. The Reports hub breaks your business down into sales and GST, bank and cash, employees and payroll, expenses, and jobs and AMC. Each figure opens the rows behind it.",
   whoCanUse: "Managers and owners see the full Reports hub. Technicians see their own performance.",
   datePublished: published,
-  dateModified: published,
+  dateModified: "2026-12-21",
   relatedArticles: ["gst-and-tds-on-bills", "expenses-cash-and-bank-accounts", "payroll-salary-and-payslips"],
   sections: [
     {
@@ -59,6 +59,17 @@ export const reportsArticle: HelpArticle = {
       heading: "Export a report",
       paragraphs: [
         "Reports can be exported as Excel or PDF. GST reports are prepared in a form your accountant can use."
+      ]
+    },
+    {
+      id: "month-end",
+      heading: "A quick month-end routine",
+      ordered: true,
+      list: [
+        "Set the date range to last month.",
+        "Open Sales and GST, and tap any total that looks wrong to see the bills behind it.",
+        "Open Bank and Cash and check that money in matches your bank statement.",
+        "Export the GST reports and send them to your accountant."
       ]
     }
   ]

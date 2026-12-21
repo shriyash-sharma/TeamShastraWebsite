@@ -641,7 +641,7 @@ export const documentTools: Tool[] = [
       {
         heading: "After a warranty call",
         link: {
-          text: "Record what was checked and fixed with our service report generator, and keep it with your copy of the card. If the customer calls again in month ten, you can see whether it is the same fault.",
+          text: "Record each warranty repair with our service report generator and keep it with your copy of the card, so a repeat call shows whether it is the same fault.",
           label: "service report generator",
           href: "/tools/service-report-generator"
         }
@@ -663,6 +663,10 @@ export const documentTools: Tool[] = [
       {
         question: "What if a customer claims after the warranty ends?",
         answer: "Check the date on your copy. A few weeks over, and clearly your workmanship? A free fix often earns a referral. A new fault gets your normal visit charge, say ₹350, quoted before you go."
+      },
+      {
+        question: "Does a warranty card need stamp paper?",
+        answer: "No. It is a signed, dated promise from your business. It does not replace the maker's warranty or the buyer's legal rights."
       }
     ],
     app: "TeamShastra keeps job history on every customer site, so when a warranty call comes, you can see the installation date, photos, parts and the technician who did it.",

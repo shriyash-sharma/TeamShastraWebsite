@@ -295,6 +295,10 @@ export const hrTools: Tool[] = [
       {
         question: "How do I work out salary from the sheet?",
         answer: "Count the days paid for each person and use our per-day salary calculator or salary slip generator."
+      },
+      {
+        question: "How do I count a half day for salary?",
+        answer: "Count each H as half a day paid. If someone has 22 P, 2 H and 1 paid L in a 26-day month, days paid are 22 + 1 + 1 = 24."
       }
     ],
     app: "TeamShastra replaces the wall register: staff punch in on their phone, offline if needed, with location only at punch time and an optional selfie. Leave, half days and holidays are marked, and the month's attendance feeds salary directly.",
@@ -302,6 +306,6 @@ export const hrTools: Tool[] = [
     relatedGuides: ["stop-fake-attendance-field-staff", "manage-field-team-efficiently", "staff-salary-calculation-per-day"],
     relatedTools: ["salary-calculator-per-day", "salary-slip-generator", "job-card-generator"],
     datePublished: d,
-    dateModified: d
+    dateModified: "2026-12-21"
   }
 ];

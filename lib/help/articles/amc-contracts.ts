@@ -57,11 +57,9 @@ export const amcContractsArticle: HelpArticle = {
       id: "changes-during-year",
       heading: "Changes during the contract year",
       list: [
-        "One visit on another day: create the job from the due visit and set the new date as the scheduled time. Leave the contract alone.",
-        "Visit not needed, for example the shop is shut for Diwali: tap Skip visit. Restore to pending brings it back.",
-        "Quarterly to monthly mid-year: tap Edit contract and change the frequency. Only future pending visits are rebuilt. Visits that are done, skipped, past or already have a job stay as they are.",
-        "Customer ends the AMC early: add a note about any refund, then tap Cancel contract. A cancelled contract cannot be edited.",
-        "At the end of the year, tap Renew / extend instead of making a new contract. It adds one year and keeps every visit on one record."
+        "Move or skip a visit. To change one date, create the job from the due visit and set the new date as the scheduled time. If no visit is needed, for example the shop is shut for Diwali, tap Skip visit. Restore to pending brings it back.",
+        "Change the frequency. Tap Edit contract and change it, for example quarterly to monthly. Only future pending visits are rebuilt. Visits that are done, skipped, past or already have a job stay as they are.",
+        "End or renew. If the customer stops early, add a note about any refund, then tap Cancel contract. A cancelled contract cannot be edited. At the end of the year, tap Renew / extend instead of making a new contract, so every visit stays on one record."
       ]
     }
   ]

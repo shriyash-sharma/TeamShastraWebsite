@@ -13,7 +13,7 @@ export const customerPortalArticle: HelpArticle = {
     "Parties is the list of everyone you bill and everyone you buy from. This guide covers saving customer details, due visits, and inviting customers to the portal to see their shared jobs.",
   whoCanUse: "Managers and owners manage Parties. Technicians see customers through their assigned jobs.",
   datePublished: published,
-  dateModified: published,
+  dateModified: "2026-12-21",
   relatedArticles: ["manage-jobs-and-work-orders", "quotations-invoices-and-catalog", "import-data-from-vyapar"],
   sections: [
     {
@@ -56,7 +56,8 @@ export const customerPortalArticle: HelpArticle = {
       id: "share-job",
       heading: "Share or hide a job",
       paragraphs: [
-        "Open the job and choose whether to share it with the customer. You can hide it again at any time. Each photo and comment has its own visibility setting, so you decide what the customer sees."
+        "Open the job and choose whether to share it with the customer. You can hide it again at any time. Each photo and comment has its own visibility setting, so you decide what the customer sees.",
+        "A good habit: share the job once it is complete, with one before and one after photo marked visible. The customer sees the finished work, not every half-done step."
       ]
     }
   ]

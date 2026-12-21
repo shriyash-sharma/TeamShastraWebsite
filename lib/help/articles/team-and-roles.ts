@@ -13,7 +13,7 @@ export const teamAndRolesArticle: HelpArticle = {
     "Add technicians and managers, give each person the right role, and deactivate or remove people when they leave. This guide explains what each role can see.",
   whoCanUse: "Owners add and manage the team. Managers can view their team's work.",
   datePublished: published,
-  dateModified: published,
+  dateModified: "2026-12-21",
   relatedArticles: ["getting-started-with-teamshastra", "attendance-check-in-check-out", "customer-portal-and-parties"],
   sections: [
     {
@@ -64,7 +64,8 @@ export const teamAndRolesArticle: HelpArticle = {
       id: "deactivate",
       heading: "Deactivate or remove a member",
       paragraphs: [
-        "When someone leaves, deactivate them from the Team tab. They can no longer log in or see company data. You can reactivate them later if they come back. To remove a member completely, use Remove. Past work records stay in the company's history."
+        "When someone leaves, deactivate them from the Team tab. They can no longer log in or see company data. You can reactivate them later if they come back. To remove a member completely, use Remove. Past work records stay in the company's history.",
+        "Deactivate a technician on his last day, so he cannot open customer details or job photos from his phone afterwards. Move his open jobs to someone else first."
       ]
     },
     {

@@ -59,12 +59,9 @@ export const purchasesArticle: HelpArticle = {
       id: "supplier-bill-mistakes",
       heading: "Mistakes to avoid with supplier bills",
       list: [
-        "Use the supplier's bill date as the bill date and type their bill number in Notes, so your CA can match it with GSTR-2B.",
-        "If one supplier bill has items at two GST rates, add each item at its own rate, not the total as one line.",
-        "Check the supplier's state in Parties. A wrong state shows CGST and SGST where the supplier charged IGST.",
-        "Record goods sent back on a debit note, which takes them out of stock. Do not edit the original bill.",
-        "Convert the purchase order when goods arrive. A separate new bill adds the same stock twice: 10 dome cameras show as +20 in the movement ledger.",
-        "Only the owner can delete or cancel a purchase bill, debit note or purchase order."
+        "Match the supplier's GST bill. Use their bill date as the bill date and type their bill number in Notes, so your CA can match it with GSTR-2B. If the bill has items at two GST rates, add each item at its own rate. Check the supplier's state in Parties, or CGST and SGST will show where the supplier charged IGST.",
+        "Keep stock counted once. Convert the purchase order when goods arrive instead of making a second bill. A second bill adds the same stock twice, so 10 dome cameras show as +20 in the movement ledger.",
+        "Fix returns the right way. Record goods sent back on a debit note, which takes them out of stock, rather than editing the bill. Only the owner can delete or cancel a purchase bill, debit note or purchase order."
       ]
     }
   ]
