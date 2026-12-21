@@ -65,6 +65,13 @@ test("contact page points people to chat", async ({ page }) => {
   await expect(youtube).toHaveAttribute("rel", /noopener/);
 });
 
+test("older India solution pages link feature cards to matching feature pages", async ({ page }) => {
+  await page.goto("/gst-invoicing-software-india");
+  await expect(page.getByRole("link", { name: "GST invoices & quotations" })).toHaveAttribute("href", "/features/gst-billing-invoice");
+  await page.goto("/attendance-management-software-india");
+  await expect(page.getByRole("link", { name: "Attendance & punch-time GPS" })).toHaveAttribute("href", "/features/gps-attendance-app");
+});
+
 test("retired feature-city pages redirect to the city hub", async ({ request }) => {
   const response = await request.get("/gst-invoicing-mumbai", { maxRedirects: 0 });
   expect([301, 308]).toContain(response.status());
