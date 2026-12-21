@@ -69,6 +69,6 @@ test("the desktop nav shows every link and both buttons at 1366 px", async ({ pa
     await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
   }
   await expect(page.locator(".nav-actions").getByRole("link", { name: "Login" })).toBeVisible();
-  await expect(page.locator(".nav-actions").getByRole("link", { name: "Start free trial" })).toBeVisible();
+  await expect(page.locator(".nav-actions").getByRole("link", { name: "Start Free" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Open menu" })).toBeHidden();
 });

@@ -55,7 +55,7 @@ export function LandingPage({ view }: Props) {
             <p className="page-lead">{view.intro}</p>
             <div className="hero-actions">
               <a className="button primary" href={playStoreUrl}>Get it on Google Play</a>
-              <a className="button secondary" href={signupUrl}>Start free trial</a>
+              <a className="button secondary" href={signupUrl}>Start Free</a>
             </div>
           </div>
           {view.screenshot ? (

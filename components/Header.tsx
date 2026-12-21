@@ -49,7 +49,7 @@ export function Header({ locale = "en" }: { locale?: Locale }) {
             {t(locale, "Login")}
           </a>
           <a className="button primary" href={signupUrl}>
-            {t(locale, "Start free trial")}
+            {t(locale, "Start Free")}
           </a>
         </div>
         <button
@@ -88,7 +88,7 @@ export function Header({ locale = "en" }: { locale?: Locale }) {
                 {t(locale, "Login")}
               </a>
               <a className="button primary" href={signupUrl} onClick={() => setOpen(false)}>
-                {t(locale, "Start free trial")}
+                {t(locale, "Start Free")}
               </a>
               <a className="button ghost" href={playStoreUrl} onClick={() => setOpen(false)}>
                 {t(locale, "Get it on Google Play")}

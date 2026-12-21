@@ -75,7 +75,7 @@ export function ComparePageView({ page }: Props) {
           <p className="compare-checked">Last checked: {checked}</p>
           <div className="hero-actions">
             <a className="button primary" href={playStoreUrl}>Get it on Google Play</a>
-            <a className="button secondary" href={signupUrl}>Start Free Trial</a>
+            <a className="button secondary" href={signupUrl}>Start Free</a>
           </div>
         </div>
       </section>

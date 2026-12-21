@@ -40,7 +40,7 @@ export function SeoLandingPage({ content }: Props) {
           <p className="page-lead">{content.heroLead}</p>
           <div className="hero-actions">
             <a className="button primary" href={playStoreUrl}>Get it on Google Play</a>
-            <a className="button secondary" href={signupUrl}>Start Free Trial</a>
+            <a className="button secondary" href={signupUrl}>Start Free</a>
             <a className="button ghost" href={loginUrl}>Login</a>
           </div>
           <p className="beta-note">{betaStatus}</p>

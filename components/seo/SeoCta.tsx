@@ -22,7 +22,7 @@ export function SeoCta({
           </div>
           <div className="seo-cta-actions">
             <a className="button primary" href={playStoreUrl}>Get it on Google Play</a>
-            <a className="button secondary" href={signupUrl}>Start Free Trial</a>
+            <a className="button secondary" href={signupUrl}>Start Free</a>
             <a className="button ghost seo-cta-ghost" href={loginUrl}>Login</a>
           </div>
         </div>
@@ -36,7 +36,7 @@ export function SeoCta({
       <p>{text}</p>
       <div className="hero-actions">
         <a className="button primary" href={playStoreUrl}>Get it on Google Play</a>
-        <a className="button secondary" href={signupUrl}>Start Free Trial</a>
+        <a className="button secondary" href={signupUrl}>Start Free</a>
       </div>
     </div>
   );
