@@ -155,6 +155,17 @@ export const hrTools: Tool[] = [
           "A line on conduct",
           "Signature, name and designation of the signer"
         ]
+      },
+      {
+        heading: "Worked example: a helper who became a technician",
+        paragraphs: [
+          "Ravi joined as a helper on 1 August 2024 and left as Senior AC Technician on 30 November 2026. His letter gives both dates and the last designation. Add one line on growth: \"He joined as a helper and was promoted in 2025.\" Then name the real work: split AC installation, gas charging and society AMC visits."
+        ],
+        link: {
+          text: "If he needs salary proof, give his last three payslips from the salary slip generator instead of adding pay to this letter.",
+          label: "salary slip generator",
+          href: "/tools/salary-slip-generator"
+        }
       }
     ],
     faqs: [
@@ -169,6 +180,10 @@ export const hrTools: Tool[] = [
       {
         question: "Who should sign it?",
         answer: "The owner or the person who managed the employee. Add the company stamp if you have one."
+      },
+      {
+        question: "When should I hand over the experience letter?",
+        answer: "On the last working day, with the full and final settlement. Settle any advance or notice dispute separately. Holding the letter back rarely gets the money back."
       }
     ],
     app: "TeamShastra keeps each person's joining date, attendance and payslips, so the dates on the letter are right and the employee can still open their past paid payslips.",
@@ -176,7 +191,7 @@ export const hrTools: Tool[] = [
     relatedGuides: ["retain-good-employees-small-business", "hire-technicians-india", "delegate-work-to-office-staff"],
     relatedTools: ["relieving-letter-generator", "gratuity-calculator", "letterhead-generator"],
     datePublished: d,
-    dateModified: d
+    dateModified: "2026-12-21"
   },
   {
     slug: "relieving-letter-generator",

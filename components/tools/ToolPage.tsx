@@ -5,6 +5,7 @@ import { ShareLinks } from "@/components/seo/ShareLinks";
 import { getGuide, guidePath } from "@/lib/blog";
 import { marketingUrl, organizationSchema } from "@/lib/site";
 import { getTool, toolPath, toolsHubPath, type Tool } from "@/lib/tools";
+import type { ToolSectionLink } from "@/lib/tools/types";
 import { AppPromo } from "./AppPromo";
 import { ToolsDirectory } from "./ToolsDirectory";
 import { ToolWidget } from "./ToolWidget";
@@ -57,6 +58,17 @@ function ToolStructuredData({ tool }: { tool: Tool }) {
   );
 }
 
+function SectionLink({ link }: { link: ToolSectionLink }) {
+  const at = link.text.indexOf(link.label);
+  return (
+    <p>
+      {link.text.slice(0, at)}
+      <Link href={link.href}>{link.label}</Link>
+      {link.text.slice(at + link.label.length)}
+    </p>
+  );
+}
+
 export function ToolPage({ tool }: { tool: Tool }) {
   const guides = tool.relatedGuides.flatMap((slug) => {
     const guide = getGuide(slug);
@@ -104,6 +116,7 @@ export function ToolPage({ tool }: { tool: Tool }) {
                   ))}
                 </ul>
               ) : null}
+              {section.link ? <SectionLink link={section.link} /> : null}
             </div>
           ))}
           {tool.legal ? (

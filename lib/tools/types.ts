@@ -2,7 +2,10 @@ import type { FaqItem } from "../seo/types";
 
 export type ToolCategory = "documents" | "hr" | "salary" | "gst" | "money" | "marketing";
 
-export type ToolSection = { heading: string; paragraphs?: string[]; list?: string[] };
+/** A sentence shown after the section copy. `label` must appear in `text`; that part becomes the link. */
+export type ToolSectionLink = { text: string; label: string; href: string };
+
+export type ToolSection = { heading: string; paragraphs?: string[]; list?: string[]; link?: ToolSectionLink };
 
 export type Tool = {
   slug: string;

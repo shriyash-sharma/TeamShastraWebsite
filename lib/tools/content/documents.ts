@@ -1,6 +1,7 @@
 import type { Tool } from "../types";
 
 const d = "2026-12-19";
+const expanded = "2026-12-21";
 
 export const documentTools: Tool[] = [
   {
@@ -636,6 +637,14 @@ export const documentTools: Tool[] = [
           "How to claim, with your phone or WhatsApp",
           "Customer and business signatures"
         ]
+      },
+      {
+        heading: "After a warranty call",
+        link: {
+          text: "Record what was checked and fixed with our service report generator, and keep it with your copy of the card. If the customer calls again in month ten, you can see whether it is the same fault.",
+          label: "service report generator",
+          href: "/tools/service-report-generator"
+        }
       }
     ],
     faqs: [
@@ -650,6 +659,10 @@ export const documentTools: Tool[] = [
       {
         question: "Can a warranty card help me get more business?",
         answer: "It keeps your number in the customer's drawer. When something else breaks, they call you first."
+      },
+      {
+        question: "What if a customer claims after the warranty ends?",
+        answer: "Check the date on your copy. A few weeks over, and clearly your workmanship? A free fix often earns a referral. A new fault gets your normal visit charge, say ₹350, quoted before you go."
       }
     ],
     app: "TeamShastra keeps job history on every customer site, so when a warranty call comes, you can see the installation date, photos, parts and the technician who did it.",
@@ -657,7 +670,7 @@ export const documentTools: Tool[] = [
     relatedGuides: ["start-cctv-installation-business", "get-more-customers-for-service-business", "amc-contract-format"],
     relatedTools: ["job-card-generator", "amc-contract-generator", "visiting-card-generator"],
     datePublished: d,
-    dateModified: d
+    dateModified: expanded
   },
   {
     slug: "amc-contract-generator",
@@ -750,6 +763,14 @@ export const documentTools: Tool[] = [
           "Cut along the card edges with a ruler and blade",
           "Keep a few in every technician's bag"
         ]
+      },
+      {
+        heading: "Add a WhatsApp QR on the back",
+        link: {
+          text: "Many customers would rather message than call. Make a chat link with our WhatsApp link generator, ask the print shop to turn it into a QR, and add \"Scan to book a visit\".",
+          label: "WhatsApp link generator",
+          href: "/tools/whatsapp-link-generator"
+        }
       }
     ],
     faqs: [
@@ -764,6 +785,14 @@ export const documentTools: Tool[] = [
       {
         question: "Is my logo uploaded anywhere?",
         answer: "No. The logo stays in your browser and is used only to draw the card."
+      },
+      {
+        question: "Should I print my own mobile or a separate booking number?",
+        answer: "Use a number someone answers every day from 9 to 7. If bookings go to a technician's phone and he leaves, every card you handed out stops working. A prepaid SIM kept for bookings costs about ₹200 a month."
+      },
+      {
+        question: "How many cards should I print first?",
+        answer: "Start with 300. On 300 gsm card, a local print shop usually charges ₹400 to ₹800 for that."
       }
     ],
     app: "Once customers call, TeamShastra keeps each one with their sites, jobs and invoices, so the second call gets you a repeat customer instead of a lost phone number.",
@@ -771,7 +800,7 @@ export const documentTools: Tool[] = [
     relatedGuides: ["get-more-customers-for-service-business", "start-ac-service-business", "get-google-reviews-service-business"],
     relatedTools: ["letterhead-generator", "business-name-generator", "google-review-qr-code-generator"],
     datePublished: d,
-    dateModified: d
+    dateModified: expanded
   },
   {
     slug: "letterhead-generator",
@@ -806,6 +835,14 @@ export const documentTools: Tool[] = [
           "In Google Docs, put the logo and details in the header",
           "Use our letter generators, which already print your header"
         ]
+      },
+      {
+        heading: "Staff letters on the same header",
+        link: {
+          text: "For staff paperwork, the experience letter generator and the offer letter generator print your logo and details at the top, so you do not need the PDF behind each letter.",
+          label: "experience letter generator",
+          href: "/tools/experience-letter-generator"
+        }
       }
     ],
     faqs: [
@@ -820,6 +857,14 @@ export const documentTools: Tool[] = [
       {
         question: "Can I change it later?",
         answer: "Yes. Your details stay saved in this browser, so you can come back, change the colour or address and download again."
+      },
+      {
+        question: "Can I make a letterhead without GST registration?",
+        answer: "Yes. Leave the GSTIN field empty. Never print a GSTIN that is not yours or has been cancelled. A society or company that checks it on the GST portal will drop your quote."
+      },
+      {
+        question: "Should I print the letterhead in colour?",
+        answer: "On a PDF, colour is free. Printed, a local shop may charge ₹2 a page in black and white and ₹8 to ₹10 in colour."
       }
     ],
     app: "In TeamShastra your company details, logo and GSTIN are set once and printed on every quotation, invoice, service report and payslip the app makes.",
@@ -827,6 +872,6 @@ export const documentTools: Tool[] = [
     relatedGuides: ["quotation-format-for-service-jobs", "start-electrical-contracting-business", "gst-registration-for-service-business"],
     relatedTools: ["visiting-card-generator", "offer-letter-generator", "quotation-generator"],
     datePublished: d,
-    dateModified: d
+    dateModified: expanded
   }
 ];

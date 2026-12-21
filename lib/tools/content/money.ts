@@ -1,6 +1,7 @@
 import type { Tool } from "../types";
 
 const d = "2026-12-19";
+const expanded = "2026-12-21";
 
 export const moneyTools: Tool[] = [
   {
@@ -89,6 +90,17 @@ export const moneyTools: Tool[] = [
           "Do more jobs per technician per day with better scheduling",
           "Sell AMCs, which bring steady work without marketing cost"
         ]
+      },
+      {
+        heading: "Worked example: adding 20 AMCs",
+        paragraphs: [
+          "Take the same ₹1,20,000 month. You sign 20 AMCs at ₹4,800 a year each, which brings in ₹8,000 a month. If their visits cost ₹3,000 a month in parts and travel, ₹5,000 is left. Now you need (₹1,20,000 − ₹5,000) ÷ ₹700, about 165 jobs instead of 172."
+        ],
+        link: {
+          text: "Price those contracts with the AMC price calculator so each one adds to the month instead of eating a technician's day.",
+          label: "AMC price calculator",
+          href: "/tools/amc-price-calculator"
+        }
       }
     ],
     faqs: [
@@ -103,6 +115,10 @@ export const moneyTools: Tool[] = [
       {
         question: "What if my jobs have very different prices?",
         answer: "Use the average charge and average direct cost from last month's jobs."
+      },
+      {
+        question: "Should my own salary count as a fixed cost?",
+        answer: "Yes. If your household needs ₹40,000 a month, add it. Leave it out and the calculator will say you broke even in a month you worked for free."
       }
     ],
     app: "TeamShastra's reports show jobs done, technician performance, revenue and expenses for the month, so you can see how close you are to break-even before the month ends.",
@@ -110,7 +126,7 @@ export const moneyTools: Tool[] = [
     relatedGuides: ["handle-more-service-calls-per-day", "job-wise-profit-calculation", "manage-business-expenses"],
     relatedTools: ["profit-margin-calculator", "service-charge-calculator", "business-loan-emi-calculator"],
     datePublished: d,
-    dateModified: d
+    dateModified: expanded
   },
   {
     slug: "business-loan-emi-calculator",
@@ -145,6 +161,17 @@ export const moneyTools: Tool[] = [
           "Add the EMI to your fixed costs and re-check break-even",
           "Compare the reducing-balance rate, not a flat rate"
         ]
+      },
+      {
+        heading: "Worked example: a ₹6,00,000 service van",
+        paragraphs: [
+          "You borrow ₹6,00,000 at 11% for 4 years. The EMI is about ₹15,507 and interest about ₹1,44,351. Over 5 years the EMI falls to about ₹13,045, but interest rises to about ₹1,82,727. That is roughly ₹38,400 extra for a ₹2,462 smaller EMI."
+        ],
+        link: {
+          text: "If the van does 120 jobs a month, the 4-year EMI adds about ₹130 to each job. Add that to the travel line in the service charge calculator before you fix your rates.",
+          label: "service charge calculator",
+          href: "/tools/service-charge-calculator"
+        }
       }
     ],
     faqs: [
@@ -159,6 +186,10 @@ export const moneyTools: Tool[] = [
       {
         question: "Does it include GST on fees?",
         answer: "No. Processing fees and GST on them are separate; ask the lender."
+      },
+      {
+        question: "Is a shorter tenure always better?",
+        answer: "Only if you can pay the higher EMI in a slow month. AC work drops in December and January, so test the EMI against those months, not the summer peak."
       }
     ],
     app: "Record loan EMIs as bank payments in TeamShastra, next to sales and expenses, so your money in and out report shows the real picture each month.",
@@ -166,7 +197,7 @@ export const moneyTools: Tool[] = [
     relatedGuides: ["manage-business-expenses", "start-ac-service-business", "start-cctv-installation-business"],
     relatedTools: ["break-even-calculator", "profit-margin-calculator", "gst-calculator"],
     datePublished: d,
-    dateModified: d
+    dateModified: expanded
   },
   {
     slug: "amc-price-calculator",
@@ -202,6 +233,15 @@ export const moneyTools: Tool[] = [
         paragraphs: [
           "Three ACs, four visits, an hour per unit, ₹250 an hour, ₹150 travel, ₹200 consumables and one breakdown call: cost is about ₹6,525. At a 30% margin the quote rounds up to ₹9,400 a year, or about ₹3,133 per AC, before GST."
         ]
+      },
+      {
+        heading: "Margin, not markup",
+        paragraphs: ["The margin here is a share of the final quote. A 30% margin on ₹6,525 of cost gives ₹9,321, not ₹8,483."],
+        link: {
+          text: "The profit margin calculator shows both numbers side by side.",
+          label: "profit margin calculator",
+          href: "/tools/profit-margin-calculator"
+        }
       }
     ],
     faqs: [
@@ -216,6 +256,10 @@ export const moneyTools: Tool[] = [
       {
         question: "Is the quote with or without GST?",
         answer: "Without GST. Add GST on the quotation if you are registered."
+      },
+      {
+        question: "How do I check whether last year's AMC made money?",
+        answer: "Add up what it really took. An RO AMC sold at ₹2,500 that needed 4 visits and 2 breakdown calls at ₹300 each, plus ₹450 of filters, cost you ₹2,250. That leaves ₹250, so raise the renewal price or drop a visit."
       }
     ],
     app: "TeamShastra tracks each AMC contract and its visits, so you can compare what you charged with the visits and parts it really took, and price the renewal better.",
@@ -223,7 +267,7 @@ export const moneyTools: Tool[] = [
     relatedGuides: ["how-to-price-amc-contract", "amc-contract-format", "ro-service-business-guide"],
     relatedTools: ["amc-contract-generator", "quotation-generator", "service-charge-calculator"],
     datePublished: d,
-    dateModified: d
+    dateModified: expanded
   },
   {
     slug: "service-charge-calculator",
@@ -258,6 +302,17 @@ export const moneyTools: Tool[] = [
         paragraphs: [
           "Customers accept a parts price they can check online. They argue about labour. Writing \"Service charge ₹650\" as its own line on the bill makes it look like what it is: skilled work, not a mark-up on a capacitor."
         ]
+      },
+      {
+        heading: "Worked example: a split AC PCB repair",
+        paragraphs: [
+          "Your technician spends 1.5 hours on site at ₹250 an hour, and travel costs ₹150. Labour plus travel is ₹525. Add 20% overheads to get ₹630, then a 30% margin: ₹630 ÷ 0.7 = ₹900 service charge. The PCB costs you ₹2,400, or ₹2,640 with a 10% markup. Before tax the bill is ₹3,540, and 18% GST takes it to ₹4,177. You keep about ₹510."
+        ],
+        link: {
+          text: "Then check the month. If most jobs leave less than this, the break-even calculator shows how many you need to cover rent and salaries.",
+          label: "break-even calculator",
+          href: "/tools/break-even-calculator"
+        }
       }
     ],
     faqs: [
@@ -279,6 +334,6 @@ export const moneyTools: Tool[] = [
     relatedGuides: ["how-to-price-a-service-job", "job-wise-profit-calculation", "handle-more-service-calls-per-day"],
     relatedTools: ["profit-margin-calculator", "quotation-generator", "amc-price-calculator"],
     datePublished: d,
-    dateModified: d
+    dateModified: expanded
   }
 ];

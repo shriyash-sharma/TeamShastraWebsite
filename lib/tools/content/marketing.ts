@@ -1,6 +1,7 @@
 import type { Tool } from "../types";
 
 const d = "2026-12-19";
+const expanded = "2026-12-21";
 
 export const marketingTools: Tool[] = [
   {
@@ -145,6 +146,17 @@ export const marketingTools: Tool[] = [
         paragraphs: [
           "A pre-filled message tells you where the customer came from and what they want. \"Hi, I saw your Instagram, I need AC service\" is easier to answer than \"hi\". Use a different message for each place you share the link, and you will know which one brings work."
         ]
+      },
+      {
+        heading: "Keep the message short",
+        paragraphs: [
+          "Two lines is enough. On a small phone the customer sees only the start before tapping send, so put the job first: \"Hi, I need RO service in Wakad.\" Change the message in the tool, not by hand inside the link, or a stray & will cut it off."
+        ],
+        link: {
+          text: "When a chat becomes a booking, save the customer once in customer management, so the next call starts with their address and machine details.",
+          label: "customer management",
+          href: "/features/customer-management"
+        }
       }
     ],
     faqs: [
@@ -159,6 +171,10 @@ export const marketingTools: Tool[] = [
       {
         question: "Is the link permanent?",
         answer: "Yes. It works as long as the number has WhatsApp."
+      },
+      {
+        question: "Can I make separate links for each branch?",
+        answer: "Yes. Make one link per WhatsApp number. A Pune office and a Nashik office can each have their own link and message, like \"Hi, I need AC service in Nashik\", so the right person replies first."
       }
     ],
     app: "Once the chat turns into a booking, create the job in TeamShastra, assign a technician, and send the quotation, invoice and service report back on WhatsApp from the app.",
@@ -166,7 +182,7 @@ export const marketingTools: Tool[] = [
     relatedGuides: ["get-more-customers-for-service-business", "get-google-reviews-service-business", "reduce-missed-visits-service-business"],
     relatedTools: ["google-review-qr-code-generator", "payment-reminder-message-templates", "visiting-card-generator"],
     datePublished: d,
-    dateModified: d
+    dateModified: expanded
   },
   {
     slug: "payment-reminder-message-templates",
@@ -200,6 +216,17 @@ export const marketingTools: Tool[] = [
         paragraphs: [
           "Every reminder carries the invoice number, the exact amount and your UPI ID, so the customer can pay from the message itself. Add a UPI QR with the amount for even fewer excuses. And ask for an advance on the next job if the same customer pays late twice."
         ]
+      },
+      {
+        heading: "Example timeline for one late bill",
+        paragraphs: [
+          "An AC repair bill of ₹12,400 was due on 5 March. Send the friendly message that morning and the firm one on 12 March, asking for a date. Call on 15 March. Send the final message on 19 March only if the call failed. Never send one after 9 pm: a late-night reminder reads like a threat."
+        ],
+        link: {
+          text: "If the customer says \"I sent it on UPI\", check the payments recorded in your bank and cash accounts before the next reminder.",
+          label: "bank and cash accounts",
+          href: "/features/staff-cash-bank-accounts"
+        }
       }
     ],
     faqs: [
@@ -214,6 +241,10 @@ export const marketingTools: Tool[] = [
       {
         question: "What if the customer still doesn't pay?",
         answer: "Stop new work on credit, talk to them, and keep written records of the invoice and reminders. For large amounts, take advice on legal options."
+      },
+      {
+        question: "How do I remind a housing society that pays late?",
+        answer: "Message the treasurer or secretary, not the guard. Many societies pay after the monthly committee meeting, so send the firm reminder two days before it."
       }
     ],
     app: "TeamShastra lists pending collections customer by customer, records part payments, and shares the invoice PDF on WhatsApp, so you always know who to remind and for how much.",
@@ -221,7 +252,7 @@ export const marketingTools: Tool[] = [
     relatedGuides: ["collect-payments-faster-service-business", "gst-on-unpaid-invoices", "manage-business-expenses"],
     relatedTools: ["upi-qr-code-generator", "payment-receipt-generator", "whatsapp-link-generator"],
     datePublished: d,
-    dateModified: d
+    dateModified: expanded
   },
   {
     slug: "business-name-generator",

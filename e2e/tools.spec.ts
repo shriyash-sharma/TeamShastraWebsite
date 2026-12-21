@@ -20,7 +20,7 @@ function toolText(slug: string): string {
     tool.card,
     tool.app,
     ...tool.steps,
-    ...tool.sections.flatMap((s) => [s.heading, ...(s.paragraphs ?? []), ...(s.list ?? [])]),
+    ...tool.sections.flatMap((s) => [s.heading, ...(s.paragraphs ?? []), ...(s.list ?? []), s.link?.text ?? ""]),
     ...tool.faqs.flatMap((f) => [f.question, f.answer])
   ].join("\n");
 }
@@ -47,6 +47,13 @@ test("tool data: unique, linked and within the SEO limits", () => {
     if (!getFeatureLanding(tool.feature)) problems.push(`${tool.slug}: unknown feature ${tool.feature}`);
     for (const guide of tool.relatedGuides) if (!getGuide(guide)) problems.push(`${tool.slug}: unknown guide ${guide}`);
     for (const other of tool.relatedTools) if (!getTool(other) || other === tool.slug) problems.push(`${tool.slug}: bad related tool ${other}`);
+    for (const { link } of tool.sections) {
+      if (!link) continue;
+      if (!link.text.includes(link.label)) problems.push(`${tool.slug}: link label "${link.label}" not in its text`);
+      const target = link.href.match(/^\/(tools|features)\/([a-z0-9-]+)$/);
+      const known = target && (target[1] === "tools" ? getTool(target[2]) && target[2] !== tool.slug : getFeatureLanding(target[2]));
+      if (!known) problems.push(`${tool.slug}: bad section link ${link.href}`);
+    }
     const text = toolText(tool.slug);
     const hits = styleHits(`${text}\n${tool.title}\n${tool.metaDescription}`);
     if (hits.length) problems.push(`${tool.slug}: banned ${hits.join(", ")}`);

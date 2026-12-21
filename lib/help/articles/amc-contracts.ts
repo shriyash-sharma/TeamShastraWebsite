@@ -13,7 +13,7 @@ export const amcContractsArticle: HelpArticle = {
     "Record annual maintenance contracts for your customers, set how often visits are due, and turn each due visit into a job with one tap.",
   whoCanUse: "Managers and owners. Technicians work the jobs created from AMC visits.",
   datePublished: published,
-  dateModified: published,
+  dateModified: "2026-12-21",
   relatedArticles: ["manage-jobs-and-work-orders", "customer-portal-and-parties", "reports-and-dashboard"],
   sections: [
     {
@@ -51,6 +51,17 @@ export const amcContractsArticle: HelpArticle = {
         "Tap Create job. The job is filled in with the customer and the contract details.",
         "Assign the technician, set the scheduled time, and save.",
         "The technician completes the job like any other job. See the jobs guide for photos, comments and payment."
+      ]
+    },
+    {
+      id: "changes-during-year",
+      heading: "Changes during the contract year",
+      list: [
+        "One visit on another day: create the job from the due visit and set the new date as the scheduled time. Leave the contract alone.",
+        "Visit not needed, for example the shop is shut for Diwali: tap Skip visit. Restore to pending brings it back.",
+        "Quarterly to monthly mid-year: tap Edit contract and change the frequency. Only future pending visits are rebuilt. Visits that are done, skipped, past or already have a job stay as they are.",
+        "Customer ends the AMC early: add a note about any refund, then tap Cancel contract. A cancelled contract cannot be edited.",
+        "At the end of the year, tap Renew / extend instead of making a new contract. It adds one year and keeps every visit on one record."
       ]
     }
   ]

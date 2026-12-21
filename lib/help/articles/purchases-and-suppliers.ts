@@ -13,7 +13,7 @@ export const purchasesArticle: HelpArticle = {
     "Record what you buy from suppliers as purchase bills and purchase orders, pay them from a bank account or cash, and let stock levels update automatically.",
   whoCanUse: "Managers and owners, when the Sales module is turned on for the company.",
   datePublished: published,
-  dateModified: published,
+  dateModified: "2026-12-21",
   relatedArticles: ["quotations-invoices-and-catalog", "expenses-cash-and-bank-accounts", "gst-and-tds-on-bills"],
   sections: [
     {
@@ -53,6 +53,18 @@ export const purchasesArticle: HelpArticle = {
       heading: "Stock moves automatically",
       paragraphs: [
         "Stock goes up when you record a purchase, and goes down when you sell. Returns and manual adjustments are also recorded, with a movement ledger that lists every change."
+      ]
+    },
+    {
+      id: "supplier-bill-mistakes",
+      heading: "Mistakes to avoid with supplier bills",
+      list: [
+        "Use the supplier's bill date as the bill date and type their bill number in Notes, so your CA can match it with GSTR-2B.",
+        "If one supplier bill has items at two GST rates, add each item at its own rate, not the total as one line.",
+        "Check the supplier's state in Parties. A wrong state shows CGST and SGST where the supplier charged IGST.",
+        "Record goods sent back on a debit note, which takes them out of stock. Do not edit the original bill.",
+        "Convert the purchase order when goods arrive. A separate new bill adds the same stock twice: 10 dome cameras show as +20 in the movement ledger.",
+        "Only the owner can delete or cancel a purchase bill, debit note or purchase order."
       ]
     }
   ]

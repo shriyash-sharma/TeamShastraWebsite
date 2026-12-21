@@ -90,6 +90,17 @@ export const gstTools: Tool[] = [
           "Leave no gap before the first word, and draw a line after \"Only\"",
           "Make sure the words and figures match exactly"
         ]
+      },
+      {
+        heading: "Worked example: a CCTV bill with GST",
+        paragraphs: [
+          "Suppose you quote ₹18,500 for a 4-camera CCTV job and add 18% GST of ₹3,330. The customer pays ₹21,830, so the bill reads \"Rupees Twenty One Thousand Eight Hundred Thirty Only\". Write the words for the final amount due, after GST and any discount, not for the subtotal."
+        ],
+        link: {
+          text: "Making the bill itself? Our bill generator prints the total in words under the figure, so the two always match.",
+          label: "bill generator",
+          href: "/tools/bill-generator"
+        }
       }
     ],
     faqs: [
@@ -104,6 +115,10 @@ export const gstTools: Tool[] = [
       {
         question: "How big a number can it convert?",
         answer: "Up to thousands of crores, which covers any cheque or invoice."
+      },
+      {
+        question: "What happens if the words and figures on a cheque differ?",
+        answer: "Under the Negotiable Instruments Act, the amount in words is the one that counts. In practice many banks return such a cheque, and CTS cheques accept no corrections except the date. Tear it up and write a new one."
       }
     ],
     app: "Every TeamShastra invoice, receipt and payslip prints the total in words automatically, so you never type it by hand.",
@@ -111,7 +126,7 @@ export const gstTools: Tool[] = [
     relatedGuides: ["gst-invoice-format-for-service-business", "salary-slip-format", "quotation-format-for-service-jobs"],
     relatedTools: ["gst-invoice-generator", "payment-receipt-generator", "gst-calculator"],
     datePublished: d,
-    dateModified: d
+    dateModified: "2026-12-21"
   },
   {
     slug: "gstin-validator",
