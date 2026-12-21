@@ -12,8 +12,11 @@ const POSITION_KEY = "ts_visitor_chat_pos_v1";
 const PRESENCE_KEY = "ts_visitor_presence_sent_v1";
 const LANDING_PATH_KEY = "ts_visitor_landing_path_v1";
 const SESSION_KEY = "ts_visitor_session_id_v1";
-/** Ignore bounce / crawler hits that leave before a real read — cuts DB noise. */
-const PRESENCE_DWELL_MS = 3500;
+/**
+ * Visible time needed before a visit is logged — cuts bounce / crawler noise.
+ * Keep in step with MIN_LOGGED_DWELL_SECONDS in the backend.
+ */
+const PRESENCE_DWELL_MS = 4000;
 const PRESENCE_HEARTBEAT_MS = 15_000;
 
 const presenceClock = {
@@ -225,6 +228,29 @@ function sendPresence(opts?: { beacon?: boolean; forceOpen?: boolean }) {
 
 function pauseVisibleClock() {
   flushActivePage();
+  window.clearTimeout(presenceClock.openTimer);
+}
+
+function startHeartbeat() {
+  if (presenceClock.heartbeatTimer) return;
+  presenceClock.heartbeatTimer = window.setInterval(() => {
+    if (document.visibilityState === "visible") sendPresence();
+  }, PRESENCE_HEARTBEAT_MS);
+}
+
+/** Logs the visit once visible time reaches the threshold; hidden time never counts. */
+function scheduleOpen() {
+  window.clearTimeout(presenceClock.openTimer);
+  if (presenceClock.opened || document.visibilityState === "hidden") return;
+  presenceClock.openTimer = window.setTimeout(() => {
+    // Timers can fire a hair early, which would round down to 3 seconds.
+    if (visibleMs() < PRESENCE_DWELL_MS) {
+      scheduleOpen();
+      return;
+    }
+    sendPresence({ forceOpen: true });
+    startHeartbeat();
+  }, Math.max(1, PRESENCE_DWELL_MS - visibleMs()));
 }
 
 function resumeVisibleClock() {
@@ -249,7 +275,7 @@ function patchHistoryForPathTracking() {
   window.addEventListener("popstate", () => notePath(livePath()));
 }
 
-/** Once per tab after ~3s visible stay; heartbeats update per-page dwell seconds. */
+/** Once per tab after 4s visible stay; heartbeats update per-page dwell seconds. */
 function ensurePresenceTracking() {
   if (presenceClock.listenersBound) return;
   presenceClock.listenersBound = true;
@@ -273,6 +299,7 @@ function ensurePresenceTracking() {
     }
     resumeVisibleClock();
     if (presenceClock.opened) sendPresence();
+    else scheduleOpen();
   };
 
   const onPageHide = () => {
@@ -284,19 +311,8 @@ function ensurePresenceTracking() {
   window.addEventListener("pagehide", onPageHide);
   presenceClock.pathPollTimer = window.setInterval(() => notePath(livePath()), 1000);
 
-  if (!presenceClock.opened) {
-    presenceClock.openTimer = window.setTimeout(() => {
-      if (document.visibilityState === "hidden") return;
-      sendPresence({ forceOpen: true });
-      presenceClock.heartbeatTimer = window.setInterval(() => {
-        if (document.visibilityState === "visible") sendPresence();
-      }, PRESENCE_HEARTBEAT_MS);
-    }, PRESENCE_DWELL_MS);
-  } else if (presenceClock.heartbeatTimer == null) {
-    presenceClock.heartbeatTimer = window.setInterval(() => {
-      if (document.visibilityState === "visible") sendPresence();
-    }, PRESENCE_HEARTBEAT_MS);
-  }
+  if (presenceClock.opened) startHeartbeat();
+  else scheduleOpen();
 }
 
 type ChatPosition = { left: number; top: number };
