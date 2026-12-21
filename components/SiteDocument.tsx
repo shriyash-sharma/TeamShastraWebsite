@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { AppHashRedirect } from "@/components/AppHashRedirect";
+import { AppInstallPrompt } from "@/components/AppInstallPrompt";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -77,6 +78,7 @@ export function SiteDocument({ locale, children }: Readonly<{ locale: Locale; ch
         <WhatsAppDemoButton />
         <LazyVisitorChat />
         <CookieConsent />
+        <AppInstallPrompt />
         <ReferralLinks />
         <InstallScanMount />
       </body>

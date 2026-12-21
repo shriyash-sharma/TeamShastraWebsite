@@ -97,7 +97,8 @@ for (const tool of tools) {
     const hrefs = await page.locator("main a[href^='/tools/']").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     for (const other of tools) if (other.slug !== tool.slug) expect(hrefs, other.slug).toContain(toolPath(other.slug));
     await expect(page.locator('#app a[href*="play.google.com"]')).toBeVisible();
-    await expect(page.getByTestId("tool-install-prompt")).toBeVisible();
+    await expect(page.getByTestId("tool-install-prompt")).toHaveCount(0);
+    await expect(page.getByTestId("app-install-modal")).toHaveCount(0);
     const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
     expect(ld).toContain('"WebApplication"');
     expect(errors).toEqual([]);
@@ -121,11 +122,15 @@ test("salary slip: four boxes make a slip, print shows only the document", async
   await expect(paper).toContainText("₹16,615.38");
   await expect(paper.locator(".doc-net")).toContainText("₹16,615.38");
   await expect(paper).toContainText("Generated via TeamShastra — Field Operations & Billing App for Contractors");
-  await expect(page.getByTestId("tool-install-prompt")).toContainText("Save your customers & see which AMC visits are due in the TeamShastra App");
-  await expect(page.getByTestId("tool-install-prompt").getByRole("link", { name: "Install Free App on Google Play" })).toHaveAttribute(
+  await expect(page.getByTestId("tool-install-prompt")).toHaveCount(0);
+  await page.getByRole("button", { name: "Download PDF" }).first().click();
+  await expect(page.getByTestId("tool-install-prompt")).toContainText("Save this employee & auto-generate monthly payslips in the app.");
+  await expect(page.getByTestId("tool-install-prompt").getByRole("link", { name: "Install App" })).toHaveAttribute(
     "href",
     "https://play.google.com/store/apps/details?id=com.teamshastra.mobile"
   );
+  await page.getByRole("button", { name: "Dismiss install prompt" }).click();
+  await expect(page.getByTestId("tool-install-prompt")).toHaveCount(0);
   // Opening "More options" reveals the extras, and PF/ESI still work.
   await page.getByText("Overtime, bonus, PF, ESI, deductions").click();
   await page.getByLabel("Work out ESI at 0.75% if gross is ₹21,000 or less").check();

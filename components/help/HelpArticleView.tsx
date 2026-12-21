@@ -109,6 +109,7 @@ export function HelpArticleView({ article }: { article: HelpArticle }) {
               </ul>
             </>
           ) : null}
+          <div id="app-install-inline-slot" />
           <p>
             Last updated {article.dateModified}. Found something that doesn&apos;t match the app?{" "}
             <Link href="/contact">Tell us</Link>.

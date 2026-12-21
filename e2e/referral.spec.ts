@@ -193,6 +193,7 @@ test("desktop QR opens /get with the kept code and page SRC", async ({ page }) =
   await expect(qr.locator("svg")).toBeVisible();
 
   await page.goto("/tools/salary-slip-generator");
+  await page.getByRole("button", { name: "Download PDF" }).first().click();
   const toolQr = page.getByTestId("tool-install-prompt").getByTestId("install-scan-qr");
   await expect(toolQr).toBeVisible();
   await expect(toolQr).toHaveAttribute(

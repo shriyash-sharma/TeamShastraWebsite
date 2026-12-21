@@ -188,6 +188,8 @@ export function GuideView({ guide }: Props) {
         </section>
       ))}
 
+      <div id="app-install-inline-slot" />
+
       <section className="section">
         <div className="section-inner seo-prose">
           <div className="card compare-quick guide-helps">

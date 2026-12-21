@@ -149,7 +149,7 @@ h3 { font-size: 1.18rem; }
 .whatsapp-demo {
   position: fixed;
   right: 20px;
-  bottom: calc(88px + var(--cookie-banner-offset, 0px));
+  bottom: calc(88px + var(--cookie-banner-offset, 0px) + var(--app-install-bar-offset, 0px));
   z-index: 49;
   display: inline-flex;
   align-items: center;
@@ -381,7 +381,7 @@ h3 { font-size: 1.18rem; }
 .cookie-banner .button.primary { background: #fff; color: var(--brand-dark); }
 .cookie-settings-link { background: none; border: none; padding: 0; color: var(--brand-dark); font-weight: 760; font-size: 0.92rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
-.visitor-chat { position: fixed; right: 20px; bottom: calc(20px + var(--cookie-banner-offset, 0px)); z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.visitor-chat { position: fixed; right: 20px; bottom: calc(20px + var(--cookie-banner-offset, 0px) + var(--app-install-bar-offset, 0px)); z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 .visitor-chat.is-moved { right: auto; bottom: auto; }
 .visitor-chat.is-dragging { user-select: none; }
 .visitor-chat-launch {
@@ -502,7 +502,7 @@ h3 { font-size: 1.18rem; }
 }
 @media (max-width: 720px) {
   .cookie-banner-inner { grid-template-columns: 1fr; }
-  .visitor-chat { right: 12px; bottom: calc(12px + var(--cookie-banner-offset, 0px)); }
+  .visitor-chat { right: 12px; bottom: calc(12px + var(--cookie-banner-offset, 0px) + var(--app-install-bar-offset, 0px)); }
   .visitor-chat.is-open .visitor-chat-launch { display: none; }
   .visitor-chat-panel {
     position: fixed;
@@ -667,7 +667,7 @@ h3 { font-size: 1.18rem; }
   .hero-actions, .cta-actions { width: 100%; }
   .hero-actions .button.primary { flex: 1 1 100%; }
   .button { flex: 1 1 150px; }
-  .whatsapp-demo { right: 12px; bottom: calc(76px + var(--cookie-banner-offset, 0px)); }
+  .whatsapp-demo { right: 12px; bottom: calc(76px + var(--cookie-banner-offset, 0px) + var(--app-install-bar-offset, 0px)); }
   .hero-actions .button.ghost, .cta-actions .button.ghost { flex: 0 0 auto; }
   .board-columns, .card-grid { grid-template-columns: 1fr; }
   .hero-shots { gap: 10px; }
@@ -802,3 +802,89 @@ html[data-ts-consent] .cookie-banner { display: none; }
 :lang(gu) { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Nirmala UI", "Noto Sans Gujarati", "Gujarati Sangam MN", sans-serif; }
 :lang(bn) { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Nirmala UI", "Noto Sans Bengali", "Bangla Sangam MN", sans-serif; }
 :lang(hi) :is(h1, h2, h3), :lang(mr) :is(h1, h2, h3), :lang(gu) :is(h1, h2, h3), :lang(bn) :is(h1, h2, h3) { line-height: 1.32; }
+
+/* Page-specific Google Play install prompt */
+.app-install-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--cookie-banner-offset, 0px);
+  z-index: 42;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+  box-sizing: border-box;
+  max-height: calc(64px + env(safe-area-inset-bottom));
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -10px 28px rgba(23, 32, 28, 0.12);
+}
+.app-install-bar-copy {
+  margin: 0;
+  min-width: 0;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-install-bar .button { min-height: 36px; padding: 6px 10px; font-size: 0.82rem; flex: 0 0 auto; white-space: nowrap; }
+#app-install-inline-slot:empty { display: none; }
+.app-install-inline {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  width: min(1120px, calc(100% - 32px));
+  margin: 8px auto 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.app-install-inline p { margin: 0; min-width: 0; }
+.app-install-inline .button { min-height: 40px; padding: 8px 12px; font-size: 0.86rem; white-space: nowrap; }
+.app-install-dismiss {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.app-install-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(23, 32, 28, 0.52);
+}
+.app-install-modal {
+  position: relative;
+  width: min(440px, 100%);
+  display: grid;
+  gap: 12px;
+  padding: 28px 24px 24px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.app-install-modal .app-install-dismiss { position: absolute; top: 10px; right: 10px; }
+.app-install-kicker { margin: 0; color: var(--brand-dark); font-size: 0.78rem; font-weight: 760; letter-spacing: 0.04em; text-transform: uppercase; }
+.app-install-modal h2 { margin: 0; font-size: 1.35rem; line-height: 1.25; padding-right: 28px; }
+.app-install-modal p { margin: 0; color: var(--muted); }
+.app-install-modal .button { justify-self: start; }
+@media (min-width: 921px) {
+  .app-install-bar { display: none; }
+}
+@media print {
+  .app-install-bar, .app-install-overlay, .app-install-inline { display: none !important; }
+}

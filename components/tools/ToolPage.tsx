@@ -7,7 +7,6 @@ import { marketingUrl, organizationSchema } from "@/lib/site";
 import { getTool, toolPath, toolsHubPath, type Tool } from "@/lib/tools";
 import { AppPromo } from "./AppPromo";
 import { ToolsDirectory } from "./ToolsDirectory";
-import { ToolInstallPrompt } from "./ToolInstallPrompt";
 import { ToolWidget } from "./ToolWidget";
 
 export function toolBreadcrumbs(tool: Tool) {
@@ -83,7 +82,6 @@ export function ToolPage({ tool }: { tool: Tool }) {
       <section className="section tool-section" aria-label={tool.name}>
         <div className="section-inner">
           <ToolWidget slug={tool.slug} />
-          <ToolInstallPrompt />
         </div>
       </section>
 
