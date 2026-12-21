@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { formatDate, inr, num } from "@/lib/tools/format";
-import { CopyButton, FieldGroup, NumberField, SelectField, TextArea, TextField, trackTool, useStoredState } from "../ui";
+import { CopyButton, FieldGroup, markToolComplete, NumberField, SelectField, TextArea, TextField, ToolOutputFooter, trackTool, useStoredState } from "../ui";
 
 function whatsappNumber(raw: string): string {
   const digits = raw.replace(/\D/g, "");
@@ -33,7 +33,16 @@ export function WhatsappLinkGenerator() {
             <p className="tool-link-box">{link}</p>
             <div className="tool-actions">
               <CopyButton text={link} label="Copy link" tool="whatsapp-link-generator" />
-              <a className="button primary" href={link} target="_blank" rel="noopener noreferrer" onClick={() => trackTool("tool_open", "whatsapp-link-generator")}>
+              <a
+                className="button primary"
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  trackTool("tool_open", "whatsapp-link-generator");
+                  markToolComplete("whatsapp-link-generator");
+                }}
+              >
                 Test the link
               </a>
             </div>
@@ -44,6 +53,7 @@ export function WhatsappLinkGenerator() {
         ) : (
           <p className="tool-small">Type your WhatsApp number to make the link.</p>
         )}
+        <ToolOutputFooter />
       </div>
     </div>
   );
@@ -133,7 +143,10 @@ export function PaymentReminderTemplates() {
                   href={`https://wa.me/${number.length >= 11 ? number : ""}?text=${encodeURIComponent(text)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackTool("tool_open", "payment-reminder-message-templates")}
+                  onClick={() => {
+                    trackTool("tool_open", "payment-reminder-message-templates");
+                    markToolComplete("payment-reminder-message-templates");
+                  }}
                 >
                   Send on WhatsApp
                 </a>
@@ -141,6 +154,7 @@ export function PaymentReminderTemplates() {
             </div>
           );
         })}
+        <ToolOutputFooter />
       </div>
     </div>
   );
@@ -198,6 +212,7 @@ export function BusinessNameGenerator() {
             </li>
           ))}
         </ul>
+        <ToolOutputFooter />
       </div>
     </div>
   );

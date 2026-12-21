@@ -6,7 +6,8 @@ import { locales, localeOfPath, type TranslatedLocale } from "@/lib/i18n/locales
 import { localizedPageStrings } from "@/lib/i18n/ui";
 import type { HindiSection } from "@/lib/seo/landing/hi/types";
 import { getLocalizedPageBySlug, type LocalizedPage } from "@/lib/seo/landing/localized";
-import { marketingUrl, organizationSchema, playStoreUrl, signupUrl, supportPhoneWhatsApp } from "@/lib/site";
+import { loginUrl, marketingUrl, organizationSchema, playStoreUrl, signupUrl, supportWhatsAppDemoUrl } from "@/lib/site";
+import { AppProofSection } from "@/components/AppScreenshots";
 
 type Props = {
   page: LocalizedPage;
@@ -123,11 +124,26 @@ export function LocalizedPageView({ page }: Props) {
           <h1>{page.h1}</h1>
           <p className="page-lead">{page.intro}</p>
           <div className="hero-actions">
-            <a className="button primary" href={playStoreUrl}>{text.getApp}</a>
-            <a className="button secondary" href={signupUrl}>{text.startTrial}</a>
+            {page.kind === "home" ? (
+              <a className="button primary" href={playStoreUrl}>{text.installApp}</a>
+            ) : (
+              <>
+                <a className="button primary" href={playStoreUrl}>{text.getApp}</a>
+                <a className="button secondary" href={signupUrl}>{text.startTrial}</a>
+              </>
+            )}
           </div>
+          {page.kind === "home" ? (
+            <p className="hero-web-links">
+              {text.useWeb}: <a href={loginUrl}>{text.login}</a>
+              {" · "}
+              <a href={signupUrl}>{text.createCompany}</a>
+            </p>
+          ) : null}
         </div>
       </section>
+
+      {page.kind === "home" ? <AppProofSection locale={locale === "hi" ? "hi" : "en"} /> : null}
 
       {page.sections.map((section, index) => (
         <section className={index % 2 === 0 ? "section" : "section alt"} key={section.heading}>
@@ -167,7 +183,7 @@ export function LocalizedPageView({ page }: Props) {
           </div>
           <div className="seo-cta-actions">
             <a className="button primary" href={playStoreUrl}>{text.getApp}</a>
-            <a className="button secondary" href={supportPhoneWhatsApp}>{text.askOnWhatsApp}</a>
+            <a className="button secondary" href={supportWhatsAppDemoUrl} target="_blank" rel="noopener noreferrer">{text.askOnWhatsApp}</a>
           </div>
         </div>
       </section>

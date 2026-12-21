@@ -12,7 +12,7 @@ export const betaStatus =
   "TeamShastra is field service management software for owners, managers, and technicians.";
 export const legalUpdatedAt = "November 22, 2026";
 /** Bump when marketing copy changes; used as the sitemap lastModified date. */
-export const siteContentUpdatedAt = "2026-11-22";
+export const siteContentUpdatedAt = "2026-12-21";
 
 /** Product capabilities used in listing copy, schema, and AI crawlers. */
 export const productFeatureList = [
@@ -22,7 +22,7 @@ export const productFeatureList = [
   "Team map pins from check-in, starting a job, or a job photo",
   "GST invoices, quotations, proforma invoices, credit notes, debit notes, and payments",
   "GST exports for your CA: GSTR-1, GSTR-3B, GSTR-9, and a full GST workbook (invoice lines can include HSN)",
-  "TDS rates, reports, and Form 26Q certificates",
+  "TDS rates, TDS reports, and Form 26Q data for your CA (TeamShastra does not file TDS returns)",
   "Stock and inventory with a movement history",
   "Purchase bills, debit notes, and supplier balances",
   "Field expenses, staff cash, and bank balances",
@@ -85,7 +85,7 @@ export const homeFaqs = [
   {
     question: "Does TeamShastra support TDS?",
     answer:
-      "Yes. TeamShastra supports TDS rate configuration, TDS reports, and Form 26Q certificates alongside GST invoicing."
+      "Yes. You can set TDS rates and prepare TDS reports and Form 26Q data for your CA. TeamShastra does not file TDS returns."
   },
   {
     question: "Does TeamShastra track stock and inventory?",
@@ -164,6 +164,11 @@ export const supportPhoneE164 = "+917697012040";
 export const supportHours = "Mon–Sat, 10 AM–7 PM IST";
 export const supportPhoneTel = `tel:${supportPhoneE164}`;
 export const supportPhoneWhatsApp = `https://wa.me/${supportPhoneE164.replace("+", "")}`;
+/** Pre-filled WhatsApp chat for the Hindi demo / Vyapar-Excel import lead magnet. */
+export const supportWhatsAppDemoMessage =
+  "Hi TeamShastra, please send me a 2-min Hindi demo. I can also use help importing from Vyapar or Excel.";
+export const supportWhatsAppDemoUrl = `${supportPhoneWhatsApp}?text=${encodeURIComponent(supportWhatsAppDemoMessage)}`;
+export const whatsAppDemoCta = "Get 2-Min Hindi Demo on WhatsApp";
 /** Official TeamShastra YouTube channel (tutorials / public videos). */
 export const youtubeUrl = "https://www.youtube.com/@teamshastra";
 export const transactionalFromEmail = "noreply@mail.teamshastra.com";
@@ -325,7 +330,7 @@ export const marketingPages: Record<string, MarketingPage> = {
       { marker: "3", title: "Team map", href: "/features/team-location-map", text: "See who is on duty from check-in, job-start, and job-photo pins, and ask the team for a work-status update. This is not all-day tracking." },
       { marker: "4", title: "Customers & AMC", href: "/features/customer-management", text: "Customer directory with job history, AMC contracts, and customers due for a visit. An optional portal lets you share or hide each job; the customer can see photos and message your team." },
       { marker: "5", title: "GST invoices & quotations", href: "/features/gst-billing-invoice", text: "Catalog, quotations, proforma invoices, GST tax invoices, credit notes, debit notes, delivery challans, payments, and pending collections. Share PDFs on WhatsApp." },
-      { marker: "6", title: "GST & TDS compliance", href: "/features/gst-reports-ca-export", text: "Export CA-ready GSTR-1, GSTR-3B, GSTR-9, and a full GST workbook (not GST portal filing). Invoice lines can include HSN. TDS rates, reports, and Form 26Q certificates." },
+      { marker: "6", title: "GST & TDS compliance", href: "/features/gst-reports-ca-export", text: "Export CA-ready GSTR-1, GSTR-3B, GSTR-9, and a full GST workbook (not GST portal filing). Invoice lines can include HSN. TDS rates, reports, and Form 26Q data for your CA. TeamShastra does not file TDS returns." },
       { marker: "7", title: "Stock & inventory", href: "/features/inventory-stock-management", text: "A catalog with stock tracking and a movement history across sales, purchases, and stock adjustments." },
       { marker: "8", title: "Purchases & suppliers", href: "/features/purchase-bills-supplier-management", text: "Record purchase bills and debit notes, track what you still owe suppliers, and keep sales and purchases in the same workspace." },
       { marker: "9", title: "Expenses, float & bank", href: "/features/field-expense-tracking", text: "Log field expenses by person and category. Track cash given to staff (staff cash) and bank balances next to collections." },

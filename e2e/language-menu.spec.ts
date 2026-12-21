@@ -88,8 +88,8 @@ test.describe("in the browser", () => {
     await expect(page.locator(".lang-menu")).not.toHaveAttribute("open", "");
   });
 
-  // 1180/1181 is where the header switches between the menu button and the full row of links.
-  for (const width of [360, 961, 1180, 1181, 1440]) {
+  // 1279/1280 is where the header switches between the menu button and the full row of links.
+  for (const width of [360, 961, 1279, 1280, 1440]) {
     for (const path of ["/", "/hi", "/hi/features/gps-attendance-app"]) {
       test(`header fits at ${width} px on ${path}`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });

@@ -3,7 +3,8 @@ import {
   supportHours,
   supportPhoneDisplay,
   supportPhoneTel,
-  supportPhoneWhatsApp,
+  supportWhatsAppDemoUrl,
+  whatsAppDemoCta,
   youtubeUrl
 } from "@/lib/site";
 
@@ -78,7 +79,7 @@ export function SupportChannels({ compact = false }: Props) {
       </a>
       <a
         className="support-channel support-channel-whatsapp"
-        href={supportPhoneWhatsApp}
+        href={supportWhatsAppDemoUrl}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -86,7 +87,7 @@ export function SupportChannels({ compact = false }: Props) {
           <WhatsAppIcon />
         </span>
         <span>
-          <span className="support-channel-label">WhatsApp</span>
+          <span className="support-channel-label">{whatsAppDemoCta}</span>
           <span className="support-channel-value">{supportPhoneDisplay}</span>
         </span>
       </a>

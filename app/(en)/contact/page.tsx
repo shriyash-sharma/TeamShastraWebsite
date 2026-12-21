@@ -11,7 +11,8 @@ import {
   supportHours,
   supportPhoneDisplay,
   supportPhoneTel,
-  supportPhoneWhatsApp
+  supportWhatsAppDemoUrl,
+  whatsAppDemoCta
 } from "@/lib/site";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 
@@ -77,12 +78,12 @@ export default function ContactPage() {
                     </a>
                     <a
                       className="operator-phone-action is-whatsapp"
-                      href={supportPhoneWhatsApp}
+                      href={supportWhatsAppDemoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`WhatsApp ${supportPhoneDisplay}`}
+                      aria-label={`${whatsAppDemoCta} ${supportPhoneDisplay}`}
                     >
-                      WhatsApp
+                      {whatsAppDemoCta}
                     </a>
                   </span>
                 </dd>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AppScreenshotGallery, HeroAppPreview } from "@/components/AppScreenshots";
+import { AppProofSection, AppScreenshotGallery, HeroAppPreview } from "@/components/AppScreenshots";
 import { SeoFaq } from "@/components/seo/SeoFaq";
 import {
   appUrl,
@@ -132,10 +132,13 @@ export default function Home() {
               ))}
             </ul>
             <div className="hero-actions" aria-label="Primary calls to action">
-              <a className="button primary" href={playStoreUrl}>Get it on Google Play</a>
-              <a className="button secondary" href={signupUrl}>Create your company</a>
-              <a className="button ghost" href={loginUrl}>Sign in on the web</a>
+              <a className="button primary" href={playStoreUrl}>Install Free App on Google Play</a>
             </div>
+            <p className="hero-web-links">
+              Use the web: <a href={loginUrl}>Login</a>
+              {" · "}
+              <a href={signupUrl}>Create company</a>
+            </p>
             <p className="beta-note">{betaStatus}</p>
             <div className="trust-row" aria-label="TeamShastra product surfaces">
               <span>Android app on Google Play</span>
@@ -146,6 +149,7 @@ export default function Home() {
           <HeroAppPreview />
         </div>
       </section>
+      <AppProofSection />
       <section className="section" id="features">
         <div className="section-inner">
           <div className="section-head">

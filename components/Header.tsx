@@ -45,11 +45,14 @@ export function Header({ locale = "en" }: { locale?: Locale }) {
         </div>
         <LanguageMenu locale={locale} />
         <div className="nav-actions">
-          <a className="button secondary" href={loginUrl}>
+          <a className="nav-text-link" href={loginUrl}>
             {t(locale, "Login")}
           </a>
-          <a className="button primary" href={signupUrl}>
-            {t(locale, "Start Free")}
+          <a className="nav-text-link" href={signupUrl}>
+            {t(locale, "Create company")}
+          </a>
+          <a className="button primary" href={playStoreUrl}>
+            {t(locale, "Install Free App on Google Play")}
           </a>
         </div>
         <button
@@ -84,15 +87,18 @@ export function Header({ locale = "en" }: { locale?: Locale }) {
               ))}
             </div>
             <div className="nav-drawer-actions">
-              <a className="button secondary" href={loginUrl} onClick={() => setOpen(false)}>
-                {t(locale, "Login")}
+              <a className="button primary" href={playStoreUrl} onClick={() => setOpen(false)}>
+                {t(locale, "Install Free App on Google Play")}
               </a>
-              <a className="button primary" href={signupUrl} onClick={() => setOpen(false)}>
-                {t(locale, "Start Free")}
-              </a>
-              <a className="button ghost" href={playStoreUrl} onClick={() => setOpen(false)}>
-                {t(locale, "Get it on Google Play")}
-              </a>
+              <p className="nav-drawer-web">
+                <a href={loginUrl} onClick={() => setOpen(false)}>
+                  {t(locale, "Login")}
+                </a>
+                {" · "}
+                <a href={signupUrl} onClick={() => setOpen(false)}>
+                  {t(locale, "Create company")}
+                </a>
+              </p>
             </div>
           </>
         ) : null}

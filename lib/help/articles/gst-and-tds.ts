@@ -69,7 +69,7 @@ export const gstTdsArticle: HelpArticle = {
       id: "tds",
       heading: "TDS",
       paragraphs: [
-        "TDS is turned on separately in settings. Set your TDS rates, and you can see TDS reports, TDS certificates, and a Form 26Q summary."
+        "TDS is turned on separately in settings. Set your TDS rates, then prepare TDS reports and Form 26Q data for your CA. TeamShastra does not file TDS returns."
       ]
     }
   ]

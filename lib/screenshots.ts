@@ -79,3 +79,19 @@ export const heroScreenshots = [
   appScreenshots[0], // home dashboard (front)
   appScreenshots[6] // sales
 ] as const;
+
+/** Proof shots under the homepage headline. Swap these files when Hindi/regional captures land. */
+export const proofScreenshots = [
+  {
+    src: "/screenshots/09-activity-photos.jpg",
+    title: "WhatsApp job report",
+    alt: "TeamShastra job photos and activity that become a WhatsApp service report",
+    caption: "Close the job, then send the service report PDF on WhatsApp."
+  },
+  {
+    src: "/screenshots/05-sales-quotations.jpg",
+    title: "GST invoice",
+    alt: "TeamShastra sales screen used to raise a GST invoice",
+    caption: "Raise a GST invoice from the same job and share the PDF."
+  }
+] as const;

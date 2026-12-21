@@ -18,19 +18,24 @@ test("home shows chat launcher and core CTAs", async ({ page }) => {
     () => document.documentElement.scrollWidth <= window.innerWidth + 4
   );
   expect(noHorizontalScroll).toBe(true);
-  await expect(page.getByRole("link", { name: "Create your company" }).first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "Get it on Google Play" }).first()).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Install Free App on Google Play" }).first()).toHaveAttribute(
     "href",
     "https://play.google.com/store/apps/details?id=com.teamshastra.mobile"
   );
+  await expect(page.getByRole("link", { name: "Create company" }).first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Login" }).first()).toBeVisible();
+  await expect(page.getByTestId("app-demo-video")).toBeVisible();
+  await expect(page.getByTestId("app-proof-shots")).toBeVisible();
+  await expect(page.getByTestId("whatsapp-demo")).toHaveAttribute("href", /wa\.me\/917697012040\?text=/);
+  await page.getByText("Does TeamShastra support TDS?").click();
+  await expect(page.getByText("TeamShastra does not file TDS returns.")).toBeVisible();
   const youtube = page.locator('footer a[href="https://www.youtube.com/@teamshastra"]').first();
   await expect(youtube).toBeVisible();
   await expect(youtube).toHaveAttribute("target", "_blank");
   await expect(youtube).toHaveAttribute("rel", /noopener/);
   await expect(page.locator('footer a[href^="mailto:care@teamshastra.com"]').first()).toBeVisible();
   await expect(page.locator('footer a[href="tel:+917697012040"]').first()).toBeVisible();
-  await expect(page.locator('footer a[href="https://wa.me/917697012040"]').first()).toBeVisible();
+  await expect(page.locator('footer a[href^="https://wa.me/917697012040"]').first()).toBeVisible();
 });
 
 test("features page describes visitor chat", async ({ page }) => {

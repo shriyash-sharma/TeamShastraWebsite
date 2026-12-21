@@ -11,7 +11,7 @@ TeamShastra helps field service teams run jobs, attendance, customers, quotation
 - Team map: pins from check-in, starting a job, or a job photo, plus a request for work status. Not all-day tracking
 - GST invoices and quotations: catalog, proforma invoices (no stock or payment impact), tax invoices, credit notes, debit notes, delivery challans, purchase orders, payments (including part payments), pending collections, WhatsApp PDFs
 - GST exports for your CA: GSTR-1, GSTR-3B, GSTR-9, and a full GST workbook (not GST portal filing). Invoice lines can include HSN
-- TDS: rate configuration, TDS reports, and Form 26Q certificates
+- TDS: rate configuration, TDS reports, and Form 26Q data for your CA. TeamShastra does not file TDS returns
 - Stock and inventory: catalog with stock tracking, stock adjustments, and a movement history. Sales reduce stock; purchases increase it
 - Purchase bills, debit notes, and supplier balances
 - Field expenses, cash given to staff (staff cash), and bank balances

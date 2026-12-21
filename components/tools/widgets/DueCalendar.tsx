@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { buildIcs, dueDates, googleCalendarLink, qrmp22States, type DueOptions } from "@/lib/tools/calendar";
 import { formatDate, todayIso as localToday } from "@/lib/tools/format";
 import { gstStates } from "@/lib/tools/gst";
-import { CheckField, FieldGroup, SelectField, trackTool, useStoredState } from "../ui";
+import { CheckField, FieldGroup, markToolComplete, SelectField, ToolOutputFooter, trackTool, useStoredState } from "../ui";
 
 const TOOL = "gst-due-date-calendar";
 
@@ -41,6 +41,7 @@ export function DueDateCalendar() {
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     trackTool("tool_download", TOOL);
+    markToolComplete(TOOL);
   };
 
   return (
@@ -114,6 +115,7 @@ export function DueDateCalendar() {
             </section>
           ))}
         </div>
+        <ToolOutputFooter />
       </div>
     </div>
   );

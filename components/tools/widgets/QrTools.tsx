@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { inr, num } from "@/lib/tools/format";
 import { encodeQr, qrPath } from "@/lib/tools/qr";
-import { FieldGroup, NumberField, PrintBar, SelectField, TextField, trackTool, useStoredState } from "../ui";
+import { FieldGroup, markToolComplete, NumberField, PrintBar, SelectField, TextField, ToolOutputFooter, trackTool, useStoredState } from "../ui";
 
 function QrSvg({ text, size = 240, colour = "#000000", label }: { text: string; size?: number; colour?: string; label: string }) {
   const matrix = useMemo(() => {
@@ -32,16 +32,23 @@ function downloadPng(container: HTMLElement | null, fileName: string, tool: stri
   img.onload = () => {
     const canvas = document.createElement("canvas");
     canvas.width = 1024;
-    canvas.height = 1024;
+    canvas.height = 1104;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(img, 0, 0, 1024, 1024);
+    ctx.fillStyle = "#5d6863";
+    ctx.font = "22px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Generated via TeamShastra — Field Operations & Billing App for Contractors", 512, 1072);
     const a = document.createElement("a");
     a.href = canvas.toDataURL("image/png");
     a.download = `${fileName}.png`;
     a.click();
     trackTool("tool_download_png", tool);
+    markToolComplete(tool);
   };
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(xml)}`;
 }
@@ -90,6 +97,7 @@ export function UpiQrGenerator() {
             {num(amount) > 0 ? `Pay ${inr(num(amount))}` : "Scan with any UPI app"}
             {saved.upi ? ` · ${saved.upi}` : ""}
           </p>
+          <ToolOutputFooter />
         </div>
         {link ? (
           <>
@@ -151,6 +159,7 @@ export function GoogleReviewQrGenerator() {
           <QrSvg text={link} label={`QR code for ${saved.business || "your"} Google review page`} size={260} />
           <p className="tool-review-business">{saved.business || "Your business"}</p>
           <p className="tool-qr-sub">It takes 30 seconds. Thank you!</p>
+          <ToolOutputFooter />
         </div>
         {link ? (
           <>

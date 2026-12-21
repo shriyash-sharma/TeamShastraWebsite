@@ -5,6 +5,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LazyVisitorChat } from "@/components/LazyVisitorChat";
+import { WhatsAppDemoButton } from "@/components/WhatsAppDemoButton";
 import { locales, type Locale } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/ui";
 import { cookieConsentStorageKey, marketingUrl } from "@/lib/site";
@@ -70,6 +71,7 @@ export function SiteDocument({ locale, children }: Readonly<{ locale: Locale; ch
         <AppHashRedirect />
         {children}
         <Footer locale={locale} />
+        <WhatsAppDemoButton />
         <LazyVisitorChat />
         <CookieConsent />
       </body>

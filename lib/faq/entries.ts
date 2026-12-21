@@ -312,7 +312,7 @@ export const faqEntries: FaqEntry[] = [
     category: "sales-gst",
     question: "Does TeamShastra support TDS?",
     answer:
-      "Yes. You can set up TDS rates and see TDS reports, certificates and a Form 26Q summary.",
+      "Yes. You can set up TDS rates and prepare TDS reports and Form 26Q data for your CA. TeamShastra does not file TDS returns.",
     keywords: ["tds", "26q", "tax deducted", "tds certificate"]
   },
   {

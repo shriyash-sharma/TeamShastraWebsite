@@ -97,6 +97,7 @@ for (const tool of tools) {
     const hrefs = await page.locator("main a[href^='/tools/']").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     for (const other of tools) if (other.slug !== tool.slug) expect(hrefs, other.slug).toContain(toolPath(other.slug));
     await expect(page.locator('#app a[href*="play.google.com"]')).toBeVisible();
+    await expect(page.getByTestId("tool-install-prompt")).toBeVisible();
     const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
     expect(ld).toContain('"WebApplication"');
     expect(errors).toEqual([]);
@@ -119,6 +120,12 @@ test("salary slip: four boxes make a slip, print shows only the document", async
   // 18,000 ÷ 26 × 24 = 16,615.38; no deductions unless the visitor adds them.
   await expect(paper).toContainText("₹16,615.38");
   await expect(paper.locator(".doc-net")).toContainText("₹16,615.38");
+  await expect(paper).toContainText("Generated via TeamShastra — Field Operations & Billing App for Contractors");
+  await expect(page.getByTestId("tool-install-prompt")).toContainText("Save this customer & send automatic WhatsApp AMC reminders in the TeamShastra App");
+  await expect(page.getByTestId("tool-install-prompt").getByRole("link", { name: "Install Free App on Google Play" })).toHaveAttribute(
+    "href",
+    "https://play.google.com/store/apps/details?id=com.teamshastra.mobile"
+  );
   // Opening "More options" reveals the extras, and PF/ESI still work.
   await page.getByText("Overtime, bonus, PF, ESI, deductions").click();
   await page.getByLabel("Work out ESI at 0.75% if gross is ₹21,000 or less").check();

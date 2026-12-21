@@ -19,7 +19,9 @@ const chromeKeys = [
   "Contact",
   "Login",
   "Start Free",
+  "Create company",
   "Get it on Google Play",
+  "Install Free App on Google Play",
   "Open menu",
   "Close menu",
   "Primary navigation",
@@ -64,7 +66,9 @@ const chrome: Readonly<Record<TranslatedLocale, Readonly<Record<ChromeKey, strin
     Contact: "संपर्क",
     Login: "लॉग इन",
     "Start Free": "फ्री शुरू करें",
+    "Create company": "कंपनी बनाएँ",
     "Get it on Google Play": "Google Play से ऐप लें",
+    "Install Free App on Google Play": "Google Play पर फ्री ऐप इंस्टॉल करें",
     "Open menu": "मेन्यू खोलें",
     "Close menu": "मेन्यू बंद करें",
     "Primary navigation": "मुख्य नेविगेशन",
@@ -104,7 +108,9 @@ const chrome: Readonly<Record<TranslatedLocale, Readonly<Record<ChromeKey, strin
     Contact: "संपर्क",
     Login: "लॉग इन",
     "Start Free": "मोफत सुरू करा",
+    "Create company": "कंपनी तयार करा",
     "Get it on Google Play": "Google Play वरून ॲप घ्या",
+    "Install Free App on Google Play": "Google Play वर फ्री ॲप इन्स्टॉल करा",
     "Open menu": "मेन्यू उघडा",
     "Close menu": "मेन्यू बंद करा",
     "Primary navigation": "मुख्य नेव्हिगेशन",
@@ -144,7 +150,9 @@ const chrome: Readonly<Record<TranslatedLocale, Readonly<Record<ChromeKey, strin
     Contact: "સંપર્ક",
     Login: "લૉગ ઇન",
     "Start Free": "ફ્રી શરૂ કરો",
+    "Create company": "કંપની બનાવો",
     "Get it on Google Play": "Google Play પરથી ઍપ લો",
+    "Install Free App on Google Play": "Google Play પર ફ્રી ઍપ ઇન્સ્ટોલ કરો",
     "Open menu": "મેનૂ ખોલો",
     "Close menu": "મેનૂ બંધ કરો",
     "Primary navigation": "મુખ્ય નેવિગેશન",
@@ -184,7 +192,9 @@ const chrome: Readonly<Record<TranslatedLocale, Readonly<Record<ChromeKey, strin
     Contact: "যোগাযোগ",
     Login: "লগ ইন",
     "Start Free": "ফ্রি শুরু করুন",
+    "Create company": "কোম্পানি তৈরি করুন",
     "Get it on Google Play": "Google Play থেকে অ্যাপ নিন",
+    "Install Free App on Google Play": "Google Play-তে ফ্রি অ্যাপ ইনস্টল করুন",
     "Open menu": "মেনু খুলুন",
     "Close menu": "মেনু বন্ধ করুন",
     "Primary navigation": "প্রধান নেভিগেশন",
@@ -235,7 +245,11 @@ export type LocalizedPageStrings = {
   features: string;
   industries: string;
   getApp: string;
+  installApp: string;
   startTrial: string;
+  useWeb: string;
+  login: string;
+  createCompany: string;
   faqTitle: string;
   faqIntro: string;
   moreInLanguage: string;
@@ -252,7 +266,11 @@ export const localizedPageStrings: Readonly<Record<TranslatedLocale, LocalizedPa
     features: "फ़ीचर",
     industries: "इंडस्ट्री",
     getApp: "Google Play से ऐप लें",
+    installApp: "Google Play पर फ्री ऐप इंस्टॉल करें",
     startTrial: "फ्री शुरू करें",
+    useWeb: "वेब पर",
+    login: "लॉग इन",
+    createCompany: "कंपनी बनाएँ",
     faqTitle: "सवाल-जवाब",
     faqIntro: "मालिक और मैनेजर अक्सर यही पूछते हैं।",
     moreInLanguage: "हिंदी में और पढ़ें",
@@ -261,14 +279,18 @@ export const localizedPageStrings: Readonly<Record<TranslatedLocale, LocalizedPa
     bannerTitle: "अपनी टीम के साथ आज़माइए",
     bannerText:
       "हर नई कंपनी को 30 दिन का फ्री Growth ट्रायल मिलता है, सारे फ़ीचर के साथ। सवाल हो तो WhatsApp कीजिए, सोमवार से शनिवार, सुबह 10 से शाम 7 बजे तक।",
-    askOnWhatsApp: "WhatsApp पर पूछें"
+    askOnWhatsApp: "WhatsApp पर 2 मिनट का हिंदी डेमो लें"
   },
   mr: {
     home: "मुख्यपृष्ठ",
     features: "फीचर्स",
     industries: "उद्योग",
     getApp: "Google Play वरून ॲप घ्या",
+    installApp: "Google Play वर फ्री ॲप इन्स्टॉल करा",
     startTrial: "मोफत सुरू करा",
+    useWeb: "वेबवर",
+    login: "लॉग इन",
+    createCompany: "कंपनी तयार करा",
     faqTitle: "प्रश्नोत्तरे",
     faqIntro: "मालक आणि मॅनेजर हेच प्रश्न नेहमी विचारतात.",
     moreInLanguage: "मराठीत आणखी वाचा",
@@ -277,14 +299,18 @@ export const localizedPageStrings: Readonly<Record<TranslatedLocale, LocalizedPa
     bannerTitle: "तुमच्या टीमसोबत वापरून पाहा",
     bannerText:
       "प्रत्येक नवीन कंपनीला सर्व फीचर्ससह 30 दिवसांचा मोफत Growth ट्रायल मिळतो. काही प्रश्न असल्यास WhatsApp करा, सोमवार ते शनिवार, सकाळी 10 ते संध्याकाळी 7.",
-    askOnWhatsApp: "WhatsApp वर विचारा"
+    askOnWhatsApp: "WhatsApp वर 2 मिनिटांचा हिंदी डेमो घ्या"
   },
   gu: {
     home: "હોમ",
     features: "ફીચર્સ",
     industries: "ઉદ્યોગો",
     getApp: "Google Play પરથી ઍપ લો",
+    installApp: "Google Play પર ફ્રી ઍપ ઇન્સ્ટોલ કરો",
     startTrial: "ફ્રી શરૂ કરો",
+    useWeb: "વેબ પર",
+    login: "લૉગ ઇન",
+    createCompany: "કંપની બનાવો",
     faqTitle: "સવાલ-જવાબ",
     faqIntro: "માલિકો અને મેનેજરો મોટે ભાગે આ જ પૂછે છે.",
     moreInLanguage: "ગુજરાતીમાં વધુ વાંચો",
@@ -293,14 +319,18 @@ export const localizedPageStrings: Readonly<Record<TranslatedLocale, LocalizedPa
     bannerTitle: "તમારી ટીમ સાથે અજમાવો",
     bannerText:
       "દરેક નવી કંપનીને બધા ફીચર્સ સાથે 30 દિવસની ફ્રી Growth ટ્રાયલ મળે છે. સવાલ હોય તો WhatsApp કરો, સોમવારથી શનિવાર, સવારે 10 થી સાંજે 7 વાગ્યા સુધી.",
-    askOnWhatsApp: "WhatsApp પર પૂછો"
+    askOnWhatsApp: "WhatsApp પર 2 મિનિટનો હિન્દી ડેમો લો"
   },
   bn: {
     home: "হোম",
     features: "ফিচার",
     industries: "ইন্ডাস্ট্রি",
     getApp: "Google Play থেকে অ্যাপ নিন",
+    installApp: "Google Play-তে ফ্রি অ্যাপ ইনস্টল করুন",
     startTrial: "ফ্রি শুরু করুন",
+    useWeb: "ওয়েবে",
+    login: "লগ ইন",
+    createCompany: "কোম্পানি তৈরি করুন",
     faqTitle: "প্রশ্নোত্তর",
     faqIntro: "মালিক আর ম্যানেজাররা সাধারণত এগুলোই জিজ্ঞেস করেন।",
     moreInLanguage: "বাংলায় আরও পড়ুন",
@@ -309,6 +339,6 @@ export const localizedPageStrings: Readonly<Record<TranslatedLocale, LocalizedPa
     bannerTitle: "আপনার টিমের সঙ্গে চালিয়ে দেখুন",
     bannerText:
       "প্রতিটি নতুন কোম্পানি সব ফিচারসহ 30 দিনের ফ্রি Growth ট্রায়াল পায়। প্রশ্ন থাকলে WhatsApp করুন, সোমবার থেকে শনিবার, সকাল 10টা থেকে সন্ধ্যা 7টা।",
-    askOnWhatsApp: "WhatsApp-এ জিজ্ঞেস করুন"
+    askOnWhatsApp: "WhatsApp-এ 2 মিনিটের হিন্দি ডেমো নিন"
   }
 };

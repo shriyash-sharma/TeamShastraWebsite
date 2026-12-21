@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { LandingSection, LandingView } from "@/lib/seo/landing/view";
-import { playStoreUrl, pricingSummary, signupUrl, supportHours, supportPhoneDisplay, supportPhoneWhatsApp } from "@/lib/site";
+import { playStoreUrl, pricingSummary, signupUrl, supportHours, supportPhoneDisplay, supportWhatsAppDemoUrl, whatsAppDemoCta } from "@/lib/site";
 import { LandingStructuredData } from "./LandingStructuredData";
 import { SeoBreadcrumbs } from "./SeoBreadcrumbs";
 import { SeoFaq } from "./SeoFaq";
@@ -123,7 +123,7 @@ export function LandingPage({ view }: Props) {
           </div>
           <div className="seo-cta-actions">
             <a className="button primary" href={playStoreUrl}>Get it on Google Play</a>
-            <a className="button secondary" href={supportPhoneWhatsApp} target="_blank" rel="noopener noreferrer">WhatsApp support</a>
+            <a className="button secondary" href={supportWhatsAppDemoUrl} target="_blank" rel="noopener noreferrer">{whatsAppDemoCta}</a>
           </div>
         </div>
       </section>

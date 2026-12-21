@@ -42,6 +42,21 @@ export function trackTool(action: string, tool: string) {
   }
 }
 
+export const TOOL_COMPLETE_EVENT = "ts-tool-complete";
+export const TOOL_OUTPUT_FOOTER = "Generated via TeamShastra — Field Operations & Billing App for Contractors";
+
+export function markToolComplete(tool: string) {
+  try {
+    window.dispatchEvent(new CustomEvent(TOOL_COMPLETE_EVENT, { detail: { tool } }));
+  } catch {
+    /* ignore */
+  }
+}
+
+export function ToolOutputFooter() {
+  return <p className="tool-output-footer">{TOOL_OUTPUT_FOOTER}</p>;
+}
+
 /** Opens the print window for the document area; "Save as PDF" in that window gives the PDF. */
 export function printDocument(tool: string, fileName: string) {
   const previous = document.title;
@@ -52,6 +67,7 @@ export function printDocument(tool: string, fileName: string) {
   };
   window.addEventListener("afterprint", restore);
   trackTool("tool_download", tool);
+  markToolComplete(tool);
   window.print();
   // Safari on iOS may not fire afterprint.
   window.setTimeout(restore, 4000);
@@ -273,6 +289,7 @@ export function CopyButton({ text, label = "Copy", tool }: { text: string; label
           await navigator.clipboard.writeText(text);
           setCopied(true);
           trackTool("tool_copy", tool);
+          markToolComplete(tool);
           window.setTimeout(() => setCopied(false), 1800);
         } catch {
           setCopied(false);
@@ -409,7 +426,10 @@ export function ToolLayout({ form, preview, actions }: { form: ReactNode; previe
       </div>
       <div className="tool-preview" ref={previewRef}>
         {actions}
-        <div className="doc-paper tool-print-area">{preview}</div>
+        <div className="doc-paper tool-print-area">
+          {preview}
+          <ToolOutputFooter />
+        </div>
       </div>
       {previewVisible ? null : (
         <button
@@ -431,6 +451,7 @@ export function CalcLayout({ form, result }: { form: ReactNode; result: ReactNod
       <div className="tool-form">{form}</div>
       <div className="tool-result" aria-live="polite">
         {result}
+        <ToolOutputFooter />
       </div>
     </div>
   );

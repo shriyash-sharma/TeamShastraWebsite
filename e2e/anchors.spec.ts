@@ -50,7 +50,7 @@ test("the mobile menu still opens, works by keyboard and closes at 360 px", asyn
   const drawer = page.locator("#mobile-nav");
   await expect(drawer).toBeVisible();
   await expect(drawer.getByRole("link", { name: "Pricing" })).toBeVisible();
-  await expect(drawer.getByRole("link", { name: "Get it on Google Play" })).toBeVisible();
+  await expect(drawer.getByRole("link", { name: "Install Free App on Google Play" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(drawer.locator("a").first()).toBeFocused();
   await page.keyboard.press("Escape");
@@ -60,15 +60,33 @@ test("the mobile menu still opens, works by keyboard and closes at 360 px", asyn
   await expect(page).toHaveURL(/\/pricing$/);
 });
 
-test("the desktop nav shows every link and both buttons at 1366 px", async ({ page }) => {
+test("the desktop nav shows every link and both buttons at 1280 px", async ({ page }) => {
   await mockSupport(page);
-  await page.setViewportSize({ width: 1366, height: 800 });
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
   const nav = page.locator(".nav-links");
   for (const label of ["Features", "Solutions", "Industries", "Locations", "Pricing", "Blog", "About", "Contact"]) {
     await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
   }
   await expect(page.locator(".nav-actions").getByRole("link", { name: "Login" })).toBeVisible();
-  await expect(page.locator(".nav-actions").getByRole("link", { name: "Start Free" })).toBeVisible();
+  await expect(page.locator(".nav-actions").getByRole("link", { name: "Create company" })).toBeVisible();
+  await expect(page.locator(".nav-actions").getByRole("link", { name: "Install Free App on Google Play" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Open menu" })).toBeHidden();
+  const gaps = await page.evaluate(() => {
+    const brand = document.querySelector(".brand")!.getBoundingClientRect();
+    const first = document.querySelector(".nav-links a")!.getBoundingClientRect();
+    const last = [...document.querySelectorAll(".nav-links a")].at(-1)!.getBoundingClientRect();
+    const lang = document.querySelector(".lang-menu")!.getBoundingClientRect();
+    const actions = document.querySelector(".nav-actions")!.getBoundingClientRect();
+    return {
+      brandToNav: first.left - brand.right,
+      navToLang: lang.left - last.right,
+      langToActions: actions.left - lang.right,
+      actionsOverflow: actions.right - window.innerWidth
+    };
+  });
+  expect(gaps.brandToNav).toBeGreaterThan(6);
+  expect(gaps.navToLang).toBeGreaterThan(6);
+  expect(gaps.langToActions).toBeGreaterThan(6);
+  expect(gaps.actionsOverflow).toBeLessThan(0);
 });

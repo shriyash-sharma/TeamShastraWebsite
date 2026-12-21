@@ -287,7 +287,7 @@ const mybillbook: ComparePage = {
     { need: "Jobs and work orders", them: "Not listed on myBillBook's public pages as of 23 November 2026.", sources: [4], us: "Yes, with status, technician, before and after photos and a service report PDF." },
     { need: "AMC visits", them: "Not listed on myBillBook's public pages as of 23 November 2026.", sources: [4], us: "AMC contracts with the next due visit on each." },
     { need: "Following up on dues", them: "SMS and WhatsApp payment reminders.", sources: [2], us: "Invoices and service reports shared on WhatsApp; dues sit on each customer's record." },
-    { need: "GST and tax reports", them: "GST reports from your invoices.", sources: [2], us: "GSTR-1, GSTR-3B, GSTR-9 data, HSN summary and Form 26Q TDS reports." },
+    { need: "GST and tax reports", them: "GST reports from your invoices.", sources: [2], us: "GSTR-1, GSTR-3B, GSTR-9 data, HSN summary and Form 26Q data for your CA." },
     { need: "Devices", them: "PC, web, Android and iOS.", sources: [1], us: "Android and the web only." },
     { need: "Team access", them: "Multiple users, per its Manage Users feature page.", sources: [4], us: "Fixed roles that decide what each person can see and change." }
   ],
