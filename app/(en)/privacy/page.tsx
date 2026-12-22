@@ -118,7 +118,7 @@ export default function PrivacyPage() {
         },
         {
           title: "Retention",
-          body: "We retain data as needed to provide the service, maintain audit and business history, and meet legal obligations. Some records may be deactivated or anonymized rather than immediately erased. See Account Deletion for how to request removal."
+          body: "We retain data as needed to provide the service, maintain audit and business history, and meet legal obligations. When a company account is closed on request, we delete the company workspace and all of its data. When one person’s account is deleted, we remove their login and account details, and work records stay with their employer. See Account Deletion for details and how to request it."
         },
         {
           title: "Security",

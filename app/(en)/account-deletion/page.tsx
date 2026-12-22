@@ -46,18 +46,24 @@ export default function AccountDeletionPage() {
           ]
         },
         {
-          title: "What Gets Deleted or Deactivated",
+          title: "When a Company Account Is Closed",
           items: [
-            "Active sessions and refresh tokens revoked",
-            "Account deactivated and no longer able to sign in",
-            "Company membership or portal access removed",
-            "Push notification tokens deactivated",
-            "Profile fields minimized or anonymized where retention is not required"
+            "We delete the company workspace and all of its data. This includes customers, jobs, photos, voice notes, files, attendance and leave, payroll, quotations, invoices, expenses, stock, and support chats.",
+            "Everyone loses access to that workspace. Staff who want their own login removed as well can ask for it in the same way.",
+            "This cannot be undone. Download any records you need before you ask us to close the company."
           ]
         },
         {
-          title: "What May Be Retained",
-          body: "Some data may be kept for legal, audit, or business continuity, including work order history, activity logs, employer-required attendance records, photos or reports attached to completed jobs, invoices/quotations, and security audit logs. Retained data is restricted and not used for marketing."
+          title: "When One Person’s Account Is Deleted",
+          items: [
+            "We end all sessions and remove the login, company membership, notification tokens, and in-app notifications.",
+            "We replace the name, email, and phone number on the account, so the person can no longer sign in.",
+            "Work records that belong to the employer, such as jobs, attendance, payroll, and invoices, stay in the company workspace without the person’s account details. They are deleted when the company account is closed or when the company deletes them."
+          ]
+        },
+        {
+          title: "What We Keep",
+          body: "We keep a short record that the deletion took place, including the company name or account email and the date, for security and to show that the request was completed. We keep it for as long as needed for those purposes. We do not use it for marketing."
         },
         {
           title: "Response Time",
