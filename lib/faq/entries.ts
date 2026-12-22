@@ -230,7 +230,7 @@ export const faqEntries: FaqEntry[] = [
     category: "attendance",
     question: "Does TeamShastra track my location all day?",
     answer:
-      "No. Location is taken only at check-in and check-out. It is not tracked in the background during the day.",
+      "No. Location is saved at certain moments: check-in, check-out, when you start a job or change its status, when you add a job photo, and when an owner or manager asks for it from the Team map. It is not tracked in the background during the day.",
     keywords: ["gps", "location", "tracking", "track", "all day", "background"]
   },
   {

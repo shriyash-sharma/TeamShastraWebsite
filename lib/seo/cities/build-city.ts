@@ -26,7 +26,7 @@ type CityInput = {
  * facts that are true everywhere are shared, as two closing FAQs.
  */
 const sharedFaqs: FaqItem[] = [
-  { question: "Does TeamShastra track technicians all day with GPS?", answer: "No. Location is only captured at check-in and check-out, never in the background." },
+  { question: "Does TeamShastra track technicians all day with GPS?", answer: "No. Location is saved at check-in, check-out, job updates and job photos, or when a manager requests it from the Team map. It is never tracked in the background." },
   { question: "Does TeamShastra file GST returns on the government portal?", answer: "No. It creates GST invoices and CA-ready GSTR-1, GSTR-3B, and GSTR-9 exports. Your CA files returns on the GST portal." }
 ];
 

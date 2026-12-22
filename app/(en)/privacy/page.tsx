@@ -38,8 +38,10 @@ export default function PrivacyPage() {
             "Field service records: customers, work orders, assignments, comments, status updates, activity logs, quotations, invoices, expenses, and service reports.",
             "Photos and media: job photos, company logos, voice notes, and files attached to work orders, chat, or service reports.",
             "Contacts (optional): only the contact you explicitly select when importing a customer or teammate. We do not upload your full address book.",
-            "Call logs (optional, Android): if your company enables Customer call sync and you turn it on, the app reads your phone’s call history to find calls with customers saved in your company’s TeamShastra account. Only those calls are sent to our servers (customer, date and time, duration, and whether the call was incoming, outgoing, or missed). Calls with other numbers stay on your device. We do not access call audio.",
-            "Location data: coordinates captured only when a user performs attendance check-in or check-out. We do not use background location or continuous GPS tracking.",
+            "Attendance selfies: if your company requires it, a selfie taken in the app at check-in, stored with your attendance record.",
+            "Location data: your device’s location at specific moments, listed under Location below. We do not use background location or continuous GPS tracking.",
+            "Company sign-up: when a company account is created, your IP address, an approximate city estimated from it, your device or browser details, and your location if you allow it.",
+            "Support chat in the app: the messages you send to our support team or AI assistant.",
             "Device and notifications: push notification tokens, device platform, and app version.",
             "Offline data: pending attendance actions, media uploads, and form drafts stored locally until sync.",
             "Diagnostics: crash reports and operational logs (for example via Firebase Crashlytics) to improve reliability and security.",
@@ -62,16 +64,31 @@ export default function PrivacyPage() {
           ]
         },
         {
-          title: "Location and Attendance",
-          body: "Location is captured only when a user taps check-in or check-out. By default, attendance can still be saved if location permission is denied. A company owner may optionally require GPS for punches and/or enable punch-time office geofencing (a radius check at the moment of punch only). TeamShastra does not use background location, OS geofences, live map stalking, or continuous tracking."
+          title: "Location",
+          items: [
+            "With your permission, the app records your device’s location when you check in or check out, start a job or change its status, add a photo to a job or comment, create a company account, or choose to use your current location. If a fresh location is not available for a photo, the app may use your phone’s last known location from the past 30 minutes.",
+            "If your company uses the Team map, an owner or manager can request your current location. The app then sends it without asking you each time, either straight away if the app is open or when you next open it within 30 minutes.",
+            "Owners and managers in your company can see locations linked to your work. Team members who can view a job may also see where its photos were added.",
+            "Location shared when a company account is created is visible to TeamShastra administrators. We use OpenStreetMap’s Nominatim service to find the place name for that location, and an IP lookup service (ipapi.co, ip-api.com or ipwho.is) to estimate the city from the IP address.",
+            "A company owner may require location for attendance, set an office radius, or require staff to be near the job site to start or complete a job. Otherwise, attendance can still be saved if location permission is denied.",
+            "We do not track your location continuously or collect it while the app is closed. You can turn off location permission in your phone settings."
+          ]
+        },
+        {
+          title: "Attendance Selfies",
+          body: "If your company requires a check-in selfie, the app checks on your device that a face is visible. It does not identify you from your face. The selfie is stored with your attendance record and can be seen by authorized users in your company."
+        },
+        {
+          title: "AI Support Assistant",
+          body: "Messages you send in support chat may be answered by an automated assistant. To do this, we send the text of your message and recent chat history to our AI service providers, Groq and OpenAI. Before sending, we automatically mask phone numbers, email addresses, PAN, GSTIN, Aadhaar, card, UPI and long account numbers that we detect. This may not catch everything, so please do not share sensitive details in chat. You can ask to speak to a person at any time."
         },
         {
           title: "Photos, Voice Notes, and Files",
           body: "Camera, gallery, microphone, and selected contact details are used only for work documentation and collaboration. Content may be visible to authorized users in your company workspace and, where enabled, the customer portal."
         },
         {
-          title: "Call Logs (Optional)",
-          body: "If your company enables Customer call sync and you turn it on, the Android app reads your phone’s call history to find calls with customers saved in your company’s TeamShastra account. Only those calls are sent to our servers: the customer, date and time, duration, and whether the call was incoming, outgoing or missed. Calls with other numbers stay on your device. We do not access call audio. You can turn this off at any time in Settings; synced call records are deleted with the customer or the company account."
+          title: "Call Logs",
+          body: "The Android app on Google Play does not read your phone’s call history. If customer call records were saved by an earlier test version, they are deleted with the customer or the company account."
         },
         {
           title: "Service Providers (Processors)",
@@ -81,12 +98,13 @@ export default function PrivacyPage() {
             "Transactional email delivery (for example Resend) from noreply@mail.teamshastra.com",
             "Push notifications (Firebase Cloud Messaging)",
             "Crash reporting (Firebase Crashlytics) in the mobile app",
+            "AI support assistant (Groq and OpenAI)",
             "Website analytics (Google Analytics) on teamshastra.com only after cookie consent"
           ]
         },
         {
           title: "Sharing",
-          body: "We do not sell personal data. Data is visible to authorized users within your company (and portal guests where your company invites them). Processors listed above handle data only to provide TeamShastra. We may disclose data if required by law or to protect users, the service, or legal rights."
+          body: "We do not sell personal data. Data is visible to authorized users within your company (and portal guests where your company invites them). Processors listed above handle data only to provide TeamShastra. When a company account is created, we also send its location to OpenStreetMap Nominatim and its IP address to an IP lookup service, as described under Location. We may disclose data if required by law or to protect users, the service, or legal rights."
         },
         {
           title: "Business Data, Copies, and Data Loss",
@@ -100,7 +118,7 @@ export default function PrivacyPage() {
         },
         {
           title: "Retention",
-          body: "We retain data as needed to provide the service, maintain audit and business history, and meet legal obligations. Some records may be deactivated or anonymized rather than immediately erased. See Account Deletion for how to request removal."
+          body: "We retain data as needed to provide the service, maintain audit and business history, and meet legal obligations. When a company account is closed on request, we delete the company workspace and all of its data. When one person’s account is deleted, we remove their login and account details, and work records stay with their employer. See Account Deletion for details and how to request it."
         },
         {
           title: "Security",
@@ -112,7 +130,7 @@ export default function PrivacyPage() {
             "Request access to personal data we hold about you",
             "Request correction of inaccurate account details",
             "Request deletion or deactivation of your account (see Account Deletion)",
-            "Withdraw optional permissions (location, camera, microphone, contacts, call logs, notifications) in device settings or in-app Settings",
+            "Withdraw optional permissions (location, camera, microphone, contacts, notifications) in device settings or in-app Settings",
             "Withdraw marketing-site analytics consent via the cookie banner controls",
             "Raise concerns with us at the contact email below; you may also have rights under applicable Indian data-protection law"
           ]
