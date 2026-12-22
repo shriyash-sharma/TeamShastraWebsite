@@ -22,7 +22,7 @@ export const toolCategories: Array<{ id: ToolCategory; heading: string; blurb: s
 
 export const toolsHubPath = "/tools";
 /** Bump when tool copy changes; used for the sitemap entry of /tools. */
-export const toolsUpdatedAt = "2026-12-19";
+export const toolsUpdatedAt = "2026-12-22";
 
 const toolMap = new Map(tools.map((tool) => [tool.slug, tool]));
 

@@ -32,7 +32,7 @@ export const marketingTools: Tool[] = [
       {
         heading: "Is it safe?",
         paragraphs: [
-          "The QR holds a standard UPI payment link with your UPI ID. Money goes from the customer's bank to yours. TeamShastra never sees or handles it, and the QR is drawn in your browser without sending your UPI ID anywhere."
+          "The QR holds a standard UPI payment link with your UPI ID. Money goes from the customer's bank to yours. TeamShastra never sees or handles it, and the QR is drawn in your browser without sending your UPI ID anywhere. We keep only your business name and phone, so our team can tell you about TeamShastra."
         ]
       }
     ],

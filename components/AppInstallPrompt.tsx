@@ -48,6 +48,8 @@ function isToolActionControl(target: EventTarget | null): boolean {
   const control = target.closest("button, a");
   if (!(control instanceof HTMLElement)) return false;
   if (!control.closest(".tool-section, .tool-layout, .tool-fab")) return false;
+  // Locked until the business name + phone are filled: the press shows that error, not the prompt.
+  if (control.getAttribute("aria-disabled") === "true") return false;
   const label = `${control.getAttribute("aria-label") ?? ""} ${control.textContent ?? ""}`.toLowerCase();
   return /\b(download|generate|calculate|print)\b/.test(label);
 }
@@ -144,6 +146,8 @@ export function AppInstallPrompt() {
       const target = event.target;
       if (!(target instanceof Element)) return;
       if (!target.closest(".tool-layout-calc .tool-form")) return;
+      // Typing the business name / phone is not using the calculator yet.
+      if (target.closest(".tool-lead-fields")) return;
       open();
     };
 

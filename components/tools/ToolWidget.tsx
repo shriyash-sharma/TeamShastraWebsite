@@ -2,6 +2,8 @@
 
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
+import { isToolLeadSlug } from "@/lib/tool-lead";
+import { ToolLeadProvider } from "./ui";
 
 /**
  * One lazy import per tool. This has to live in a client component: next/dynamic only splits
@@ -53,5 +55,14 @@ const toolWidgets: Record<string, ComponentType> = {
 
 export function ToolWidget({ slug }: { slug: string }) {
   const Widget = toolWidgets[slug];
-  return Widget ? <Widget /> : null;
+  if (!Widget) return null;
+  // Free tools that ask for the visitor's business name + phone (gstin-validator and
+  // business-name-generator do not).
+  return isToolLeadSlug(slug) ? (
+    <ToolLeadProvider slug={slug}>
+      <Widget />
+    </ToolLeadProvider>
+  ) : (
+    <Widget />
+  );
 }

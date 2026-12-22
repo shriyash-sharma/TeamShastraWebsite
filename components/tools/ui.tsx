@@ -1,29 +1,44 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  buildToolLeadPayload,
+  normalizeIndianPhone,
+  sendToolLead,
+  TOOL_LEAD_DEBOUNCE_MS,
+  type ToolLeadAction,
+  type ToolLeadContact,
+  type ToolLeadPayload,
+  type ToolLeadSlug
+} from "@/lib/tool-lead";
 
-/** Keeps a value in localStorage so a returning visitor's details are filled in. Nothing leaves the browser. */
-export function useStoredState<T>(key: string, initial: T): [T, (value: T | ((prev: T) => T)) => void] {
+/**
+ * Keeps a value in localStorage so a returning visitor's details are filled in.
+ * Writes only after the saved value was read, so a second copy mounting can never blank it.
+ * `enabled: false` makes it plain state (used when the lead provider already owns the key).
+ */
+export function useStoredState<T>(key: string, initial: T, enabled = true): [T, (value: T | ((prev: T) => T)) => void] {
   const [value, setValue] = useState<T>(initial);
-  const loaded = useRef(false);
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
+    if (!enabled) return;
     try {
       const raw = localStorage.getItem(key);
       if (raw) setValue({ ...initial, ...JSON.parse(raw) } as T);
     } catch {
       /* private mode or bad JSON: keep the defaults */
     }
-    loaded.current = true;
+    setLoaded(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, enabled]);
   useEffect(() => {
-    if (!loaded.current) return;
+    if (!enabled || !loaded) return;
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
       /* storage full (a large logo) or blocked: the tool still works */
     }
-  }, [key, value]);
+  }, [key, value, loaded, enabled]);
   return [value, setValue];
 }
 
@@ -45,9 +60,11 @@ export function trackTool(action: string, tool: string) {
 export const TOOL_COMPLETE_EVENT = "ts-tool-complete";
 export const TOOL_OUTPUT_FOOTER = "Generated via TeamShastra — Field Operations & Billing App for Contractors";
 
-export function markToolComplete(tool: string) {
+export type ToolCompleteDetail = { tool: string; action: ToolLeadAction };
+
+export function markToolComplete(tool: string, action: ToolLeadAction) {
   try {
-    window.dispatchEvent(new CustomEvent(TOOL_COMPLETE_EVENT, { detail: { tool } }));
+    window.dispatchEvent(new CustomEvent<ToolCompleteDetail>(TOOL_COMPLETE_EVENT, { detail: { tool, action } }));
   } catch {
     /* ignore */
   }
@@ -58,7 +75,7 @@ export function ToolOutputFooter() {
 }
 
 /** Opens the print window for the document area; "Save as PDF" in that window gives the PDF. */
-export function printDocument(tool: string, fileName: string) {
+export function printDocument(tool: string, fileName: string, action: ToolLeadAction = "download") {
   const previous = document.title;
   document.title = fileName.replace(/[\\/:*?"<>|]+/g, "-").slice(0, 120) || "document";
   const restore = () => {
@@ -67,13 +84,27 @@ export function printDocument(tool: string, fileName: string) {
   };
   window.addEventListener("afterprint", restore);
   trackTool("tool_download", tool);
-  markToolComplete(tool);
+  markToolComplete(tool, action);
   window.print();
   // Safari on iOS may not fire afterprint.
   window.setTimeout(restore, 4000);
 }
 
 type BaseProps = { label: string; hint?: string; className?: string };
+
+function FieldLabel({ htmlFor, label, required }: { htmlFor: string; label: string; required?: boolean }) {
+  return (
+    <label htmlFor={htmlFor}>
+      {label}
+      {required ? (
+        <span className="tool-required" aria-hidden="true">
+          {" "}
+          *
+        </span>
+      ) : null}
+    </label>
+  );
+}
 
 export function TextField({
   label,
@@ -84,7 +115,11 @@ export function TextField({
   placeholder,
   className,
   maxLength,
-  inputMode
+  inputMode,
+  name,
+  required,
+  error,
+  autoComplete
 }: BaseProps & {
   value: string;
   onChange: (value: string) => void;
@@ -92,21 +127,40 @@ export function TextField({
   placeholder?: string;
   maxLength?: number;
   inputMode?: "text" | "numeric" | "decimal" | "tel" | "email" | "url";
+  name?: string;
+  required?: boolean;
+  /** Shown under the box, and marks it invalid for screen readers. */
+  error?: string;
+  autoComplete?: string;
 }) {
   const id = useId();
+  const noteId = `${id}-note`;
+  const note = error || hint;
   return (
-    <div className={`tool-field${className ? ` ${className}` : ""}`}>
-      <label htmlFor={id}>{label}</label>
+    <div className={`tool-field${className ? ` ${className}` : ""}${error ? " has-error" : ""}`}>
+      <FieldLabel htmlFor={id} label={label} required={required} />
       <input
         id={id}
+        name={name}
         type={type}
         value={value}
         placeholder={placeholder}
         maxLength={maxLength}
         inputMode={inputMode}
+        required={required}
+        aria-required={required || undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={note ? noteId : undefined}
+        autoComplete={autoComplete}
         onChange={(event) => onChange(event.target.value)}
       />
-      {hint ? <small>{hint}</small> : null}
+      {error ? (
+        <small id={noteId} className="tool-field-error">
+          {error}
+        </small>
+      ) : hint ? (
+        <small id={noteId}>{hint}</small>
+      ) : null}
     </div>
   );
 }
@@ -196,9 +250,9 @@ export function CheckField({ label, checked, onChange, hint }: { label: string; 
   );
 }
 
-export function FieldGroup({ title, children, open = true }: { title: string; children: ReactNode; open?: boolean }) {
+export function FieldGroup({ title, children, open = true, className }: { title: string; children: ReactNode; open?: boolean; className?: string }) {
   return (
-    <details className="tool-group" open={open}>
+    <details className={`tool-group${className ? ` ${className}` : ""}`} open={open}>
       <summary>{title}</summary>
       <div className="tool-group-body">{children}</div>
     </details>
@@ -280,16 +334,19 @@ export function ResultRows({ rows, caption }: { rows: Array<{ label: string; val
 
 export function CopyButton({ text, label = "Copy", tool }: { text: string; label?: string; tool: string }) {
   const [copied, setCopied] = useState(false);
+  const gate = useLeadGate();
   return (
     <button
       type="button"
-      className="button secondary"
+      className={`button secondary${gate.blocked ? " is-locked" : ""}`}
+      aria-disabled={gate.blocked || undefined}
       onClick={async () => {
+        if (!gate.attempt()) return;
         try {
           await navigator.clipboard.writeText(text);
           setCopied(true);
           trackTool("tool_copy", tool);
-          markToolComplete(tool);
+          markToolComplete(tool, "copy");
           window.setTimeout(() => setCopied(false), 1800);
         } catch {
           setCopied(false);
@@ -301,15 +358,30 @@ export function CopyButton({ text, label = "Copy", tool }: { text: string; label
   );
 }
 
-export function PrintBar({ tool, fileName, label = "Download PDF", children }: { tool: string; fileName: string; label?: string; children?: ReactNode }) {
+export function PrintBar({
+  tool,
+  fileName,
+  label = "Download PDF",
+  action,
+  children
+}: {
+  tool: string;
+  fileName: string;
+  label?: string;
+  /** Lead completion type; "print" when the label says print, else "download". */
+  action?: ToolLeadAction;
+  children?: ReactNode;
+}) {
+  const gate = useLeadGate();
   return (
     <div className="tool-actions">
-      <button type="button" className="button primary" onClick={() => printDocument(tool, fileName)}>
+      <GatedButton className="button primary" onClick={() => printDocument(tool, fileName, action ?? (/print/i.test(label) ? "print" : "download"))}>
         {label}
-      </button>
+      </GatedButton>
       {children}
       <p className="tool-note">
-        In the print window, pick <strong>Save as PDF</strong> to download, or choose a printer. Your details stay in this browser.
+        In the print window, pick <strong>Save as PDF</strong> to download, or choose a printer.
+        {gate.inScope ? " We keep only your business name and contact details, not this document." : ""}
       </p>
     </div>
   );
@@ -329,8 +401,270 @@ export type BusinessProfile = {
 export const emptyBusiness: BusinessProfile = { name: "", address: "", phone: "", email: "", gstin: "", state: "", logo: "" };
 export const BUSINESS_KEY = "ts_tools_business_v1";
 
-export function useBusiness() {
-  return useStoredState<BusinessProfile>(BUSINESS_KEY, emptyBusiness);
+type BusinessSetter = (value: BusinessProfile | ((prev: BusinessProfile) => BusinessProfile)) => void;
+
+/** Shared business details. Inside a free tool, the lead provider owns them so every field stays in step. */
+export function useBusiness(): [BusinessProfile, BusinessSetter] {
+  const lead = useContext(LeadContext);
+  const own = useStoredState<BusinessProfile>(BUSINESS_KEY, emptyBusiness, !lead);
+  return lead ? [lead.business, lead.setBusiness] : own;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Free-tool lead capture. Business name + phone are required on every in-scope tool. As soon as
+ * both are valid the lead is saved (debounced), edits update it, and Download / Print / Copy /
+ * PNG / Open mark it completed. Only the visitor's own business contact is sent (lib/tool-lead).
+ * ------------------------------------------------------------------------------------------- */
+
+const LEAD_NAME_INPUT = "lead-business-name";
+const LEAD_PHONE_INPUT = "lead-phone";
+export const LEAD_PHONE_ERROR = "Enter a 10-digit phone number, e.g. 98765 43210";
+export const LEAD_NAME_ERROR = "Enter your business name";
+export const LEAD_GATE_ERROR = "Add your business name and a 10-digit phone number at the top first.";
+
+type LeadState = {
+  slug: ToolLeadSlug;
+  business: BusinessProfile;
+  setBusiness: BusinessSetter;
+  nameOk: boolean;
+  phoneOk: boolean;
+  ready: boolean;
+  showErrors: boolean;
+  /** Before a completion: true when name + phone are valid, else shows the errors and focuses the box. */
+  attempt: () => boolean;
+  /** Tool-specific contact extras the profile does not hold (the seller's GST state). */
+  setExtra: (extra: Pick<ToolLeadContact, "state">) => void;
+};
+
+const LeadContext = createContext<LeadState | null>(null);
+
+export function ToolLeadProvider({ slug, children }: { slug: ToolLeadSlug; children: ReactNode }) {
+  const [business, setBusiness] = useStoredState<BusinessProfile>(BUSINESS_KEY, emptyBusiness);
+  const [showErrors, setShowErrors] = useState(false);
+  const [extraState, setExtraState] = useState("");
+  const completion = useRef<{ completed: boolean; action?: ToolLeadAction }>({ completed: false });
+  const pending = useRef<ToolLeadPayload | null>(null);
+  const lastSent = useRef("");
+  const timer = useRef<number | undefined>(undefined);
+
+  const nameOk = business.name.trim().length > 0;
+  const phoneOk = normalizeIndianPhone(business.phone) !== null;
+  const ready = nameOk && phoneOk;
+
+  const contactRef = useRef<ToolLeadContact>({ business_name: "", phone: "" });
+  contactRef.current = {
+    business_name: business.name,
+    phone: business.phone,
+    email: business.email,
+    gstin: business.gstin,
+    address: business.address,
+    state: extraState || business.state
+  };
+
+  const flush = useCallback((unloading = false) => {
+    window.clearTimeout(timer.current);
+    const payload = pending.current;
+    pending.current = null;
+    if (!payload) return;
+    const signature = JSON.stringify(payload);
+    if (signature === lastSent.current) return;
+    lastSent.current = signature;
+    sendToolLead(payload, { unloading });
+  }, []);
+
+  const queue = useCallback(
+    (now: boolean) => {
+      const payload = buildToolLeadPayload(slug, contactRef.current, completion.current);
+      if (!payload) {
+        pending.current = null;
+        window.clearTimeout(timer.current);
+        return;
+      }
+      if (JSON.stringify(payload) === lastSent.current) return;
+      pending.current = payload;
+      window.clearTimeout(timer.current);
+      if (now) flush();
+      else timer.current = window.setTimeout(() => flush(), TOOL_LEAD_DEBOUNCE_MS);
+    },
+    [slug, flush]
+  );
+
+  // Save once name + phone are valid (typed, or prefilled for a returning visitor); update on edits.
+  const { name, phone, email, gstin, address, state } = business;
+  useEffect(() => queue(false), [queue, name, phone, email, gstin, address, state, extraState]);
+
+  // Completed: Download / Print / Copy / PNG / Open on this tool. Sent at once.
+  useEffect(() => {
+    const onComplete = (event: Event) => {
+      const detail = (event as CustomEvent<ToolCompleteDetail>).detail;
+      if (!detail || detail.tool !== slug) return;
+      completion.current = { completed: true, action: detail.action };
+      queue(true);
+    };
+    window.addEventListener(TOOL_COMPLETE_EVENT, onComplete);
+    return () => window.removeEventListener(TOOL_COMPLETE_EVENT, onComplete);
+  }, [slug, queue]);
+
+  // Leaving or hiding the tab: send what is waiting without the debounce.
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === "hidden") flush(true);
+    };
+    const onPageHide = () => flush(true);
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", onPageHide);
+      flush(true);
+    };
+  }, [flush]);
+
+  const attempt = useCallback(() => {
+    if (ready) return true;
+    setShowErrors(true);
+    const target = document.querySelector<HTMLInputElement>(`input[name="${nameOk ? LEAD_PHONE_INPUT : LEAD_NAME_INPUT}"]`);
+    if (target) {
+      target.closest("details")?.setAttribute("open", "");
+      target.scrollIntoView({ block: "center", behavior: "smooth" });
+      target.focus({ preventScroll: true });
+    }
+    return false;
+  }, [ready, nameOk]);
+
+  const setExtra = useCallback((extra: Pick<ToolLeadContact, "state">) => setExtraState(extra.state ?? ""), []);
+
+  const value = useMemo<LeadState>(
+    () => ({ slug, business, setBusiness, nameOk, phoneOk, ready, showErrors, attempt, setExtra }),
+    [slug, business, setBusiness, nameOk, phoneOk, ready, showErrors, attempt, setExtra]
+  );
+  return <LeadContext.Provider value={value}>{children}</LeadContext.Provider>;
+}
+
+/** Download / Print / Copy / PNG / Open stay locked until name + phone are valid. Outside a free tool: always open. */
+export function useLeadGate(): { inScope: boolean; blocked: boolean; attempt: () => boolean } {
+  const lead = useContext(LeadContext);
+  if (!lead) return { inScope: false, blocked: false, attempt: () => true };
+  return { inScope: true, blocked: !lead.ready, attempt: lead.attempt };
+}
+
+/** Sends a tool-specific contact extra (the seller's state on GST bills) with the lead. */
+export function useLeadExtra(extra: Pick<ToolLeadContact, "state">) {
+  const lead = useContext(LeadContext);
+  const setExtra = lead?.setExtra;
+  const state = extra.state ?? "";
+  useEffect(() => setExtra?.({ state }), [setExtra, state]);
+}
+
+/** Short inline error after they try to finish with a missing or invalid name/phone. */
+export function LeadGateError() {
+  const lead = useContext(LeadContext);
+  if (!lead || !lead.showErrors || lead.ready) return null;
+  return (
+    <p className="tool-gate-error" role="alert">
+      {LEAD_GATE_ERROR}
+    </p>
+  );
+}
+
+/** A completion button that looks disabled until the lead is valid, and explains why when pressed. */
+export function GatedButton({ className, onClick, children }: { className: string; onClick: () => void; children: ReactNode }) {
+  const gate = useLeadGate();
+  return (
+    <button
+      type="button"
+      className={`${className}${gate.blocked ? " is-locked" : ""}`}
+      aria-disabled={gate.blocked || undefined}
+      onClick={() => {
+        if (gate.attempt()) onClick();
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
+/** Business name + phone boxes, required on free tools. Bound to the shared business profile. */
+function LeadNamePhone({
+  business,
+  setBusiness,
+  nameLabel = "Business name",
+  phoneLabel = "Phone",
+  phoneHint,
+  phonePlaceholder = "98765 43210"
+}: {
+  business: BusinessProfile;
+  setBusiness: (update: (prev: BusinessProfile) => BusinessProfile) => void;
+  nameLabel?: string;
+  phoneLabel?: string;
+  phoneHint?: string;
+  phonePlaceholder?: string;
+}) {
+  const lead = useContext(LeadContext);
+  const required = Boolean(lead);
+  // Errors show after a completion attempt, or once a typed phone is clearly not a number we can call.
+  const phoneTyped = business.phone.replace(/\D/g, "").length >= 10 || /[^\d\s\-().+]/.test(business.phone);
+  const nameError = lead && lead.showErrors && !lead.nameOk ? LEAD_NAME_ERROR : undefined;
+  const phoneError = lead && !lead.phoneOk && (lead.showErrors || (phoneTyped && business.phone.trim())) ? LEAD_PHONE_ERROR : undefined;
+  return (
+    <div className="tool-row">
+      <TextField
+        label={nameLabel}
+        name={LEAD_NAME_INPUT}
+        value={business.name}
+        onChange={(name) => setBusiness((prev) => ({ ...prev, name }))}
+        placeholder="Sharma AC Service"
+        required={required}
+        error={nameError}
+        autoComplete="organization"
+      />
+      <TextField
+        label={phoneLabel}
+        name={LEAD_PHONE_INPUT}
+        type="tel"
+        inputMode="tel"
+        value={business.phone}
+        onChange={(phone) => setBusiness((prev) => ({ ...prev, phone }))}
+        placeholder={phonePlaceholder}
+        hint={phoneHint}
+        required={required}
+        error={phoneError}
+        autoComplete="tel"
+        maxLength={20}
+      />
+    </div>
+  );
+}
+
+export const LEAD_PRIVACY_NOTE =
+  "Saved in this browser so you type it once. We also keep your business name and contact details so our team can tell you about TeamShastra. Nothing else you type here is sent.";
+
+/**
+ * The top box on calculators, QR and message tools: required business name + phone.
+ * CalcLayout adds it on its own; other layouts put it first in their form.
+ */
+export function LeadFields({
+  title = "Your business",
+  nameLabel,
+  phoneLabel,
+  phoneHint,
+  children
+}: {
+  title?: string;
+  nameLabel?: string;
+  phoneLabel?: string;
+  phoneHint?: string;
+  children?: ReactNode;
+}) {
+  const [business, setBusiness] = useBusiness();
+  return (
+    <FieldGroup title={title} className="tool-lead-fields">
+      <LeadNamePhone business={business} setBusiness={setBusiness} nameLabel={nameLabel} phoneLabel={phoneLabel} phoneHint={phoneHint} />
+      {children}
+      <LeadGateError />
+      <small className="tool-saved-note">{LEAD_PRIVACY_NOTE}</small>
+    </FieldGroup>
+  );
 }
 
 export function BusinessFields({
@@ -349,11 +683,8 @@ export function BusinessFields({
 }) {
   const set = (key: keyof BusinessProfile) => (value: string) => setBusiness((prev) => ({ ...prev, [key]: value }));
   return (
-    <FieldGroup title={title}>
-      <div className="tool-row">
-        <TextField label="Business name" value={business.name} onChange={set("name")} placeholder="Sharma AC Service" />
-        <TextField label="Phone" type="tel" value={business.phone} onChange={set("phone")} />
-      </div>
+    <FieldGroup title={title} className="tool-lead-fields">
+      <LeadNamePhone business={business} setBusiness={setBusiness} />
       {allVisible ? (
         <>
           <TextArea label="Address" value={business.address} onChange={set("address")} rows={2} />
@@ -371,7 +702,8 @@ export function BusinessFields({
           <LogoField value={business.logo} onChange={set("logo")} />
         </MoreOptions>
       )}
-      <small className="tool-saved-note">Saved in this browser, so you type it only once.</small>
+      <LeadGateError />
+      <small className="tool-saved-note">{LEAD_PRIVACY_NOTE}</small>
     </FieldGroup>
   );
 }
@@ -446,9 +778,13 @@ export function ToolLayout({ form, preview, actions }: { form: ReactNode; previe
 
 /** Calculator layout: inputs on the left, answer on the right (sticky on desktop). */
 export function CalcLayout({ form, result }: { form: ReactNode; result: ReactNode }) {
+  const lead = useContext(LeadContext);
   return (
     <div className="tool-layout tool-layout-calc">
-      <div className="tool-form">{form}</div>
+      <div className="tool-form">
+        {lead ? <LeadFields /> : null}
+        {form}
+      </div>
       <div className="tool-result" aria-live="polite">
         {result}
         <ToolOutputFooter />

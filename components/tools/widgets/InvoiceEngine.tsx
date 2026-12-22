@@ -15,6 +15,7 @@ import {
   TextField,
   ToolLayout,
   useBusiness,
+  useLeadExtra,
   useStoredState
 } from "../ui";
 
@@ -121,6 +122,8 @@ export function InvoiceEngine({ variant }: { variant: InvoiceVariant }) {
 
   const stateOptions = gstStates.map((state) => ({ value: state.code, label: `${state.code} ${state.name}` }));
   const stateLabel = (code: string) => gstStates.find((state) => state.code === code)?.name ?? code;
+  // The seller's own state goes with the lead; the customer's never does.
+  useLeadExtra({ state: gstOn ? stateLabel(sellerState.code) : "" });
 
   const itemFields = (item: Item, index: number) => (
     <div className="tool-item" key={index}>

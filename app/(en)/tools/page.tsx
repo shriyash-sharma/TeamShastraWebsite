@@ -19,7 +19,8 @@ const hubFaqs = [
   },
   {
     question: "Is my data safe?",
-    answer: "The tools run in your browser. What you type is not sent to TeamShastra. Business details you enter are saved in this browser only, so the next document is quicker, and you can clear them by clearing site data."
+    answer:
+      "Documents and calculations are made in your browser. Employee, customer, salary and invoice details you type are not sent to TeamShastra. Each tool asks for your business name and phone, and we keep those (plus any email, GSTIN, address or state you add) with the tool you used and whether you downloaded, so our team can tell you about the TeamShastra app. Your business details are also saved in this browser so the next document is quicker."
   },
   {
     question: "How do I download a PDF?",
@@ -81,7 +82,7 @@ export default function ToolsHub() {
           <span className="eyebrow">{tools.length} free tools · No sign-up</span>
           <h1>Free tools for Indian service businesses</h1>
           <p className="page-lead">
-            Make a salary slip, GST invoice, quotation or rent receipt as a PDF. Work out per-day salary, PF and ESI, GST and AMC prices. Make a UPI QR or a Google review poster. Everything runs in your browser and is free.
+            Make a salary slip, GST invoice, quotation or rent receipt as a PDF. Work out per-day salary, PF and ESI, GST and AMC prices. Make a UPI QR or a Google review poster. Documents are made in your browser, and every tool is free.
           </p>
         </div>
       </section>

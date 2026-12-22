@@ -47,7 +47,8 @@ export const documentTools: Tool[] = [
     faqs: [
       {
         question: "Is this salary slip generator really free?",
-        answer: "Yes. There is no sign-up, no watermark and no limit. The slip is made in your browser and your details are not sent to us."
+        answer:
+          "Yes. There is no sign-up, no watermark and no limit. The slip is made in your browser. We keep only your business name and phone, so our team can tell you about TeamShastra, never the employee's details or salary."
       },
       {
         question: "Can I make salary slips for many employees?",

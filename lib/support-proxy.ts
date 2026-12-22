@@ -3,6 +3,8 @@ const BACKEND =
   process.env.NEXT_PUBLIC_API_BASE_URL ??
   "https://api.teamshastra.com";
 
+const LOCAL_DROPPED_PATHS = new Set(["/visitor/presence", "/visitor/tool-lead"]);
+
 /** Client IP as seen by this Next edge/node — never trust a body field. */
 function visitorIp(request: Request): string | null {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -40,9 +42,10 @@ export async function proxySupport(
   if (session) headers.set("x-visitor-session", session);
 
   const ip = visitorIp(request);
-  // Local builds (e2e, Lighthouse, previews) would otherwise log 127.0.0.1 visits in the production
-  // "Website visitors" list. Drop presence pings from local callers unless a backend was set explicitly.
-  if (path === "/visitor/presence" && isLocalIp(ip) && !process.env.SUPPORT_API_BASE_URL) {
+  // Local builds (e2e, Lighthouse, previews) would otherwise log 127.0.0.1 visits and test leads in
+  // the production "Website visitors" / "Tool leads" lists. Drop them from local callers unless a
+  // backend was set explicitly.
+  if (LOCAL_DROPPED_PATHS.has(path) && isLocalIp(ip) && !process.env.SUPPORT_API_BASE_URL) {
     return new Response(null, { status: 204 });
   }
   if (ip) {

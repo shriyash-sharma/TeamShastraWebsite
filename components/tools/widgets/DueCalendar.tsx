@@ -4,7 +4,18 @@ import { useEffect, useState } from "react";
 import { buildIcs, dueDates, googleCalendarLink, qrmp22States, type DueOptions } from "@/lib/tools/calendar";
 import { formatDate, todayIso as localToday } from "@/lib/tools/format";
 import { gstStates } from "@/lib/tools/gst";
-import { CheckField, FieldGroup, markToolComplete, SelectField, ToolOutputFooter, trackTool, useStoredState } from "../ui";
+import {
+  CheckField,
+  FieldGroup,
+  GatedButton,
+  LeadFields,
+  markToolComplete,
+  SelectField,
+  ToolOutputFooter,
+  trackTool,
+  useLeadExtra,
+  useStoredState
+} from "../ui";
 
 const TOOL = "gst-due-date-calendar";
 
@@ -32,6 +43,8 @@ export function DueDateCalendar() {
     groups.set(key, [...(groups.get(key) ?? []), event]);
   });
 
+  useLeadExtra({ state: settings.gst === "qrmp" ? gstStates.find((s) => s.code === settings.state)?.name ?? "" : "" });
+
   const download = () => {
     const blob = new Blob([buildIcs(events)], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -41,12 +54,13 @@ export function DueDateCalendar() {
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     trackTool("tool_download", TOOL);
-    markToolComplete(TOOL);
+    markToolComplete(TOOL, "download");
   };
 
   return (
     <div className="tool-layout tool-layout-calc">
       <div className="tool-form">
+        <LeadFields />
         <FieldGroup title="What applies to you">
           <SelectField
             label="GST returns"
@@ -76,10 +90,16 @@ export function DueDateCalendar() {
           <CheckField label="I pay advance tax" checked={settings.advanceTax} onChange={(advanceTax) => setSettings({ ...settings, advanceTax })} />
         </FieldGroup>
         <div className="tool-actions">
-          <button type="button" className="button primary" onClick={download} disabled={events.length === 0}>
-            Add all to my calendar (.ics)
-          </button>
-          <p className="tool-note">Works with Google Calendar, iPhone and Outlook. Each date comes with a reminder two days before.</p>
+          {events.length === 0 ? (
+            <button type="button" className="button primary" disabled>
+              Add all to my calendar (.ics)
+            </button>
+          ) : (
+            <GatedButton className="button primary" onClick={download}>
+              Add all to my calendar (.ics)
+            </GatedButton>
+          )}
+                    <p className="tool-note">Works with Google Calendar, iPhone and Outlook. Each date comes with a reminder two days before.</p>
         </div>
       </div>
       <div className="tool-result">

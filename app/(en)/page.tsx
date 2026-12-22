@@ -185,7 +185,7 @@ export default function Home() {
           <div className="section-head">
             <h2>{tools.length} free tools for service businesses</h2>
             <p className="section-copy">
-              Make a salary slip, GST invoice or quotation PDF, work out per-day salary, PF and GST, or print a UPI QR. Free, no sign-up, and it all runs in your browser.
+              Make a salary slip, GST invoice or quotation PDF, work out per-day salary, PF and GST, or print a UPI QR. Free and no sign-up: just add your business name and phone.
             </p>
           </div>
           <ToolsDirectory prefetch={false} />

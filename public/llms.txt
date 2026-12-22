@@ -203,7 +203,7 @@ Hindi versions of key pages, written for Hindi readers (each links to its Englis
 
 ## Free tools
 
-Free online tools for Indian service businesses: no sign-up and nothing to install; documents are saved as PDF from the browser. Each tool page also explains how the TeamShastra app does the same job every day (Android app on Google Play).
+Free online tools for Indian service businesses: no sign-up and nothing to install; documents are saved as PDF from the browser. Most tools ask for the visitor's business name and phone, which TeamShastra keeps to follow up; employee, customer and invoice details typed into a tool are not sent. Each tool page also explains how the TeamShastra app does the same job every day (Android app on Google Play).
 
 - All free tools: https://teamshastra.com/tools
 - Salary slip generator: https://teamshastra.com/tools/salary-slip-generator

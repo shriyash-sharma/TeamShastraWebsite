@@ -4,16 +4,15 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from "rea
 import Link from "next/link";
 import { supportApiBase } from "@/lib/api";
 import { homeFaqs } from "@/lib/site";
+import { VISITOR_PRESENCE_KEY, visitorSessionId } from "@/lib/visitor-session";
 
 const QUICK_FAQS = homeFaqs.slice(0, 5);
 
 const STORAGE_KEY = "ts_visitor_support_v1";
 const POSITION_KEY = "ts_visitor_chat_pos_v1";
-const PRESENCE_KEY = "ts_visitor_presence_sent_v1";
+const PRESENCE_KEY = VISITOR_PRESENCE_KEY;
 const LANDING_PATH_KEY = "ts_visitor_landing_path_v1";
-const SESSION_KEY = "ts_visitor_session_id_v1";
-/** One visit = one full page load. SPA hops inside that load stay on the same visit. */
-let visitSessionId = "";
+/** One visit = one full page load. SPA hops inside that load stay on the same visit (lib/visitor-session). */
 let visitLandingPath = "";
 /**
  * Visible time needed before a visit is logged — cuts bounce / crawler noise.
@@ -109,19 +108,7 @@ function collectLandingAttribution(): {
 }
 
 function clientSessionId(): string {
-  if (visitSessionId) return visitSessionId;
-  const id =
-    typeof crypto !== "undefined" && "randomUUID" in crypto
-      ? crypto.randomUUID()
-      : `s-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-  visitSessionId = id.slice(0, 64);
-  try {
-    sessionStorage.setItem(SESSION_KEY, visitSessionId);
-    sessionStorage.removeItem(PRESENCE_KEY);
-  } catch {
-    /* private mode */
-  }
-  return visitSessionId;
+  return visitorSessionId();
 }
 
 function addPageMs(path: string, ms: number) {

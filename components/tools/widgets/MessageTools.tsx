@@ -1,8 +1,46 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatDate, inr, num } from "@/lib/tools/format";
-import { CopyButton, FieldGroup, markToolComplete, NumberField, SelectField, TextArea, TextField, ToolOutputFooter, trackTool, useStoredState } from "../ui";
+import {
+  CopyButton,
+  FieldGroup,
+  LeadFields,
+  markToolComplete,
+  NumberField,
+  SelectField,
+  TextArea,
+  TextField,
+  ToolOutputFooter,
+  trackTool,
+  useBusiness,
+  useLeadGate,
+  useStoredState
+} from "../ui";
+
+/** A wa.me link that stays locked, like the other finish buttons, until name + phone are valid. */
+function WhatsappOpenLink({ href, tool, className, children }: { href: string; tool: string; className: string; children: string }) {
+  const gate = useLeadGate();
+  return (
+    <a
+      className={`${className}${gate.blocked ? " is-locked" : ""}`}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-disabled={gate.blocked || undefined}
+      onClick={(event) => {
+        if (!gate.attempt()) {
+          event.preventDefault();
+          return;
+        }
+        trackTool("tool_open", tool);
+        markToolComplete(tool, "open");
+      }}
+    >
+      {children}
+    </a>
+  );
+}
 
 function whatsappNumber(raw: string): string {
   const digits = raw.replace(/\D/g, "");
@@ -12,19 +50,19 @@ function whatsappNumber(raw: string): string {
 }
 
 export function WhatsappLinkGenerator() {
-  const [phone, setPhone] = useState("");
+  // The visitor's own WhatsApp number is the business phone saved for the lead.
+  const [business] = useBusiness();
   const [message, setMessage] = useState("Hi, I want to book a service visit.");
-  const number = whatsappNumber(phone);
+  const number = whatsappNumber(business.phone);
   const valid = number.length >= 11 && number.length <= 15;
   const link = valid ? `https://wa.me/${number}${message.trim() ? `?text=${encodeURIComponent(message.trim())}` : ""}` : "";
 
   return (
     <div className="tool-layout tool-layout-calc">
       <div className="tool-form">
-        <FieldGroup title="Your WhatsApp">
-          <TextField label="WhatsApp number" type="tel" value={phone} onChange={setPhone} placeholder="98765 43210" hint="10-digit Indian numbers get +91 added." />
+        <LeadFields title="Your WhatsApp" phoneLabel="Your WhatsApp number" phoneHint="10-digit Indian numbers get +91 added.">
           <TextArea label="Message the customer starts with" value={message} onChange={setMessage} rows={3} />
-        </FieldGroup>
+        </LeadFields>
       </div>
       <div className="tool-result">
         {link ? (
@@ -33,19 +71,10 @@ export function WhatsappLinkGenerator() {
             <p className="tool-link-box">{link}</p>
             <div className="tool-actions">
               <CopyButton text={link} label="Copy link" tool="whatsapp-link-generator" />
-              <a
-                className="button primary"
-                href={link}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => {
-                  trackTool("tool_open", "whatsapp-link-generator");
-                  markToolComplete("whatsapp-link-generator");
-                }}
-              >
+              <WhatsappOpenLink className="button primary" href={link} tool="whatsapp-link-generator">
                 Test the link
-              </a>
-            </div>
+              </WhatsappOpenLink>
+                          </div>
             <p className="tool-result-title">Ready-made HTML button for your website</p>
             <p className="tool-link-box">{`<a href="${link}">Chat on WhatsApp</a>`}</p>
             <CopyButton text={`<a href="${link}">Chat on WhatsApp</a>`} label="Copy HTML" tool="whatsapp-link-generator" />
@@ -82,6 +111,12 @@ function reminder(tone: Tone, lang: "en" | "hi", v: { customer: string; business
 
 export function PaymentReminderTemplates() {
   const [saved, setSaved] = useStoredState("ts_tools_reminder_v1", { business: "", upi: "" });
+  const [business, setBusiness] = useBusiness();
+  // Older versions kept the business name here: carry it into the shared profile once.
+  useEffect(() => {
+    const name = saved.business.trim();
+    if (name) setBusiness((prev) => (prev.name.trim() ? prev : { ...prev, name }));
+  }, [saved.business, setBusiness]);
   const [customer, setCustomer] = useState("");
   const [phone, setPhone] = useState("");
   const [invoice, setInvoice] = useState("INV-104");
@@ -89,7 +124,7 @@ export function PaymentReminderTemplates() {
   const [due, setDue] = useState("");
   const [lang, setLang] = useState<"en" | "hi">("en");
 
-  const values = { customer, business: saved.business, invoice, amount: num(amount), due, upi: saved.upi };
+  const values = { customer, business: business.name, invoice, amount: num(amount), due, upi: saved.upi };
   const number = whatsappNumber(phone);
   const tones: Array<{ tone: Tone; title: string; when: string }> = [
     { tone: "friendly", title: "Friendly", when: "On the due date or a day after" },
@@ -100,10 +135,9 @@ export function PaymentReminderTemplates() {
   return (
     <div className="tool-layout tool-layout-calc">
       <div className="tool-form">
-        <FieldGroup title="Your details">
-          <TextField label="Business name" value={saved.business} onChange={(business) => setSaved({ ...saved, business })} />
-          <TextField label="UPI ID (optional)" value={saved.upi} onChange={(upi) => setSaved({ ...saved, upi })} />
-        </FieldGroup>
+        <LeadFields title="Your details" phoneLabel="Your phone">
+          <TextField label="UPI ID (optional)" value={saved.upi} onChange={(upi) => setSaved({ ...saved, upi })} hint="Goes in the message only. Not saved by TeamShastra." />
+        </LeadFields>
         <FieldGroup title="The unpaid bill">
           <div className="tool-row">
             <TextField label="Customer name" value={customer} onChange={setCustomer} />
@@ -138,18 +172,13 @@ export function PaymentReminderTemplates() {
               </p>
               <div className="tool-actions">
                 <CopyButton text={text} tool="payment-reminder-message-templates" />
-                <a
+                <WhatsappOpenLink
                   className="button ghost"
                   href={`https://wa.me/${number.length >= 11 ? number : ""}?text=${encodeURIComponent(text)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => {
-                    trackTool("tool_open", "payment-reminder-message-templates");
-                    markToolComplete("payment-reminder-message-templates");
-                  }}
+                  tool="payment-reminder-message-templates"
                 >
                   Send on WhatsApp
-                </a>
+                </WhatsappOpenLink>
               </div>
             </div>
           );

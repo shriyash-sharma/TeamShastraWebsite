@@ -45,6 +45,7 @@ export default function PrivacyPage() {
             "Diagnostics: crash reports and operational logs (for example via Firebase Crashlytics) to improve reliability and security.",
             "Website visitor chat: name (optional), email, and mobile number when you start a chat on teamshastra.com, plus the messages you send.",
             "Website chat launcher: if you stay on a teamshastra.com page briefly (about three seconds) with the chat button available, we may store your IP address, an approximate city/region estimated from that IP, the page path, referrer or UTM landing source, browser navigation type, device/OS/browser inferred from the user-agent, and an approximate visible time on the site (updated while the tab is open) for lead and abuse analysis. This is not precise GPS location. Brief bounce visits and known crawlers are not stored.",
+            "Free tools on teamshastra.com/tools: most tools ask for your business name and phone. As soon as both are filled in we store them, plus any email, GSTIN, address or state you add to your business details, the tool you used, whether you downloaded, printed, copied or opened the result, the page and language, your IP address, an approximate city/region/country estimated from that IP, and device/OS/browser inferred from the user-agent. We do not store the contents of the documents you make: employee, customer or supplier details, salary, attendance, rent, invoice amounts, UPI IDs, logos, calculator inputs and generated messages stay in your browser. Known crawlers are not stored.",
             "Website analytics: if you accept cookies on teamshastra.com, Google Analytics may collect approximate usage metrics such as pages viewed and device/browser type."
           ]
         },
@@ -56,6 +57,7 @@ export default function PrivacyPage() {
             "Sync offline actions when connectivity returns",
             "Send operational email and push notifications for assignments, invites, password resets, comments, status changes, and website visitor chat",
             "Estimate approximate visitor location from IP after a short stay on the marketing site (chat launcher), for lead analysis and abuse prevention; skip known crawlers and bounce hits",
+            "Contact businesses that used a free tool (by phone, WhatsApp or email) about TeamShastra, and analyse which tools are used and where; the tools stay free with no sign-up, and you can ask us to delete your details at any time",
             "Improve product reliability, prevent abuse, and comply with applicable law (including India’s Digital Personal Data Protection Act, 2023 where it applies)"
           ]
         },

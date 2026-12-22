@@ -47,6 +47,11 @@
 .tool-more-body > .tool-group { background: #fff; }
 .tool-more-title { margin: 4px 0 0; font-weight: 700; font-size: 0.9rem; }
 .tool-saved-note { color: var(--muted); font-size: 0.82rem; }
+.tool-required { color: #b42318; }
+.tool-field.has-error input { border-color: #b42318; }
+.tool-field .tool-field-error, .tool-gate-error { color: #b42318; font-size: 0.82rem; font-weight: 600; }
+.tool-gate-error { flex-basis: 100%; margin: 0; }
+.button.is-locked, a.button.is-locked { opacity: 0.55; cursor: not-allowed; }
 .tool-fab { display: none; }
 .tool-output-footer { margin: 16px 0 0; color: var(--muted); font-size: 0.75rem; text-align: center; }
 .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }

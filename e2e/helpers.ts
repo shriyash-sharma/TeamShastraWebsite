@@ -22,7 +22,7 @@ export async function mockSupport(page: Page) {
   await page.route(/\/api\/support\/visitor\//, async (route) => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
-    if (path.endsWith("/visitor/presence")) {
+    if (path.endsWith("/visitor/presence") || path.endsWith("/visitor/tool-lead")) {
       await route.fulfill({ status: 204, body: "" });
       return;
     }
@@ -45,4 +45,47 @@ export async function mockSupport(page: Page) {
     }
     await route.fulfill({ json: { items: messages } });
   });
+}
+
+export type CapturedLead = Record<string, unknown>;
+
+/**
+ * Answers the free-tool lead endpoint in the browser and records every body, so tests never
+ * write a lead to a real backend. `status` lets a test pretend the API is down.
+ */
+export async function captureToolLeads(page: Page, status = 204): Promise<CapturedLead[]> {
+  const leads: CapturedLead[] = [];
+  await page.route(/\/api\/support\/visitor\/tool-lead$/, async (route) => {
+    try {
+      leads.push(route.request().postDataJSON() as CapturedLead);
+    } catch {
+      leads.push({ unreadable: route.request().postData() });
+    }
+    await route.fulfill(status === 204 ? { status: 204, body: "" } : { status, json: { detail: "down" } });
+  });
+  return leads;
+}
+
+/** Replaces window.print so a test can count Download PDF / Print presses without a dialog. */
+export async function stubPrint(page: Page) {
+  await page.addInitScript(() => {
+    (window as unknown as { __prints: number }).__prints = 0;
+    window.print = () => {
+      (window as unknown as { __prints: number }).__prints += 1;
+    };
+  });
+}
+
+export async function printCount(page: Page): Promise<number> {
+  return page.evaluate(() => (window as unknown as { __prints: number }).__prints);
+}
+
+/** Waits until React has hydrated the tool form, so typed text is not reset by hydration. */
+export async function toolHydrated(page: Page) {
+  await page.waitForFunction(() => {
+    const input = document.querySelector(".tool-form input");
+    return !!input && Object.keys(input).some((key) => key.startsWith("__reactFiber"));
+  });
+  // Saved details load in an effect right after hydration.
+  await page.waitForTimeout(150);
 }

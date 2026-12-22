@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { formatMonth, inr, monthNames, num, rupeesInWords, thisMonthIso } from "@/lib/tools/format";
-import { CheckField, FieldGroup, MoreOptions, NumberField, PrintBar, SelectField, TextArea, TextField, ToolLayout, useStoredState } from "../ui";
+import { CheckField, FieldGroup, LeadFields, MoreOptions, NumberField, PrintBar, SelectField, TextArea, TextField, ToolLayout, useStoredState } from "../ui";
 
 const TOOL = "rent-receipt-generator";
 
@@ -52,6 +52,7 @@ export function RentReceiptGenerator() {
 
   const form = (
     <>
+      <LeadFields />
       <FieldGroup title="Rent receipts">
         <div className="tool-row">
           <TextField label="Tenant name (you)" value={tenant.tenant} onChange={set("tenant")} />

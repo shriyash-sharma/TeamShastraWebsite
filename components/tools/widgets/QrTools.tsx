@@ -1,9 +1,31 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { inr, num } from "@/lib/tools/format";
 import { encodeQr, qrPath } from "@/lib/tools/qr";
-import { FieldGroup, markToolComplete, NumberField, PrintBar, SelectField, TextField, ToolOutputFooter, trackTool, useStoredState } from "../ui";
+import {
+  FieldGroup,
+  GatedButton,
+  LeadFields,
+  markToolComplete,
+  NumberField,
+  PrintBar,
+  SelectField,
+  TextField,
+  ToolOutputFooter,
+  trackTool,
+  useBusiness,
+  useStoredState
+} from "../ui";
+
+/** Older versions kept the business name in the tool's own storage: carry it into the shared profile once. */
+function useCarryBusinessName(oldName: string) {
+  const [, setBusiness] = useBusiness();
+  useEffect(() => {
+    const name = oldName.trim();
+    if (name) setBusiness((prev) => (prev.name.trim() ? prev : { ...prev, name }));
+  }, [oldName, setBusiness]);
+}
 
 function QrSvg({ text, size = 240, colour = "#000000", label }: { text: string; size?: number; colour?: string; label: string }) {
   const matrix = useMemo(() => {
@@ -48,7 +70,7 @@ function downloadPng(container: HTMLElement | null, fileName: string, tool: stri
     a.download = `${fileName}.png`;
     a.click();
     trackTool("tool_download_png", tool);
-    markToolComplete(tool);
+    markToolComplete(tool, "png");
   };
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(xml)}`;
 }
@@ -66,15 +88,19 @@ const UPI_PATTERN = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,64}$/;
 
 export function UpiQrGenerator() {
   const [saved, setSaved] = useStoredState("ts_tools_upi_v1", { upi: "", name: "" });
+  const [business] = useBusiness();
+  useCarryBusinessName(saved.name);
+  const payeeName = business.name;
   const [amount, setAmount] = useState("");
   const [note, setNote] = useState("");
   const [box, setBox] = useState<HTMLDivElement | null>(null);
   const validUpi = UPI_PATTERN.test(saved.upi.trim());
-  const link = validUpi ? upiLink(saved.upi, saved.name, num(amount), note) : "";
+  const link = validUpi ? upiLink(saved.upi, payeeName, num(amount), note) : "";
 
   return (
     <div className="tool-layout tool-layout-calc">
       <div className="tool-form">
+        <LeadFields nameLabel="Business name (shown to the payer)" />
         <FieldGroup title="Payment details">
           <TextField
             label="Your UPI ID"
@@ -83,15 +109,17 @@ export function UpiQrGenerator() {
             placeholder="yourshop@okaxis"
             hint={saved.upi && !validUpi ? "A UPI ID looks like name@bank" : "Find it in your UPI app's profile."}
           />
-          <TextField label="Name shown to the payer" value={saved.name} onChange={(name) => setSaved({ ...saved, name })} placeholder="Sharma AC Service" />
           <NumberField label="Amount (₹), optional" value={amount} onChange={setAmount} hint="Leave blank so the customer types the amount." />
           <TextField label="Note, optional" value={note} onChange={setNote} placeholder="Invoice INV-104" maxLength={50} />
         </FieldGroup>
-        <p className="tool-note">Test it: scan with your own phone and check the name before you share it. Money goes straight to your UPI ID; TeamShastra never touches it.</p>
+        <p className="tool-note">
+          Test it: scan with your own phone and check the name before you share it. Money goes straight to your UPI ID; TeamShastra never
+          touches it. We keep your business name and phone to contact you about TeamShastra, never your UPI ID or payments.
+        </p>
       </div>
       <div className="tool-result">
         <div className="tool-qr-card tool-print-area" ref={setBox}>
-          <p className="tool-qr-title">{saved.name || "Scan to pay"}</p>
+          <p className="tool-qr-title">{payeeName || "Scan to pay"}</p>
           <QrSvg text={link} label={`UPI QR code for ${saved.upi}`} />
           <p className="tool-qr-sub">
             {num(amount) > 0 ? `Pay ${inr(num(amount))}` : "Scan with any UPI app"}
@@ -102,11 +130,11 @@ export function UpiQrGenerator() {
         {link ? (
           <>
             <div className="tool-actions">
-              <button type="button" className="button primary" onClick={() => downloadPng(box, `UPI QR ${saved.name || saved.upi}`, "upi-qr-code-generator")}>
+              <GatedButton className="button primary" onClick={() => downloadPng(box, `UPI QR ${payeeName || saved.upi}`, "upi-qr-code-generator")}>
                 Download PNG
-              </button>
+              </GatedButton>
             </div>
-            <PrintBar tool="upi-qr-code-generator" fileName={`UPI QR ${saved.name}`} label="Print or save as PDF" />
+            <PrintBar tool="upi-qr-code-generator" fileName={`UPI QR ${payeeName}`} label="Print or save as PDF" />
           </>
         ) : null}
       </div>
@@ -116,6 +144,9 @@ export function UpiQrGenerator() {
 
 export function GoogleReviewQrGenerator() {
   const [saved, setSaved] = useStoredState("ts_tools_review_v1", { link: "", business: "", headline: "Happy with our service?", colour: "#1a73e8" });
+  const [business] = useBusiness();
+  useCarryBusinessName(saved.business);
+  const businessName = business.name;
   const [box, setBox] = useState<HTMLDivElement | null>(null);
   const link = saved.link.trim();
   const looksRight = /^https:\/\/(g\.page|search\.google\.com|www\.google\.com|maps\.app\.goo\.gl|g\.co|goo\.gl)\//.test(link);
@@ -123,6 +154,7 @@ export function GoogleReviewQrGenerator() {
   return (
     <div className="tool-layout tool-layout-calc">
       <div className="tool-form">
+        <LeadFields />
         <FieldGroup title="Your review link">
           <TextField
             label="Google review link"
@@ -132,7 +164,6 @@ export function GoogleReviewQrGenerator() {
             placeholder="https://g.page/r/..../review"
             hint={link && !looksRight ? "This does not look like a Google link. It will still work if it opens your review page." : "Google Business Profile → Ask for reviews → copy the link."}
           />
-          <TextField label="Business name" value={saved.business} onChange={(business) => setSaved({ ...saved, business })} />
           <TextField label="Headline" value={saved.headline} onChange={(headline) => setSaved({ ...saved, headline })} maxLength={40} />
           <SelectField
             label="Colour"
@@ -156,19 +187,19 @@ export function GoogleReviewQrGenerator() {
             ★★★★★
           </p>
           <p className="tool-qr-sub">Scan to leave us a Google review</p>
-          <QrSvg text={link} label={`QR code for ${saved.business || "your"} Google review page`} size={260} />
-          <p className="tool-review-business">{saved.business || "Your business"}</p>
+          <QrSvg text={link} label={`QR code for ${businessName || "your"} Google review page`} size={260} />
+          <p className="tool-review-business">{businessName || "Your business"}</p>
           <p className="tool-qr-sub">It takes 30 seconds. Thank you!</p>
           <ToolOutputFooter />
         </div>
         {link ? (
           <>
             <div className="tool-actions">
-              <button type="button" className="button primary" onClick={() => downloadPng(box, `Review QR ${saved.business}`, "google-review-qr-code-generator")}>
+              <GatedButton className="button primary" onClick={() => downloadPng(box, `Review QR ${businessName}`, "google-review-qr-code-generator")}>
                 Download QR as PNG
-              </button>
+              </GatedButton>
             </div>
-            <PrintBar tool="google-review-qr-code-generator" fileName={`Review poster ${saved.business}`} label="Print the poster (PDF)" />
+            <PrintBar tool="google-review-qr-code-generator" fileName={`Review poster ${businessName}`} label="Print the poster (PDF)" />
           </>
         ) : null}
       </div>
