@@ -20,9 +20,18 @@ let visitLandingPath = "";
  */
 const PRESENCE_DWELL_MS = 4000;
 const PRESENCE_HEARTBEAT_MS = 15_000;
+/** Real interaction that proves a person is there. Bots that only load pages never trigger these. */
+const INTERACTION_EVENTS = [
+  "pointerdown",
+  "click",
+  "keydown",
+  "scroll",
+  "touchstart"
+] as const;
 
 const presenceClock = {
   opened: false,
+  interacted: false,
   accumulatedMs: 0,
   visibleStartedAt: 0,
   currentPath: "",
@@ -225,10 +234,20 @@ function startHeartbeat() {
   }, PRESENCE_HEARTBEAT_MS);
 }
 
-/** Logs the visit once visible time reaches the threshold; hidden time never counts. */
+/**
+ * Logs the visit only when the visitor has really interacted (click, tap, key
+ * press or scroll) AND has been visible for the threshold. Quiet page loads,
+ * including most bots, never send anything.
+ */
 function scheduleOpen() {
   window.clearTimeout(presenceClock.openTimer);
-  if (presenceClock.opened || document.visibilityState === "hidden") return;
+  if (
+    presenceClock.opened ||
+    !presenceClock.interacted ||
+    document.visibilityState === "hidden"
+  ) {
+    return;
+  }
   presenceClock.openTimer = window.setTimeout(() => {
     // Timers can fire a hair early, which would round down to 3 seconds.
     if (visibleMs() < PRESENCE_DWELL_MS) {
@@ -238,6 +257,13 @@ function scheduleOpen() {
     sendPresence({ forceOpen: true });
     startHeartbeat();
   }, Math.max(1, PRESENCE_DWELL_MS - visibleMs()));
+}
+
+/** First real interaction marks the tab as a person; then the open timer can run. */
+function noteInteraction() {
+  if (presenceClock.interacted) return;
+  presenceClock.interacted = true;
+  scheduleOpen();
 }
 
 function resumeVisibleClock() {
@@ -262,7 +288,7 @@ function patchHistoryForPathTracking() {
   window.addEventListener("popstate", () => notePath(livePath()));
 }
 
-/** Once per tab after 4s visible stay; heartbeats update per-page dwell seconds. */
+/** Once per tab after a real interaction and 4s visible stay; heartbeats update per-page dwell seconds. */
 function ensurePresenceTracking() {
   if (presenceClock.listenersBound) return;
   presenceClock.listenersBound = true;
@@ -290,6 +316,10 @@ function ensurePresenceTracking() {
 
   document.addEventListener("visibilitychange", onVisibility);
   window.addEventListener("pagehide", onPageHide);
+  // Capture phase so scrolls inside nested containers count too.
+  for (const name of INTERACTION_EVENTS) {
+    window.addEventListener(name, noteInteraction, { passive: true, capture: true });
+  }
   presenceClock.pathPollTimer = window.setInterval(() => notePath(livePath()), 1000);
 
   if (presenceClock.opened) startHeartbeat();
