@@ -69,7 +69,7 @@ export default function TermsPage() {
         },
         {
           title: "Location and Attendance Features",
-          body: "Attendance location is captured only at check-in/check-out. Owners may optionally require GPS or enable punch-time office geofencing. The service does not provide background or continuous GPS tracking. Employers remain responsible for workplace notices and consent required under applicable law."
+          body: "Location is captured at specific moments, such as check-in, check-out, job start and status changes, job photos, and when an owner or manager requests it from the Team map. Owners may optionally require GPS, enable punch-time office geofencing, or require staff to be near the job site. The service does not provide background or continuous GPS tracking. Employers remain responsible for workplace notices and consent required under applicable law."
         },
         {
           title: "Service Availability",

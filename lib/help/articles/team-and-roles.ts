@@ -57,7 +57,7 @@ export const teamAndRolesArticle: HelpArticle = {
       heading: "Profiles and compliance documents",
       paragraphs: [
         "Owners can set or remove a member's profile photo. Members can upload compliance documents, which the owner reviews and approves.",
-        "A team member's location is shown on the team map only at check-in, when a job is started, and with job photos."
+        "The team map shows where a team member was last seen: at check-in, when a job was started, with a job photo, or after an owner or manager taps Locate. Locate sends the person's current location automatically if the app is open, or when they next open it within 30 minutes."
       ]
     },
     {
